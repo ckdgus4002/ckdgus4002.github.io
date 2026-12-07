@@ -289,7 +289,6 @@ code {
 	margin-top: 36px;
 }
 
-/* 사진은 흑백으로 두고, 올려 두면 원래 색을 보여 준다 */
 .hero__photo {
 	width: clamp(200px, 22vw, 288px);
 	margin: 0;
@@ -301,12 +300,6 @@ code {
 
 .hero__photo img {
 	width: 100%;
-	filter: grayscale(1) contrast(1.04);
-	transition: filter 700ms var(--ease-soft);
-}
-
-.hero__photo:hover img {
-	filter: none;
 }
 
 /* 공통 구역 */

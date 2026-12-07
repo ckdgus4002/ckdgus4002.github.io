@@ -7,7 +7,8 @@
 	<title>페이지를 찾을 수 없습니다 - LCH</title>
 	<meta name="robots" content="noindex">
 	<script>
-		// lch.kr/portpolios 처럼 나라·언어 없이 들어온 주소에 기본값 kr/ko 를 붙여서 다시 연다
+		// lch.kr/portpolios 처럼 나라·언어 없이 들어온 주소에는 기본값 kr/ko 를 붙여서 다시 열고,
+		// 나라·언어까지 있는데도 없는 주소는 지정되지 않은 주소이므로 홈으로 보낸다
 		(function () {
 			const defaultCountry = "kr";
 			const defaultLanguage = "ko";
@@ -17,11 +18,12 @@
 			let path = segments;
 			if (!countries.includes(path[0])) path = [defaultCountry, defaultLanguage, ...path];
 			else if (!languages.includes(path[1])) path = [path[0], defaultLanguage, ...path.slice(1)];
-			// 나라·언어가 이미 맞는데도 없는 주소라면 이 안내 페이지를 그대로 보여 준다
-			if (path === segments && path.length > 2) return;
-			// 나라·언어만 있는 주소(/kr/ko)는 따로 페이지가 없으므로 홈으로 보낸다
-			const target = path.length <= 2 ? "/" : "/" + path.join("/") + (location.pathname.endsWith("/") ? "/" : "");
-			location.replace(target + location.search + location.hash);
+			// 나라·언어만 있는 주소(/kr/ko)도 따로 페이지가 없으므로 홈으로 보낸다
+			if (path === segments || path.length <= 2) {
+				location.replace("/");
+				return;
+			}
+			location.replace("/" + path.join("/") + (location.pathname.endsWith("/") ? "/" : "") + location.search + location.hash);
 		})();
 	</script>
 	<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -50,8 +52,8 @@
 	<main id="main">
 		<section class="container not-found" aria-labelledby="not-found-title">
 			<h1 class="not-found__title" id="not-found-title">페이지를 찾을 수 없습니다</h1>
-			<p class="not-found__text">주소가 바뀌었거나 없는 페이지입니다. 전체 포트폴리오에서 찾아 주세요.</p>
-			<a class="button button--primary" href="/kr/ko/portpolios/">전체 포트폴리오 보기</a>
+			<p class="not-found__text">지정되지 않은 주소입니다. 홈에서 다시 찾아 주세요.</p>
+			<a class="button button--primary" href="/">홈으로 가기</a>
 		</section>
 	</main>
 
