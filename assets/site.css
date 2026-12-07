@@ -327,7 +327,7 @@ code {
 
 /* 첫 화면 */
 .hero {
-	background: linear-gradient(180deg, var(--color-mist) 0%, var(--color-white) 100%);
+	background: var(--color-white);
 }
 
 .hero__inner {
@@ -340,8 +340,8 @@ code {
 }
 
 .hero__name {
-	margin: 0;
-	font-size: clamp(3.5rem, 10vw, 7rem);
+	margin: 24px 0 0;
+	font-size: clamp(1.75rem, 3vw, 2.25rem);
 	font-weight: 700;
 	line-height: 0.95;
 	letter-spacing: -0.06em;
@@ -371,13 +371,6 @@ code {
 	line-height: 1.8;
 }
 
-.hero__actions {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 10px;
-	margin-top: 36px;
-}
-
 .hero__photo {
 	width: clamp(200px, 22vw, 288px);
 	margin: 0;
@@ -396,14 +389,19 @@ code {
 	padding: clamp(72px, 10vw, 128px) 0;
 }
 
+/* 각 주제의 시작을 구분하고, 메뉴 링크로 이동할 때 머리글에 가리지 않는다. */
+main > [data-analytics-section] + [data-analytics-section] {
+	border-top: 1px solid var(--color-line);
+}
+
+[data-analytics-section] {
+	scroll-margin-top: 8px;
+}
+
 .section--mist {
 	background: var(--color-mist);
 }
 
-/* 첫 화면 바로 다음 구역은 위 여백을 줄여 이어 보이게 한다 */
-.hero + .section {
-	padding-top: clamp(24px, 4vw, 48px);
-}
 
 .section__header {
 	margin-bottom: clamp(36px, 5vw, 56px);
@@ -415,6 +413,37 @@ code {
 	font-weight: 700;
 	line-height: 1.15;
 	letter-spacing: -0.05em;
+}
+
+.section-link {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	color: inherit;
+	text-decoration: none;
+}
+
+.section-link::after {
+	content: "";
+	flex: none;
+	margin-inline-start: 6px;
+	width: 16px;
+	height: 16px;
+	box-sizing: content-box;
+	background: currentColor;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71'/%3E%3C/svg%3E") left center / 16px no-repeat;
+	opacity: 0;
+}
+
+.section-link:hover::after,
+.section-link:focus-visible::after {
+	opacity: 1;
+}
+
+@media (hover: none) {
+	.section-link::after {
+		opacity: 0.7;
+	}
 }
 
 .section__lead {
@@ -449,6 +478,7 @@ code {
 }
 
 .portfolio-tab {
+	text-decoration: none;
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -472,7 +502,7 @@ code {
 	color: var(--color-ink);
 }
 
-.portfolio-tab[aria-selected="true"] {
+.portfolio-tab[aria-current="page"] {
 	background: var(--color-ink);
 	color: var(--color-white);
 }
@@ -609,15 +639,30 @@ code {
 	box-shadow: 0 0 0 1px rgba(13, 14, 18, 0.04);
 }
 
+#open-source .project-card__thumbnail {
+	aspect-ratio: 3 / 2;
+}
+
+#open-source .project-card__thumbnail img {
+	object-fit: contain;
+	transform: none;
+}
+
 .project-card__thumbnail img {
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
+	transform: scale(var(--thumbnail-scale, 1));
 	transition: transform 800ms var(--ease-soft);
 }
 
+/* 원본에 포함된 상하 28px 여백을 제외한 높이(304/360)에 맞춘다. */
+.thumbnail--fill-height {
+	--thumbnail-scale: 1.1842105263;
+}
+
 .project-card:hover .project-card__thumbnail img {
-	transform: scale(1.035);
+	transform: scale(calc(var(--thumbnail-scale, 1) * 1.035));
 }
 
 .project-card__meta {
@@ -1065,11 +1110,12 @@ code {
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
+	transform: scale(var(--thumbnail-scale, 1));
 	transition: transform 800ms var(--ease-soft);
 }
 
 .video__preview:hover img {
-	transform: scale(1.02);
+	transform: scale(calc(var(--thumbnail-scale, 1) * 1.02));
 }
 
 .video__play {
@@ -1327,38 +1373,10 @@ html:has(dialog[open]) {
 	padding-bottom: 40px;
 }
 
-.site-footer__title {
-	margin: 0;
-	font-size: clamp(2rem, 4.2vw, 3rem);
-	font-weight: 700;
-	line-height: 1.15;
-	letter-spacing: -0.05em;
-}
-
 .site-footer__text {
 	margin: 14px 0 0;
 	color: var(--color-night-text);
 	font-size: 1.0625rem;
-}
-
-/* 밑줄이 왼쪽부터 부드럽게 그어진다 */
-.site-footer__email {
-	display: inline-block;
-	margin-top: 36px;
-	padding-bottom: 6px;
-	background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat;
-	color: var(--color-white);
-	font-size: clamp(2.125rem, 6.5vw, 4.5rem);
-	font-weight: 700;
-	line-height: 1.15;
-	letter-spacing: -0.055em;
-	text-decoration: none;
-	transition: background-size 500ms var(--ease-soft);
-}
-
-.site-footer__email:hover,
-.site-footer__email:focus-visible {
-	background-size: 100% 2px;
 }
 
 .site-footer__links {
@@ -1657,7 +1675,6 @@ html:has(dialog[open]) {
 	.portfolio-toolbar,
 	.portfolio-group__count,
 	.portfolio-empty,
-	.hero__actions,
 	.site-footer__links,
 	.project-navigation,
 	.video-gallery {
@@ -1669,8 +1686,8 @@ html:has(dialog[open]) {
 		color: var(--color-ink);
 	}
 
-	.site-footer__email {
-		color: var(--color-ink);
+	.section-link::after {
+		display: none;
 	}
 
 	.project-card__thumbnail,

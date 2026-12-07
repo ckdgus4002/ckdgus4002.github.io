@@ -1,15 +1,3 @@
-// 구글 태그 관리자 컨테이너 ID (예: GTM-XXXXXXX). 비어 있으면 불러오지 않는다
-const googleTagManagerId = "";
-
-if (googleTagManagerId) {
-	window.dataLayer = window.dataLayer || [];
-	window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
-	const script = document.createElement("script");
-	script.async = true;
-	script.src = "https://www.googletagmanager.com/gtm.js?id=" + googleTagManagerId;
-	document.head.append(script);
-}
-
 // 영상 미리보기를 누를 때만 YouTube 플레이어를 불러온다
 const previewByPlayer = new Map();
 
@@ -125,7 +113,12 @@ function hangulPattern(term) {
 }
 
 function createTerms(query) {
-	return normalize(query).split(/\s+/).filter(Boolean).map((term) => hangul.test(term)
+	// 완성된 기술명은 같은 표식으로 바꾼다. AR이 Artificial Intelligence 같은 별칭에 잘못 걸리지 않는다.
+	let normalized = normalize(query);
+	technologyQueryAliases.forEach(({ pattern, token }) => {
+		normalized = normalized.replace(pattern, (_, boundary) => boundary + token);
+	});
+	return normalized.split(/\s+/).filter(Boolean).map((term) => hangul.test(term)
 		? { pattern: new RegExp(hangulPattern(term)), isHangul: true }
 		: { pattern: new RegExp("(^|[^a-z0-9])" + escapeRegExp(term)), isHangul: false });
 }
@@ -133,6 +126,117 @@ function createTerms(query) {
 // 한국어는 띄어쓰기를 뺀 글(compactKey)에서 찾는다
 function matchesTerms(terms, key, compactKey) {
 	return terms.every((term) => term.pattern.test(term.isHangul ? compactKey : key));
+}
+
+// 같은 기술의 한글 표기와 영문 이름을 함께 색인한다. 별칭을 추가할 때는 같은 줄에 적는다.
+const technologyAliases = [
+	["Unity", "유니티"],
+	["C#", "CSharp", "C Sharp", "씨샵", "씨샤프", "시샵", "시샤프"],
+	["Python", "파이썬"],
+	["Java", "자바"],
+	["Objective-C", "Objective C", "오브젝티브씨", "오브젝티브C"],
+	["JavaScript", "Java Script", "자바스크립트"],
+	["UGUI", "유지유아이", "유니티 UI"],
+	["Addressables", "어드레서블", "어드레서블스", "어드레셔블", "어드레서블즈"],
+	["Asset Bundle", "AssetBundle", "에셋 번들", "애셋 번들"],
+	["Localization", "로컬라이제이션", "현지화", "다국어"],
+	["Spine", "스파인"],
+	["DOTween", "두트윈", "닷트윈", "도트윈"],
+	["UniRx", "유니알엑스", "유니Rx"],
+	["UniTask", "유니태스크", "유니테스크"],
+	["AVPro", "에이브이프로"],
+	["Mobile Notifications", "모바일 알림", "모바일 노티피케이션"],
+	["Unity IAP", "유니티 인앱결제", "인앱 결제"],
+	["Unity Ads", "유니티 애즈", "유니티 광고"],
+	["Custom Editor", "커스텀 에디터", "에디터 확장"],
+	["Universal Render Pipeline", "URP", "유니버설 렌더 파이프라인", "유알피"],
+	["Shader Graph", "셰이더 그래프", "쉐이더 그래프"],
+	["VFX Graph", "비주얼 이펙트 그래프", "브이에프엑스 그래프"],
+	["XR", "엑스알", "확장현실"],
+	["VR", "브이알", "가상현실"],
+	["AR", "에이알", "증강현실"],
+	["XR Interaction Toolkit", "XRI", "엑스알 인터랙션 툴킷", "XR 인터랙션 툴킷"],
+	["Meta Quest", "메타 퀘스트", "메타퀘스트"],
+	["Meta OVR", "메타 OVR", "메타 오브이알"],
+	["Hand Tracking", "핸드 트래킹", "핸드트래킹", "손 추적"],
+	["Mixed Reality", "MR", "혼합현실", "혼합 현실"],
+	["Vuforia", "뷰포리아", "부포리아"],
+	["Maxst", "맥스트"],
+	["ARCore", "AR Core", "에이알코어", "AR 코어"],
+	["Google VR", "구글 VR", "구글 브이알"],
+	["Unity as a Library", "UaaL", "유니티 애즈 어 라이브러리", "유니티 라이브러리"],
+	["Android", "안드로이드"],
+	["iOS", "아이오에스"],
+	["Native Plugin", "네이티브 플러그인"],
+	["Gyro Sensor", "Gyroscope", "자이로 센서", "자이로스코프"],
+	["Speech Recognition", "음성 인식", "스피치 레코그니션"],
+	["PostProcessBuild", "포스트프로세스빌드", "빌드 후처리"],
+	["Firebase", "파이어베이스"],
+	["Firebase Authentication", "파이어베이스 인증", "파이어베이스 어센티케이션"],
+	["Firestore", "파이어스토어"],
+	["Firebase Realtime Database", "파이어베이스 실시간 데이터베이스", "파이어베이스 리얼타임 데이터베이스"],
+	["Firebase Storage", "파이어베이스 스토리지"],
+	["Firebase Hosting", "파이어베이스 호스팅"],
+	["Firebase Functions", "파이어베이스 펑션", "파이어베이스 펑션스", "파이어베이스 함수"],
+	["Firebase Admin SDK", "파이어베이스 어드민 SDK", "파이어베이스 어드민 에스디케이"],
+	["Firebase Cloud Messaging", "FCM", "파이어베이스 클라우드 메시징"],
+	["Unity Cloud Content Delivery", "CCD", "유니티 클라우드 콘텐츠 딜리버리"],
+	["AWS S3", "에이더블유에스 에스쓰리", "아마존 S3"],
+	["REST API", "레스트 API", "레스트 에이피아이"],
+	["Unity Profiler", "유니티 프로파일러"],
+	["Memory Profiler", "메모리 프로파일러"],
+	["Firebase Crashlytics", "Crashlytics", "파이어베이스 크래시리틱스", "크래시리틱스"],
+	["Google Analytics", "구글 애널리틱스", "구글 어낼리틱스", "구글 분석"],
+	["Google Play Games Services", "GPGS", "구글 플레이 게임 서비스"],
+	["Xcode", "엑스코드"],
+	["mLogcat", "엠로그캣"],
+	["Jenkins", "젠킨스"],
+	["CI/CD", "씨아이씨디", "지속적 통합", "지속적 배포"],
+	["Git", "깃"],
+	["GitHub", "깃허브", "깃헙"],
+	["CLI", "씨엘아이", "명령줄"],
+	["SVN", "Subversion", "에스브이엔", "서브버전"],
+	["AI", "Artificial Intelligence", "에이아이", "인공지능"],
+	["Generative AI", "생성형 AI", "생성형 인공지능"],
+	["vLLM", "브이엘엘엠"],
+	["Ollama", "올라마", "오라마"],
+	["n8n", "엔에이트엔"],
+	["Supabase", "수파베이스", "슈파베이스"],
+	["Docker", "도커"],
+	["Ubuntu", "우분투"],
+	["Vector RAG", "벡터 RAG", "벡터 래그", "벡터 검색증강생성"],
+	["RAG", "Retrieval Augmented Generation", "래그", "검색증강생성"],
+	["LCHFramework", "LCH Framework", "LCH 프레임워크", "엘씨에이치 프레임워크", "엘시에이치 프레임워크"],
+	["OpenUPM", "오픈유피엠"],
+].map((aliases, index) => {
+	const names = [...new Set(aliases.map(normalize))];
+	return {
+		names,
+		token: "__technology_" + index + "__",
+		patterns: names.map((name) => hangul.test(name)
+			// 자바스크립트를 자바로, 깃허브를 깃으로 확장하지 않는다. 한글 조사와 띄어쓰기는 허용한다.
+			? new RegExp("(^|[^a-z0-9가-힣])" + escapeRegExp(name).replace(/\s+/g, "\\s*")
+				+ "(?=$|[^a-z0-9가-힣]|(?:으로|에서|로|을|를|은|는|이|가|와|과|의|에|용)(?=$|[^a-z0-9가-힣]))")
+			: new RegExp("(^|[^a-z0-9])" + escapeRegExp(name).replace(/\s+/g, "\\s+") + "(?![a-z0-9])")),
+	};
+});
+
+// 긴 이름부터 찾아 Unity Ads와 Unity, 자바스크립트와 자바를 구분한다.
+const technologyQueryAliases = technologyAliases.flatMap(({ names, token }) => names.map((name) => ({
+	name,
+	token,
+	pattern: new RegExp("(^|[^a-z0-9가-힣])" + escapeRegExp(name).replace(/\s+/g, hangul.test(name) ? "\\s*" : "\\s+") + "(?![a-z0-9가-힣])", "g"),
+}))).sort((a, b) => b.name.length - a.name.length);
+
+function createSearchIndex(value) {
+	const source = normalize(value);
+	const aliases = technologyAliases.filter((group) => group.patterns.some((pattern) => pattern.test(source)));
+	// 제품 이름의 명시적인 상위 기술도 찾을 수 있게 한다 (ARCore → AR).
+	const parentNames = aliases.flatMap((group) => group.names[0] === "arcore" ? ["ar"] : group.names[0] === "meta ovr" ? ["vr"] : []);
+	const parents = technologyAliases.filter((group) => parentNames.includes(group.names[0]));
+	// 원래 글에서 발견한 기술에만 별칭을 붙여, 별칭끼리 연결되며 무관한 기술까지 늘어나지 않게 한다.
+	const key = [source, ...[...aliases, ...parents].flatMap((group) => [...group.names, group.token])].join(" ");
+	return { key, compactKey: key.replace(/\s+/g, "") };
 }
 
 // 카카오톡으로 연락하기
@@ -163,7 +267,14 @@ const skillSummary = document.querySelector("[data-skill-summary]");
 const skillReset = document.querySelector("[data-skill-reset]");
 const skillTable = document.querySelector("[data-skill-table]");
 const skillEmpty = document.querySelector("[data-skill-empty]");
-const skillRows = [...document.querySelectorAll("[data-skill-group]")];
+const skillRows = [...document.querySelectorAll("[data-skill-group]")].map((element) => {
+	const group = element.dataset.skillGroup;
+	const items = [...element.querySelectorAll("[data-skill]")].map((item) => ({
+		element: item,
+		...createSearchIndex(item.textContent + " " + group),
+	}));
+	return { element, group, items };
+});
 const skillFilterButtons = [...document.querySelectorAll("[data-skill-filter]")];
 let selectedSkillGroup = "all";
 
@@ -172,18 +283,15 @@ function filterSkills() {
 	let total = 0;
 	let shown = 0;
 	skillRows.forEach((row) => {
-		const group = row.dataset.skillGroup;
-		const isGroupSelected = selectedSkillGroup === "all" || group === selectedSkillGroup;
+		const isGroupSelected = selectedSkillGroup === "all" || row.group === selectedSkillGroup;
 		let rowShown = 0;
-		row.querySelectorAll("[data-skill]").forEach((item) => {
-			// 분류 이름으로도 찾을 수 있게 한다 (예: AI)
-			const key = normalize(item.textContent + " " + group);
-			const isShown = isGroupSelected && matchesTerms(terms, key, key.replace(/\s+/g, ""));
-			item.hidden = !isShown;
+		row.items.forEach((item) => {
+			const isShown = isGroupSelected && matchesTerms(terms, item.key, item.compactKey);
+			item.element.hidden = !isShown;
 			total += 1;
 			if (isShown) rowShown += 1;
 		});
-		row.hidden = rowShown === 0;
+		row.element.hidden = rowShown === 0;
 		shown += rowShown;
 	});
 	skillTable.hidden = shown === 0;
@@ -221,18 +329,15 @@ if (portfolioToolbar) {
 	const reset = portfolioToolbar.querySelector("[data-portfolio-reset]");
 	const summary = portfolioToolbar.querySelector("[data-portfolio-summary]");
 	const empty = document.querySelector("[data-portfolio-empty]");
-	const tabs = [...portfolioToolbar.querySelectorAll("[data-portfolio-tab]")];
 	const groups = [...document.querySelectorAll("[data-portfolio-panel]")].map((panel) => {
 		const items = [...panel.querySelectorAll(".project-grid > li")].map((element) => {
 			const card = element.querySelector(".project-card");
-			const key = normalize(card.textContent);
 			const tags = [...card.querySelectorAll(".tag-list li")].map((tag) => tag.textContent.trim());
-			return { element, key, compactKey: key.replace(/\s+/g, ""), tags };
+			return { element, ...createSearchIndex(card.textContent), tags };
 		});
 		return { panel, items, id: panel.id, count: panel.querySelector(".portfolio-group__count") };
 	});
 	const allTags = [...new Set(groups.flatMap((group) => group.items.flatMap((item) => item.tags)))];
-	let selectedTab = location.hash === "#open-source" ? "open-source" : "projects";
 
 	allTags.sort((a, b) => a.localeCompare(b, "ko")).forEach((tag) => {
 		const option = document.createElement("option");
@@ -241,11 +346,6 @@ if (portfolioToolbar) {
 		filter.append(option);
 	});
 
-	groups.forEach(({ panel, id }) => {
-		panel.setAttribute("role", "tabpanel");
-		panel.setAttribute("aria-labelledby", id + "-tab");
-		panel.tabIndex = 0;
-	});
 
 	function renderPortfolio() {
 		const terms = createTerms(search.value);
@@ -257,56 +357,23 @@ if (portfolioToolbar) {
 				item.element.hidden = !isShown;
 				if (isShown) shown += 1;
 			});
-			const tab = tabs.find((button) => button.dataset.portfolioTab === group.id);
-			const isActive = group.id === selectedTab;
-			tab.setAttribute("aria-selected", String(isActive));
-			tab.tabIndex = isActive ? 0 : -1;
-			tab.querySelector("[data-portfolio-tab-count]").textContent = shown;
-			group.panel.hidden = !isActive;
+			portfolioToolbar.querySelector('[data-portfolio-tab-count="' + group.id + '"]').textContent = shown;
 			if (group.count) {
 				const unit = document.createElement("span");
 				unit.className = "visually-hidden";
 				unit.textContent = "개";
 				group.count.replaceChildren(String(shown), unit);
 			}
-			if (isActive) {
-				const label = group.id === "projects" ? "프로젝트" : "오픈소스";
-				summary.textContent = shown === group.items.length
-					? label + " " + shown + "개"
-					: label + " " + group.items.length + "개 중 " + shown + "개";
-				empty.hidden = shown > 0;
-				empty.textContent = "조건에 맞는 " + label + "가 없습니다. 검색어나 기술 필터를 바꾸거나 초기화해 보세요.";
-			}
+			const label = group.id === "projects" ? "프로젝트" : "오픈소스";
+			summary.textContent = shown === group.items.length
+				? label + " " + shown + "개"
+				: label + " " + group.items.length + "개 중 " + shown + "개";
+			empty.hidden = shown > 0;
+			empty.textContent = "조건에 맞는 " + label + "가 없습니다. 검색어나 기술 필터를 바꾸거나 초기화해 보세요.";
 		});
 		reset.disabled = !search.value && filter.value === "all";
 	}
 
-	function selectPortfolioTab(id, updateAddress = false) {
-		if (!groups.some((group) => group.id === id)) return;
-		selectedTab = id;
-		renderPortfolio();
-		if (updateAddress) {
-			const url = new URL(location.href);
-			url.hash = id;
-			history.replaceState(history.state, "", url);
-		}
-	}
-
-	tabs.forEach((tab, index) => {
-		tab.addEventListener("click", () => selectPortfolioTab(tab.dataset.portfolioTab, true));
-		tab.addEventListener("keydown", (event) => {
-			if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
-			let nextIndex;
-			if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
-			else if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
-			else if (event.key === "Home") nextIndex = 0;
-			else if (event.key === "End") nextIndex = tabs.length - 1;
-			else return;
-			event.preventDefault();
-			selectPortfolioTab(tabs[nextIndex].dataset.portfolioTab, true);
-			tabs[nextIndex].focus();
-		});
-	});
 	search.addEventListener("input", renderPortfolio);
 	filter.addEventListener("change", renderPortfolio);
 	reset.addEventListener("click", () => {
@@ -316,23 +383,28 @@ if (portfolioToolbar) {
 		search.focus();
 	});
 
-	// 같은 해시를 다시 눌러도, 숨겨진 탭을 먼저 펼친 뒤 브라우저가 해당 구역으로 이동하게 한다
-	document.addEventListener("click", (event) => {
-		if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-		const link = event.target.closest("a[href]");
-		if (!link || link.hasAttribute("download") || (link.target && link.target !== "_self")) return;
-		const url = new URL(link.href);
-		if (url.origin !== location.origin || url.pathname !== location.pathname || url.search !== location.search) return;
-		selectPortfolioTab(url.hash.slice(1));
-	});
-	window.addEventListener("hashchange", () => {
-		const group = groups.find((item) => "#" + item.id === location.hash);
-		if (!group) return;
-		const wasHidden = group.panel.hidden;
-		selectPortfolioTab(group.id);
-		if (wasHidden) group.panel.scrollIntoView({ block: "start" });
-	});
 
 	renderPortfolio();
 	portfolioToolbar.hidden = false;
 }
+
+// 첨부 이미지의 주소는 교체할 때마다 바뀌므로 README의 첫 이미지를 따른다.
+async function refreshRepositoryCover(image) {
+	try {
+		const response = await fetch(image.dataset.coverReadme);
+		if (!response.ok) return;
+		const readme = await response.text();
+		const match = readme.match(/<img\b[^>]*?\bsrc=["']([^"']+)["']|!\[[^\]]*\]\(([^\s)]+)/i);
+		if (!match) return;
+		const url = new URL(match[1] || match[2], response.url);
+		if (url.protocol !== "https:" || url.href === image.src) return;
+		const cover = new Image();
+		cover.src = url.href;
+		await cover.decode();
+		image.src = url.href;
+	} catch {
+		// README를 읽을 수 없을 때는 HTML의 기본 이미지를 유지한다.
+	}
+}
+
+document.querySelectorAll("img[data-cover-readme]").forEach(refreshRepositoryCover);
