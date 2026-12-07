@@ -20,10 +20,12 @@
 	<meta name="twitter:card" content="summary_large_image">
 	<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-	<link rel="stylesheet" href="/assets/site.css?v=04f9aaa01bfa">
+	<link rel="stylesheet" href="/assets/site.css?v=7d0146af709a">
 	<!-- 메뉴 버튼은 스크립트가 있어야 동작하므로 스크립트가 꺼져 있으면 숨긴다 -->
 	<noscript><style>[data-menu-button] { display: none !important; }</style></noscript>
-	<script src="/assets/site.js?v=407f9cf4a45c" defer></script>
+	<script src="/assets/content-data.js?v=2631bc6d83c6" defer></script>
+	<script src="/assets/pdf-export.js?v=e16d9f86acc4" defer></script>
+	<script src="/assets/site.js?v=aa78d54df150" defer></script>
 	<script src="/assets/analytics.js?v=c1ddd80120e5" defer></script>
 	<script type="application/ld+json">
 	{
@@ -69,33 +71,16 @@
 	</header>
 
 	<main id="main">
+        <div class="container document-actions">
+            <button class="button" type="button" data-download-pdf>전체 포트폴리오 PDF 다운로드</button>
+            <p role="status" data-pdf-status></p>
+        </div>
 		<section class="section" id="certificates" aria-labelledby="certificates-title" data-analytics-section="certificates" data-analytics-label="자격증">
 			<div class="container">
 				<div class="section__header">
 					<h1 class="section__title" id="certificates-title"><a class="section-link" href="/kr/ko/portpolios/certificates/" aria-label="자격증 바로가기">자격증</a></h1>
 				</div>
-				<ul class="credential-list">
-						<li class="credential">
-							<span class="credential__date">2021.03</span>
-							<span class="credential__name">컴퓨터활용능력 1급</span>
-							<span class="credential__issuer">대한상공회의소</span>
-						</li>
-						<li class="credential">
-							<span class="credential__date">2018.05</span>
-							<span class="credential__name">정보처리기사</span>
-							<span class="credential__issuer">한국산업인력공단</span>
-						</li>
-						<li class="credential">
-							<span class="credential__date">2015.02</span>
-							<span class="credential__name">MOS Master</span>
-							<span class="credential__issuer">Microsoft</span>
-						</li>
-						<li class="credential">
-							<span class="credential__date">2013.06</span>
-							<span class="credential__name">워드프로세서</span>
-							<span class="credential__issuer">대한상공회의소</span>
-						</li>
-				</ul>
+				<ul class="credential-list" data-csv="certificates"></ul>
 			</div>
 		</section>
 	</main>

@@ -20,10 +20,12 @@
 	<meta name="twitter:card" content="summary_large_image">
 	<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-	<link rel="stylesheet" href="/assets/site.css?v=04f9aaa01bfa">
+	<link rel="stylesheet" href="/assets/site.css?v=7d0146af709a">
 	<!-- 메뉴 버튼은 스크립트가 있어야 동작하므로 스크립트가 꺼져 있으면 숨긴다 -->
 	<noscript><style>[data-menu-button] { display: none !important; }</style></noscript>
-	<script src="/assets/site.js?v=407f9cf4a45c" defer></script>
+	<script src="/assets/content-data.js?v=2631bc6d83c6" defer></script>
+	<script src="/assets/pdf-export.js?v=e16d9f86acc4" defer></script>
+	<script src="/assets/site.js?v=aa78d54df150" defer></script>
 	<script src="/assets/analytics.js?v=c1ddd80120e5" defer></script>
 	<script type="application/ld+json">
 	{
@@ -69,6 +71,10 @@
 	</header>
 
 	<main id="main">
+        <div class="container document-actions">
+            <button class="button" type="button" data-download-pdf>전체 포트폴리오 PDF 다운로드</button>
+            <p role="status" data-pdf-status></p>
+        </div>
 		<section class="section section--mist" id="skills" aria-labelledby="skills-title" data-analytics-section="skills" data-analytics-label="기술">
 			<div class="container">
 				<div class="section__header">
@@ -84,147 +90,11 @@
 							<input type="search" placeholder="기술 검색 (예: Firebase)" autocomplete="off" spellcheck="false" data-skill-search>
 						</label>
 						<button class="filter-reset" type="button" data-skill-reset>초기화</button>
-						<p class="skill-summary" aria-live="polite" data-skill-summary></p>
+						<p class="skill-summary visually-hidden" aria-live="polite" data-skill-summary></p>
 					</div>
-					<div class="filter-list" role="group" aria-label="기술 분류">
-						<button class="filter-button" type="button" aria-pressed="true" data-skill-filter="all">전체</button>
-						<button class="filter-button" type="button" aria-pressed="false" data-skill-filter="언어">언어</button>
-						<button class="filter-button" type="button" aria-pressed="false" data-skill-filter="Unity 클라이언트">Unity 클라이언트</button>
-						<button class="filter-button" type="button" aria-pressed="false" data-skill-filter="그래픽스">그래픽스</button>
-						<button class="filter-button" type="button" aria-pressed="false" data-skill-filter="XR">XR</button>
-						<button class="filter-button" type="button" aria-pressed="false" data-skill-filter="네이티브 연동">네이티브 연동</button>
-						<button class="filter-button" type="button" aria-pressed="false" data-skill-filter="서버와 데이터">서버와 데이터</button>
-						<button class="filter-button" type="button" aria-pressed="false" data-skill-filter="품질과 분석">품질과 분석</button>
-						<button class="filter-button" type="button" aria-pressed="false" data-skill-filter="빌드와 협업">빌드와 협업</button>
-						<button class="filter-button" type="button" aria-pressed="false" data-skill-filter="AI">AI</button>
-					</div>
+					<div class="filter-list" role="group" aria-label="기술 분류"></div>
 				</div>
-				<dl class="skill-table" data-skill-table>
-					<div class="skill-row" data-skill-group="언어">
-						<dt>언어</dt>
-						<dd>
-							<ul class="tag-list">
-								<li data-skill>C#</li>
-								<li data-skill>Python</li>
-								<li data-skill>Java</li>
-								<li data-skill>Objective-C</li>
-								<li data-skill>JavaScript</li>
-							</ul>
-						</dd>
-					</div>
-					<div class="skill-row" data-skill-group="Unity 클라이언트">
-						<dt>Unity 클라이언트</dt>
-						<dd>
-							<ul class="tag-list">
-								<li data-skill>UGUI</li>
-								<li data-skill>Addressables</li>
-								<li data-skill>Asset Bundle</li>
-								<li data-skill>Localization</li>
-								<li data-skill>Spine</li>
-								<li data-skill>DOTween</li>
-								<li data-skill>UniRx</li>
-								<li data-skill>UniTask</li>
-								<li data-skill>AVPro</li>
-								<li data-skill>Mobile Notifications</li>
-								<li data-skill>Unity IAP</li>
-								<li data-skill>Unity Ads</li>
-								<li data-skill>Custom Editor</li>
-							</ul>
-						</dd>
-					</div>
-					<div class="skill-row" data-skill-group="그래픽스">
-						<dt>그래픽스</dt>
-						<dd>
-							<ul class="tag-list">
-								<li data-skill>Universal Render Pipeline</li>
-								<li data-skill>Shader Graph</li>
-								<li data-skill>VFX Graph</li>
-							</ul>
-						</dd>
-					</div>
-					<div class="skill-row" data-skill-group="XR">
-						<dt>XR</dt>
-						<dd>
-							<ul class="tag-list">
-								<li data-skill>XR Interaction Toolkit</li>
-								<li data-skill>Meta OVR</li>
-								<li data-skill>핸드 트래킹</li>
-								<li data-skill>혼합현실 공간 인식</li>
-								<li data-skill>Vuforia</li>
-								<li data-skill>Maxst</li>
-								<li data-skill>ARCore</li>
-								<li data-skill>Google VR</li>
-							</ul>
-						</dd>
-					</div>
-					<div class="skill-row" data-skill-group="네이티브 연동">
-						<dt>네이티브 연동</dt>
-						<dd>
-							<ul class="tag-list">
-								<li data-skill>Unity as a Library</li>
-								<li data-skill>Android·iOS 네이티브 플러그인</li>
-								<li data-skill>PostProcessBuild 자동화</li>
-							</ul>
-						</dd>
-					</div>
-					<div class="skill-row" data-skill-group="서버와 데이터">
-						<dt>서버와 데이터</dt>
-						<dd>
-							<ul class="tag-list">
-								<li data-skill>Firebase Authentication</li>
-								<li data-skill>Firestore</li>
-								<li data-skill>Firebase Realtime Database</li>
-								<li data-skill>Firebase Storage</li>
-								<li data-skill>Firebase Hosting</li>
-								<li data-skill>Firebase Functions</li>
-								<li data-skill>Firebase Admin SDK</li>
-								<li data-skill>Firebase Cloud Messaging</li>
-								<li data-skill>Unity Cloud Content Delivery</li>
-								<li data-skill>AWS S3</li>
-								<li data-skill>REST API</li>
-							</ul>
-						</dd>
-					</div>
-					<div class="skill-row" data-skill-group="품질과 분석">
-						<dt>품질과 분석</dt>
-						<dd>
-							<ul class="tag-list">
-								<li data-skill>Unity Profiler</li>
-								<li data-skill>Memory Profiler</li>
-								<li data-skill>Firebase Crashlytics</li>
-								<li data-skill>Google Analytics</li>
-								<li data-skill>Xcode</li>
-								<li data-skill>mLogcat</li>
-							</ul>
-						</dd>
-					</div>
-					<div class="skill-row" data-skill-group="빌드와 협업">
-						<dt>빌드와 협업</dt>
-						<dd>
-							<ul class="tag-list">
-								<li data-skill>Jenkins CI/CD</li>
-								<li data-skill>Git</li>
-								<li data-skill>GitHub CLI</li>
-								<li data-skill>SVN</li>
-							</ul>
-						</dd>
-					</div>
-					<div class="skill-row" data-skill-group="AI">
-						<dt>AI</dt>
-						<dd>
-							<ul class="tag-list">
-								<li data-skill>vLLM</li>
-								<li data-skill>Ollama</li>
-								<li data-skill>n8n</li>
-								<li data-skill>Supabase</li>
-								<li data-skill>Docker</li>
-								<li data-skill>Ubuntu</li>
-								<li data-skill>Vector RAG</li>
-								<li data-skill>생성형 AI</li>
-							</ul>
-						</dd>
-					</div>
-				</dl>
+				<dl class="skill-table" data-skill-table data-csv="skills"></dl>
 				<p class="skill-empty" hidden data-skill-empty>찾는 기술이 없습니다. 다른 이름으로 검색하거나 분류를 전체로 바꿔 보세요.</p>
 			</div>
 		</section>

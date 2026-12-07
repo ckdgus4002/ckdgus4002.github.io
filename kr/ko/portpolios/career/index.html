@@ -20,10 +20,12 @@
 	<meta name="twitter:card" content="summary_large_image">
 	<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-	<link rel="stylesheet" href="/assets/site.css?v=04f9aaa01bfa">
+	<link rel="stylesheet" href="/assets/site.css?v=7d0146af709a">
 	<!-- 메뉴 버튼은 스크립트가 있어야 동작하므로 스크립트가 꺼져 있으면 숨긴다 -->
 	<noscript><style>[data-menu-button] { display: none !important; }</style></noscript>
-	<script src="/assets/site.js?v=407f9cf4a45c" defer></script>
+	<script src="/assets/content-data.js?v=2631bc6d83c6" defer></script>
+	<script src="/assets/pdf-export.js?v=e16d9f86acc4" defer></script>
+	<script src="/assets/site.js?v=aa78d54df150" defer></script>
 	<script src="/assets/analytics.js?v=c1ddd80120e5" defer></script>
 	<script type="application/ld+json">
 	{
@@ -69,80 +71,17 @@
 	</header>
 
 	<main id="main">
+        <div class="container document-actions">
+            <button class="button" type="button" data-download-pdf>전체 포트폴리오 PDF 다운로드</button>
+            <p role="status" data-pdf-status></p>
+        </div>
 		<section class="section" id="career" aria-labelledby="career-title" data-analytics-section="career" data-analytics-label="경력">
 			<div class="container">
 				<div class="section__header">
 					<h1 class="section__title" id="career-title"><a class="section-link" href="/kr/ko/portpolios/career/" aria-label="경력 바로가기">경력</a></h1>
 					<p class="section__lead">회사에서는 Unity 클라이언트 프로그래머로 일했고, 2025년 7월부터는 부키즈를 공동창업해 앱을 만들고 있습니다.</p>
 				</div>
-				<ol class="career-list">
-					<li class="career">
-						<p class="career__period">2025.07 – 현재</p>
-						<div>
-							<h3 class="career__name">부키즈</h3>
-							<p class="career__role">공동창업</p>
-						</div>
-						<ul class="career__projects">
-							<li><a href="/kr/ko/portpolios/projects/bookids/">부키즈</a></li>
-						</ul>
-					</li>
-					<li class="career">
-						<p class="career__period">2025.05 – 2026.08</p>
-						<div>
-							<h3 class="career__name">교원구몬</h3>
-							<p class="career__role">대리</p>
-						</div>
-						<ul class="career__projects">
-							<li><a href="/kr/ko/portpolios/projects/kyowonKumonChatbot/">교원구몬 챗봇</a></li>
-							<li><a href="/kr/ko/portpolios/projects/smartKumonNUniverse/">스마트구몬N 유니버스</a></li>
-						</ul>
-					</li>
-					<li class="career">
-						<p class="career__period">2025.01 – 2025.05</p>
-						<div>
-							<h3 class="career__name">슈퍼픽시</h3>
-							<p class="career__role">대리</p>
-						</div>
-						<ul class="career__projects">
-							<li><a href="/kr/ko/portpolios/projects/aquascapeVR/">아쿠아스케이프VR</a></li>
-						</ul>
-					</li>
-					<li class="career">
-						<p class="career__period">2024.09 – 2024.12</p>
-						<div>
-							<h3 class="career__name">잼잼테라퓨틱스</h3>
-							<p class="career__role">대리</p>
-						</div>
-						<ul class="career__projects">
-							<li><a href="/kr/ko/portpolios/projects/jamjam400/">잼잼400</a></li>
-						</ul>
-					</li>
-					<li class="career">
-						<p class="career__period">2021.05 – 2024.03</p>
-						<div>
-							<h3 class="career__name">엔테크서비스</h3>
-							<p class="career__role">프리랜서, 대리</p>
-						</div>
-						<ul class="career__projects">
-							<li><a href="/kr/ko/portpolios/projects/juniverSchool/">쥬니버 스쿨</a></li>
-						</ul>
-					</li>
-					<li class="career">
-						<p class="career__period">2018.08 – 2020.12</p>
-						<div>
-							<h3 class="career__name">리얼위드</h3>
-							<p class="career__role">사원</p>
-						</div>
-						<ul class="career__projects">
-							<li><a href="/kr/ko/portpolios/projects/nationalMuseumChildrensMuseum/">국립중앙박물관 어린이박물관</a></li>
-							<li><a href="/kr/ko/portpolios/projects/mindColoringXR/">마인드컬러링XR</a></li>
-							<li><a href="/kr/ko/portpolios/projects/iScreamHomeLearn/">아이스크림 홈런</a></li>
-							<li><a href="/kr/ko/portpolios/projects/hiEnglishXR/">하이 잉글리시 XR</a></li>
-							<li><a href="/kr/ko/portpolios/projects/crackerGwacheonScienceMuseum/">크래커 국립과천과학관</a></li>
-							<li><a href="/kr/ko/portpolios/projects/nozyAndBeanstalk/">노지와 콩나무</a></li>
-						</ul>
-					</li>
-				</ol>
+				<ol class="career-list" data-csv="career"></ol>
 			</div>
 		</section>
 	</main>

@@ -1,0 +1,5 @@
+# OSX template
+.DS_Store
+
+# JetBrains cache directory
+.idea/

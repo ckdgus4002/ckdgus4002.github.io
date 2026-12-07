@@ -25,10 +25,12 @@
 	<meta name="twitter:card" content="summary_large_image">
 	<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-	<link rel="stylesheet" href="/assets/site.css?v=04f9aaa01bfa">
+	<link rel="stylesheet" href="/assets/site.css?v=7d0146af709a">
 	<!-- 메뉴 버튼은 스크립트가 있어야 동작하므로 스크립트가 꺼져 있으면 숨긴다 -->
 	<noscript><style>[data-menu-button] { display: none !important; }</style></noscript>
-	<script src="/assets/site.js?v=407f9cf4a45c" defer></script>
+	<script src="/assets/content-data.js?v=2631bc6d83c6" defer></script>
+	<script src="/assets/pdf-export.js?v=e16d9f86acc4" defer></script>
+	<script src="/assets/site.js?v=aa78d54df150" defer></script>
 	<script src="/assets/analytics.js?v=c1ddd80120e5" defer></script>
 	<script type="application/ld+json">
 	{
@@ -74,6 +76,10 @@
 	</header>
 
 	<main id="main">
+        <div class="container document-actions">
+            <button class="button" type="button" data-download-pdf>전체 포트폴리오 PDF 다운로드</button>
+            <p role="status" data-pdf-status></p>
+        </div>
 		<section class="hero section--mist" id="profile" aria-labelledby="profile-title" data-analytics-section="profile" data-analytics-label="프로필">
 			<div class="container hero__inner">
 				<div>
@@ -121,9 +127,10 @@
 				</div>
 
 				<div class="portfolio-toolbar" hidden data-portfolio-toolbar>
-					<div class="portfolio-tabs" role="navigation" aria-label="포트폴리오 분류">
-						<a class="portfolio-tab" aria-current="page" href="/kr/ko/portpolios/projects/">프로젝트 <span data-portfolio-tab-count="projects">12</span></a>
-						<a class="portfolio-tab" href="/kr/ko/portpolios/open-source/">오픈소스 <span data-portfolio-tab-count="open-source">3</span></a>
+					<div class="portfolio-tabs" role="group" aria-label="포트폴리오 분류">
+						<button class="portfolio-tab" type="button" aria-pressed="true" data-portfolio-category="all">전체보기 <span data-portfolio-tab-count="all">15</span></button>
+						<button class="portfolio-tab" type="button" aria-pressed="false" data-portfolio-category="projects">프로젝트 <span data-portfolio-tab-count="projects">12</span></button>
+						<button class="portfolio-tab" type="button" aria-pressed="false" data-portfolio-category="open-source">오픈소스 <span data-portfolio-tab-count="open-source">3</span></button>
 					</div>
 					<div class="portfolio-toolbar__row">
 						<label class="section-search">
@@ -364,6 +371,66 @@
 					</ul>
 				</section>
 
+				<section class="portfolio-group" id="open-source" aria-labelledby="open-source-title" data-portfolio-panel>
+					<div class="portfolio-group__header">
+						<h3 class="portfolio-group__title" id="open-source-title"><a class="section-link" href="/kr/ko/portpolios/open-source/" aria-label="오픈소스 바로가기">오픈소스</a></h3>
+						<span class="portfolio-group__count">3<span class="visually-hidden">개</span></span>
+						<p class="portfolio-group__lead">누르면 깃허브 저장소로 이동합니다.</p>
+					</div>
+					<ul class="project-grid">
+						<li>
+							<a class="project-card" href="https://github.com/ckdgus4002/LCHFramework">
+								<div class="project-card__thumbnail">
+									<img src="/assets/lchframework-toolbox.png" width="420" height="280" alt="" loading="eager">
+								</div>
+								<div class="project-card__meta">
+									<span>깃허브 저장소</span>
+									<span>GPL-3.0</span>
+								</div>
+								<h4 class="project-card__name">LCHFramework</h4>
+								<p class="project-card__summary">어느 Unity 프로젝트에도 쓸 수 있는 기본 프레임워크 패키지입니다. 부키즈도 이 프레임워크를 바탕으로 개발했습니다.</p>
+								<ul class="tag-list">
+									<li>Unity 패키지</li>
+									<li>OpenUPM</li>
+								</ul>
+							</a>
+						</li>
+						<li>
+							<a class="project-card" href="https://github.com/ckdgus4002/SpineHierarchyPreview">
+								<div class="project-card__thumbnail">
+									<img data-cover-readme="https://raw.githubusercontent.com/ckdgus4002/SpineHierarchyPreview/HEAD/README.md" src="https://github.com/ckdgus4002/LCHFramework-SpineInspectorPreview/assets/36181612/3f9c4b58-4138-4855-9812-9f4bd7296495" width="420" height="280" alt="" loading="eager">
+								</div>
+								<div class="project-card__meta">
+									<span>깃허브 저장소</span>
+								</div>
+								<h4 class="project-card__name">SpineHierarchyPreview</h4>
+								<p class="project-card__summary">Spine 에셋을 쓰는 Unity 프로젝트를 위한 패키지입니다. Hierarchy 창에서 Spine 미리보기를 보여 줍니다.</p>
+								<ul class="tag-list">
+									<li>Unity 에디터 확장</li>
+									<li>Spine</li>
+								</ul>
+							</a>
+						</li>
+						<li>
+							<a class="project-card" href="https://github.com/ckdgus4002/FontsubsetMaker">
+								<div class="project-card__thumbnail">
+									<img src="https://raw.githubusercontent.com/ckdgus4002/FontsubsetMaker/refs/heads/main/docs/icon.png" width="420" height="280" alt="" loading="eager">
+								</div>
+								<div class="project-card__meta">
+									<span>깃허브 저장소</span>
+									<span>Apache-2.0</span>
+								</div>
+								<h4 class="project-card__name">FontsubsetMaker</h4>
+								<p class="project-card__summary">Unity 프로젝트에서 쓰는 텍스트만 모아 서브셋 폰트를 만들어 폰트 용량을 크게 줄이는 도구입니다.</p>
+								<ul class="tag-list">
+									<li>Unity 에디터 확장</li>
+									<li>Python</li>
+								</ul>
+							</a>
+						</li>
+					</ul>
+				</section>
+
 
 				<p class="portfolio-empty" hidden data-portfolio-empty>검색 결과가 없습니다. 다른 검색어를 입력하거나 기술 필터를 전체로 바꿔 보세요.</p>
 			</div>
@@ -375,74 +442,7 @@
 					<h2 class="section__title" id="career-title"><a class="section-link" href="/kr/ko/portpolios/career/" aria-label="경력 바로가기">경력</a></h2>
 					<p class="section__lead">회사에서는 Unity 클라이언트 프로그래머로 일했고, 2025년 7월부터는 부키즈를 공동창업해 앱을 만들고 있습니다.</p>
 				</div>
-				<ol class="career-list">
-					<li class="career">
-						<p class="career__period">2025.07 – 현재</p>
-						<div>
-							<h3 class="career__name">부키즈</h3>
-							<p class="career__role">공동창업</p>
-						</div>
-						<ul class="career__projects">
-							<li><a href="/kr/ko/portpolios/projects/bookids/">부키즈</a></li>
-						</ul>
-					</li>
-					<li class="career">
-						<p class="career__period">2025.05 – 2026.08</p>
-						<div>
-							<h3 class="career__name">교원구몬</h3>
-							<p class="career__role">대리</p>
-						</div>
-						<ul class="career__projects">
-							<li><a href="/kr/ko/portpolios/projects/kyowonKumonChatbot/">교원구몬 챗봇</a></li>
-							<li><a href="/kr/ko/portpolios/projects/smartKumonNUniverse/">스마트구몬N 유니버스</a></li>
-						</ul>
-					</li>
-					<li class="career">
-						<p class="career__period">2025.01 – 2025.05</p>
-						<div>
-							<h3 class="career__name">슈퍼픽시</h3>
-							<p class="career__role">대리</p>
-						</div>
-						<ul class="career__projects">
-							<li><a href="/kr/ko/portpolios/projects/aquascapeVR/">아쿠아스케이프VR</a></li>
-						</ul>
-					</li>
-					<li class="career">
-						<p class="career__period">2024.09 – 2024.12</p>
-						<div>
-							<h3 class="career__name">잼잼테라퓨틱스</h3>
-							<p class="career__role">대리</p>
-						</div>
-						<ul class="career__projects">
-							<li><a href="/kr/ko/portpolios/projects/jamjam400/">잼잼400</a></li>
-						</ul>
-					</li>
-					<li class="career">
-						<p class="career__period">2021.05 – 2024.03</p>
-						<div>
-							<h3 class="career__name">엔테크서비스</h3>
-							<p class="career__role">프리랜서, 대리</p>
-						</div>
-						<ul class="career__projects">
-							<li><a href="/kr/ko/portpolios/projects/juniverSchool/">쥬니버 스쿨</a></li>
-						</ul>
-					</li>
-					<li class="career">
-						<p class="career__period">2018.08 – 2020.12</p>
-						<div>
-							<h3 class="career__name">리얼위드</h3>
-							<p class="career__role">사원</p>
-						</div>
-						<ul class="career__projects">
-							<li><a href="/kr/ko/portpolios/projects/nationalMuseumChildrensMuseum/">국립중앙박물관 어린이박물관</a></li>
-							<li><a href="/kr/ko/portpolios/projects/mindColoringXR/">마인드컬러링XR</a></li>
-							<li><a href="/kr/ko/portpolios/projects/iScreamHomeLearn/">아이스크림 홈런</a></li>
-							<li><a href="/kr/ko/portpolios/projects/hiEnglishXR/">하이 잉글리시 XR</a></li>
-							<li><a href="/kr/ko/portpolios/projects/crackerGwacheonScienceMuseum/">크래커 국립과천과학관</a></li>
-							<li><a href="/kr/ko/portpolios/projects/nozyAndBeanstalk/">노지와 콩나무</a></li>
-						</ul>
-					</li>
-				</ol>
+				<ol class="career-list" data-csv="career"></ol>
 			</div>
 		</section>
 
@@ -461,147 +461,11 @@
 							<input type="search" placeholder="기술 검색 (예: Firebase)" autocomplete="off" spellcheck="false" data-skill-search>
 						</label>
 						<button class="filter-reset" type="button" data-skill-reset>초기화</button>
-						<p class="skill-summary" aria-live="polite" data-skill-summary></p>
+						<p class="skill-summary visually-hidden" aria-live="polite" data-skill-summary></p>
 					</div>
-					<div class="filter-list" role="group" aria-label="기술 분류">
-						<button class="filter-button" type="button" aria-pressed="true" data-skill-filter="all">전체</button>
-						<button class="filter-button" type="button" aria-pressed="false" data-skill-filter="언어">언어</button>
-						<button class="filter-button" type="button" aria-pressed="false" data-skill-filter="Unity 클라이언트">Unity 클라이언트</button>
-						<button class="filter-button" type="button" aria-pressed="false" data-skill-filter="그래픽스">그래픽스</button>
-						<button class="filter-button" type="button" aria-pressed="false" data-skill-filter="XR">XR</button>
-						<button class="filter-button" type="button" aria-pressed="false" data-skill-filter="네이티브 연동">네이티브 연동</button>
-						<button class="filter-button" type="button" aria-pressed="false" data-skill-filter="서버와 데이터">서버와 데이터</button>
-						<button class="filter-button" type="button" aria-pressed="false" data-skill-filter="품질과 분석">품질과 분석</button>
-						<button class="filter-button" type="button" aria-pressed="false" data-skill-filter="빌드와 협업">빌드와 협업</button>
-						<button class="filter-button" type="button" aria-pressed="false" data-skill-filter="AI">AI</button>
-					</div>
+					<div class="filter-list" role="group" aria-label="기술 분류"></div>
 				</div>
-				<dl class="skill-table" data-skill-table>
-					<div class="skill-row" data-skill-group="언어">
-						<dt>언어</dt>
-						<dd>
-							<ul class="tag-list">
-								<li data-skill>C#</li>
-								<li data-skill>Python</li>
-								<li data-skill>Java</li>
-								<li data-skill>Objective-C</li>
-								<li data-skill>JavaScript</li>
-							</ul>
-						</dd>
-					</div>
-					<div class="skill-row" data-skill-group="Unity 클라이언트">
-						<dt>Unity 클라이언트</dt>
-						<dd>
-							<ul class="tag-list">
-								<li data-skill>UGUI</li>
-								<li data-skill>Addressables</li>
-								<li data-skill>Asset Bundle</li>
-								<li data-skill>Localization</li>
-								<li data-skill>Spine</li>
-								<li data-skill>DOTween</li>
-								<li data-skill>UniRx</li>
-								<li data-skill>UniTask</li>
-								<li data-skill>AVPro</li>
-								<li data-skill>Mobile Notifications</li>
-								<li data-skill>Unity IAP</li>
-								<li data-skill>Unity Ads</li>
-								<li data-skill>Custom Editor</li>
-							</ul>
-						</dd>
-					</div>
-					<div class="skill-row" data-skill-group="그래픽스">
-						<dt>그래픽스</dt>
-						<dd>
-							<ul class="tag-list">
-								<li data-skill>Universal Render Pipeline</li>
-								<li data-skill>Shader Graph</li>
-								<li data-skill>VFX Graph</li>
-							</ul>
-						</dd>
-					</div>
-					<div class="skill-row" data-skill-group="XR">
-						<dt>XR</dt>
-						<dd>
-							<ul class="tag-list">
-								<li data-skill>XR Interaction Toolkit</li>
-								<li data-skill>Meta OVR</li>
-								<li data-skill>핸드 트래킹</li>
-								<li data-skill>혼합현실 공간 인식</li>
-								<li data-skill>Vuforia</li>
-								<li data-skill>Maxst</li>
-								<li data-skill>ARCore</li>
-								<li data-skill>Google VR</li>
-							</ul>
-						</dd>
-					</div>
-					<div class="skill-row" data-skill-group="네이티브 연동">
-						<dt>네이티브 연동</dt>
-						<dd>
-							<ul class="tag-list">
-								<li data-skill>Unity as a Library</li>
-								<li data-skill>Android·iOS 네이티브 플러그인</li>
-								<li data-skill>PostProcessBuild 자동화</li>
-							</ul>
-						</dd>
-					</div>
-					<div class="skill-row" data-skill-group="서버와 데이터">
-						<dt>서버와 데이터</dt>
-						<dd>
-							<ul class="tag-list">
-								<li data-skill>Firebase Authentication</li>
-								<li data-skill>Firestore</li>
-								<li data-skill>Firebase Realtime Database</li>
-								<li data-skill>Firebase Storage</li>
-								<li data-skill>Firebase Hosting</li>
-								<li data-skill>Firebase Functions</li>
-								<li data-skill>Firebase Admin SDK</li>
-								<li data-skill>Firebase Cloud Messaging</li>
-								<li data-skill>Unity Cloud Content Delivery</li>
-								<li data-skill>AWS S3</li>
-								<li data-skill>REST API</li>
-							</ul>
-						</dd>
-					</div>
-					<div class="skill-row" data-skill-group="품질과 분석">
-						<dt>품질과 분석</dt>
-						<dd>
-							<ul class="tag-list">
-								<li data-skill>Unity Profiler</li>
-								<li data-skill>Memory Profiler</li>
-								<li data-skill>Firebase Crashlytics</li>
-								<li data-skill>Google Analytics</li>
-								<li data-skill>Xcode</li>
-								<li data-skill>mLogcat</li>
-							</ul>
-						</dd>
-					</div>
-					<div class="skill-row" data-skill-group="빌드와 협업">
-						<dt>빌드와 협업</dt>
-						<dd>
-							<ul class="tag-list">
-								<li data-skill>Jenkins CI/CD</li>
-								<li data-skill>Git</li>
-								<li data-skill>GitHub CLI</li>
-								<li data-skill>SVN</li>
-							</ul>
-						</dd>
-					</div>
-					<div class="skill-row" data-skill-group="AI">
-						<dt>AI</dt>
-						<dd>
-							<ul class="tag-list">
-								<li data-skill>vLLM</li>
-								<li data-skill>Ollama</li>
-								<li data-skill>n8n</li>
-								<li data-skill>Supabase</li>
-								<li data-skill>Docker</li>
-								<li data-skill>Ubuntu</li>
-								<li data-skill>Vector RAG</li>
-								<li data-skill>생성형 AI</li>
-							</ul>
-						</dd>
-					</div>
-				</dl>
+				<dl class="skill-table" data-skill-table data-csv="skills"></dl>
 				<p class="skill-empty" hidden data-skill-empty>찾는 기술이 없습니다. 다른 이름으로 검색하거나 분류를 전체로 바꿔 보세요.</p>
 			</div>
 		</section>
@@ -611,28 +475,7 @@
 				<div class="section__header">
 					<h2 class="section__title" id="certificates-title"><a class="section-link" href="/kr/ko/portpolios/certificates/" aria-label="자격증 바로가기">자격증</a></h2>
 				</div>
-				<ul class="credential-list">
-						<li class="credential">
-							<span class="credential__date">2021.03</span>
-							<span class="credential__name">컴퓨터활용능력 1급</span>
-							<span class="credential__issuer">대한상공회의소</span>
-						</li>
-						<li class="credential">
-							<span class="credential__date">2018.05</span>
-							<span class="credential__name">정보처리기사</span>
-							<span class="credential__issuer">한국산업인력공단</span>
-						</li>
-						<li class="credential">
-							<span class="credential__date">2015.02</span>
-							<span class="credential__name">MOS Master</span>
-							<span class="credential__issuer">Microsoft</span>
-						</li>
-						<li class="credential">
-							<span class="credential__date">2013.06</span>
-							<span class="credential__name">워드프로세서</span>
-							<span class="credential__issuer">대한상공회의소</span>
-						</li>
-				</ul>
+				<ul class="credential-list" data-csv="certificates"></ul>
 			</div>
 		</section>
 	</main>

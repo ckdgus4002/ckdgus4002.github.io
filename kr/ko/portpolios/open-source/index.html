@@ -20,10 +20,12 @@
 	<meta name="twitter:card" content="summary_large_image">
 	<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-	<link rel="stylesheet" href="/assets/site.css?v=04f9aaa01bfa">
+	<link rel="stylesheet" href="/assets/site.css?v=7d0146af709a">
 	<!-- 메뉴 버튼은 스크립트가 있어야 동작하므로 스크립트가 꺼져 있으면 숨긴다 -->
 	<noscript><style>[data-menu-button] { display: none !important; }</style></noscript>
-	<script src="/assets/site.js?v=407f9cf4a45c" defer></script>
+	<script src="/assets/content-data.js?v=2631bc6d83c6" defer></script>
+	<script src="/assets/pdf-export.js?v=e16d9f86acc4" defer></script>
+	<script src="/assets/site.js?v=aa78d54df150" defer></script>
 	<script src="/assets/analytics.js?v=c1ddd80120e5" defer></script>
 	<script type="application/ld+json">
 	{
@@ -69,6 +71,10 @@
 	</header>
 
 	<main id="main">
+        <div class="container document-actions">
+            <button class="button" type="button" data-download-pdf>전체 포트폴리오 PDF 다운로드</button>
+            <p role="status" data-pdf-status></p>
+        </div>
 		<section class="section section--mist" id="portfolio" aria-labelledby="portfolio-title" data-analytics-section="portfolio" data-analytics-label="포트폴리오">
 			<div class="container">
 				<div class="section__header">
@@ -77,9 +83,10 @@
 				</div>
 
 				<div class="portfolio-toolbar" hidden data-portfolio-toolbar>
-					<div class="portfolio-tabs" role="navigation" aria-label="포트폴리오 분류">
-						<a class="portfolio-tab" href="/kr/ko/portpolios/projects/">프로젝트 <span data-portfolio-tab-count="projects">12</span></a>
-						<a class="portfolio-tab" aria-current="page" href="/kr/ko/portpolios/open-source/">오픈소스 <span data-portfolio-tab-count="open-source">3</span></a>
+					<div class="portfolio-tabs" role="group" aria-label="포트폴리오 분류">
+						<button class="portfolio-tab" type="button" aria-pressed="true" data-portfolio-category="all">전체보기 <span data-portfolio-tab-count="all">15</span></button>
+						<button class="portfolio-tab" type="button" aria-pressed="false" data-portfolio-category="projects">프로젝트 <span data-portfolio-tab-count="projects">12</span></button>
+						<button class="portfolio-tab" type="button" aria-pressed="false" data-portfolio-category="open-source">오픈소스 <span data-portfolio-tab-count="open-source">3</span></button>
 					</div>
 					<div class="portfolio-toolbar__row">
 						<label class="section-search">
@@ -98,6 +105,230 @@
 
 
 
+				<section class="portfolio-group" id="projects" aria-labelledby="projects-title" data-portfolio-panel>
+					<div class="portfolio-group__header">
+						<h3 class="portfolio-group__title" id="projects-title"><a class="section-link" href="/kr/ko/portpolios/projects/" aria-label="프로젝트 바로가기">프로젝트</a></h3>
+						<span class="portfolio-group__count">12<span class="visually-hidden">개</span></span>
+						<p class="portfolio-group__lead">누르면 작업 영상과 자세한 내용을 볼 수 있습니다.</p>
+					</div>
+					<ul class="project-grid">
+						<li>
+							<a class="project-card" href="/kr/ko/portpolios/projects/bookids/">
+								<div class="project-card__thumbnail">
+									<img src="https://i.ytimg.com/vi/uaDayzpCHiE/maxresdefault.jpg" width="640" height="360" alt="" loading="eager">
+								</div>
+								<div class="project-card__meta">
+									<span>부키즈</span>
+									<span>2025.07 – 진행 중</span>
+								</div>
+								<h4 class="project-card__name">부키즈</h4>
+								<p class="project-card__summary">영유아를 대상으로 하는 창의동화, 한글 교육, 놀이 Unity 앱입니다.</p>
+								<ul class="tag-list">
+									<li>Addressables</li>
+									<li>Firebase</li>
+									<li>LCHFramework</li>
+								</ul>
+							</a>
+						</li>
+						<li>
+							<a class="project-card" href="/kr/ko/portpolios/projects/kyowonKumonChatbot/">
+								<div class="project-card__thumbnail">
+									<img class="thumbnail--fill-height" src="https://i.ytimg.com/vi/RryQwGZxRfM/maxresdefault.jpg" width="640" height="360" alt="" loading="eager">
+								</div>
+								<div class="project-card__meta">
+									<span>교원구몬</span>
+									<span>2025.12 – 2026.08</span>
+								</div>
+								<h4 class="project-card__name">교원구몬 챗봇</h4>
+								<p class="project-card__summary">사내 데이터 보안을 위해 Vector RAG로 구축한 AI 챗봇입니다.</p>
+								<ul class="tag-list">
+									<li>vLLM</li>
+									<li>Vector RAG</li>
+									<li>n8n</li>
+								</ul>
+							</a>
+						</li>
+						<li>
+							<a class="project-card" href="/kr/ko/portpolios/projects/smartKumonNUniverse/">
+								<div class="project-card__thumbnail">
+									<img src="https://i.ytimg.com/vi/MRv3EIb7z-c/hqdefault.jpg" width="640" height="360" alt="" loading="eager">
+								</div>
+								<div class="project-card__meta">
+									<span>교원구몬</span>
+									<span>2025.05 – 2026.08</span>
+								</div>
+								<h4 class="project-card__name">스마트구몬N 유니버스</h4>
+								<p class="project-card__summary">구몬 학생을 대상으로 하는 Unity 게임 앱입니다.</p>
+								<ul class="tag-list">
+									<li>Unity as a Library</li>
+									<li>Unity Profiler</li>
+								</ul>
+							</a>
+						</li>
+						<li>
+							<a class="project-card" href="/kr/ko/portpolios/projects/aquascapeVR/">
+								<div class="project-card__thumbnail">
+									<img class="thumbnail--fill-height" src="https://i.ytimg.com/vi/3uXhVr6sH50/hqdefault.jpg" width="640" height="360" alt="" loading="lazy">
+								</div>
+								<div class="project-card__meta">
+									<span>슈퍼픽시</span>
+									<span>2025.01 – 2025.05</span>
+								</div>
+								<h4 class="project-card__name">아쿠아스케이프VR</h4>
+								<p class="project-card__summary">수조를 가꾸는 VR 샌드박스 게임입니다.</p>
+								<ul class="tag-list">
+									<li>Meta Quest</li>
+									<li>XR Interaction Toolkit</li>
+									<li>핸드 트래킹</li>
+								</ul>
+							</a>
+						</li>
+						<li>
+							<a class="project-card" href="/kr/ko/portpolios/projects/jamjam400/">
+								<div class="project-card__thumbnail">
+									<img src="https://i.ytimg.com/vi/4yEM84vjUJI/maxresdefault.jpg" width="640" height="360" alt="" loading="lazy">
+								</div>
+								<div class="project-card__meta">
+									<span>잼잼테라퓨틱스</span>
+									<span>2024.09 – 2024.12</span>
+								</div>
+								<h4 class="project-card__name">잼잼400</h4>
+								<p class="project-card__summary">6세 이하 아이들의 치료를 목적으로 하는 Unity 게임입니다.</p>
+								<ul class="tag-list">
+									<li>Addressables</li>
+									<li>Jenkins CI/CD</li>
+									<li>Localization</li>
+								</ul>
+							</a>
+						</li>
+						<li>
+							<a class="project-card" href="/kr/ko/portpolios/projects/juniverSchool/">
+								<div class="project-card__thumbnail">
+									<img src="https://i.ytimg.com/vi/vUywrlUspAI/hqdefault.jpg" width="640" height="360" alt="" loading="lazy">
+								</div>
+								<div class="project-card__meta">
+									<span>엔테크서비스</span>
+									<span>2021.05 – 2024.03</span>
+								</div>
+								<h4 class="project-card__name">쥬니버 스쿨</h4>
+								<p class="project-card__summary">4~7세를 대상으로 하는 에듀 게임 앱입니다.</p>
+								<ul class="tag-list">
+									<li>Addressables</li>
+									<li>Spine</li>
+									<li>Jenkins CI/CD</li>
+								</ul>
+							</a>
+						</li>
+						<li>
+							<a class="project-card" href="/kr/ko/portpolios/projects/nationalMuseumChildrensMuseum/">
+								<div class="project-card__thumbnail">
+									<img src="https://i.ytimg.com/vi/Nw0Tk7Q62fE/hqdefault.jpg" width="640" height="360" alt="" loading="lazy">
+								</div>
+								<div class="project-card__meta">
+									<span>리얼위드</span>
+									<span>2020.11 – 2020.12</span>
+								</div>
+								<h4 class="project-card__name">국립중앙박물관 어린이박물관</h4>
+								<p class="project-card__summary">AR 교육 앱입니다.</p>
+								<ul class="tag-list">
+									<li>AR</li>
+									<li>Maxst</li>
+									<li>PostProcessBuild</li>
+								</ul>
+							</a>
+						</li>
+						<li>
+							<a class="project-card" href="/kr/ko/portpolios/projects/mindColoringXR/">
+								<div class="project-card__thumbnail">
+									<img src="https://i.ytimg.com/vi/faymztPUo7o/maxresdefault.jpg" width="640" height="360" alt="" loading="lazy">
+								</div>
+								<div class="project-card__meta">
+									<span>리얼위드</span>
+									<span>2018.08 – 2020.12</span>
+								</div>
+								<h4 class="project-card__name">마인드컬러링XR</h4>
+								<p class="project-card__summary">색칠한 이미지를 바탕으로 심리를 분석하는 AR 앱입니다.</p>
+								<ul class="tag-list">
+									<li>AR</li>
+									<li>Firebase</li>
+									<li>Unity IAP</li>
+								</ul>
+							</a>
+						</li>
+						<li>
+							<a class="project-card" href="/kr/ko/portpolios/projects/iScreamHomeLearn/">
+								<div class="project-card__thumbnail">
+									<img src="https://i.ytimg.com/vi/QIF3HUvM8U4/hqdefault.jpg" width="640" height="360" alt="" loading="lazy">
+								</div>
+								<div class="project-card__meta">
+									<span>리얼위드</span>
+									<span>2019.06 – 2020.06</span>
+								</div>
+								<h4 class="project-card__name">아이스크림 홈런</h4>
+								<p class="project-card__summary">Android 네이티브 앱과 연계되는 Unity 게임 콘텐츠입니다.</p>
+								<ul class="tag-list">
+									<li>AR</li>
+									<li>ARCore</li>
+									<li>Asset Bundle</li>
+								</ul>
+							</a>
+						</li>
+						<li>
+							<a class="project-card" href="/kr/ko/portpolios/projects/hiEnglishXR/">
+								<div class="project-card__thumbnail">
+									<img src="https://i.ytimg.com/vi/tSDpbwb5II8/maxresdefault.jpg" width="640" height="360" alt="" loading="lazy">
+								</div>
+								<div class="project-card__meta">
+									<span>리얼위드</span>
+									<span>2019.10 – 2019.12</span>
+								</div>
+								<h4 class="project-card__name">하이 잉글리시 XR</h4>
+								<p class="project-card__summary">10살 미만 아이들을 위한 VR·AR 영어 교육 콘텐츠입니다.</p>
+								<ul class="tag-list">
+									<li>VR</li>
+									<li>AR</li>
+									<li>Speech Recognition</li>
+								</ul>
+							</a>
+						</li>
+						<li>
+							<a class="project-card" href="/kr/ko/portpolios/projects/crackerGwacheonScienceMuseum/">
+								<div class="project-card__thumbnail">
+									<img src="https://i.ytimg.com/vi/aVBGV5lGLzI/hqdefault.jpg" width="640" height="360" alt="" loading="lazy">
+								</div>
+								<div class="project-card__meta">
+									<span>리얼위드</span>
+									<span>2019.01 – 2019.04</span>
+								</div>
+								<h4 class="project-card__name">크래커 국립과천과학관</h4>
+								<p class="project-card__summary">Android, iOS 네이티브 앱과 연계되는 AR 게임 콘텐츠입니다.</p>
+								<ul class="tag-list">
+									<li>AR</li>
+									<li>네이티브 플러그인</li>
+									<li>자이로 센서</li>
+								</ul>
+							</a>
+						</li>
+						<li>
+							<a class="project-card" href="/kr/ko/portpolios/projects/nozyAndBeanstalk/">
+								<div class="project-card__thumbnail">
+									<img class="thumbnail--fill-height" src="https://i.ytimg.com/vi/F6_CmxFF_hk/hqdefault.jpg" width="640" height="360" alt="" loading="lazy">
+								</div>
+								<div class="project-card__meta">
+									<span>리얼위드</span>
+									<span>2018.11 – 2019.01</span>
+								</div>
+								<h4 class="project-card__name">노지와 콩나무</h4>
+								<p class="project-card__summary">Unity로 만든 2D 게임입니다.</p>
+								<ul class="tag-list">
+									<li>UGUI</li>
+									<li>Google Play Games Services</li>
+								</ul>
+							</a>
+						</li>
+					</ul>
+				</section>
+
 				<section class="portfolio-group" id="open-source" aria-labelledby="open-source-title" data-portfolio-panel>
 					<div class="portfolio-group__header">
 						<h3 class="portfolio-group__title" id="open-source-title"><a class="section-link" href="/kr/ko/portpolios/open-source/" aria-label="오픈소스 바로가기">오픈소스</a></h3>
@@ -108,7 +339,7 @@
 						<li>
 							<a class="project-card" href="https://github.com/ckdgus4002/LCHFramework">
 								<div class="project-card__thumbnail">
-									<img src="https://raw.githubusercontent.com/ckdgus4002/LCHFramework/refs/heads/main/Documentation~/cover.png" width="420" height="280" alt="" loading="eager">
+									<img src="/assets/lchframework-toolbox.png" width="420" height="280" alt="" loading="eager">
 								</div>
 								<div class="project-card__meta">
 									<span>깃허브 저장소</span>
