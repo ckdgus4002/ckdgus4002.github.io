@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="icon" href="/favicon.ico" type="image/x-icon">
+	<title>페이지를 찾을 수 없습니다 - LCH</title>
+	<meta name="robots" content="noindex">
+	<script>
+		// lch.kr/portpolios 처럼 나라·언어 없이 들어온 주소에 기본값 kr/ko 를 붙여서 다시 연다
+		(function () {
+			const defaultCountry = "kr";
+			const defaultLanguage = "ko";
+			const countries = ["kr"];
+			const languages = ["ko", "en"];
+			const segments = location.pathname.split("/").filter(Boolean);
+			let path = segments;
+			if (!countries.includes(path[0])) path = [defaultCountry, defaultLanguage, ...path];
+			else if (!languages.includes(path[1])) path = [path[0], defaultLanguage, ...path.slice(1)];
+			// 나라·언어가 이미 맞는데도 없는 주소라면 이 안내 페이지를 그대로 보여 준다
+			if (path === segments && path.length > 2) return;
+			// 나라·언어만 있는 주소(/kr/ko)는 따로 페이지가 없으므로 홈으로 보낸다
+			const target = path.length <= 2 ? "/" : "/" + path.join("/") + (location.pathname.endsWith("/") ? "/" : "");
+			location.replace(target + location.search + location.hash);
+		})();
+	</script>
+	<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+	<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body id="top">
+	<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+	<header class="site-header">
+		<div class="container site-header__inner">
+			<a class="home-button" href="/"><img src="/assets/logo.png" width="206" height="80" alt="LCH 홈"></a>
+			<nav class="site-navigation" aria-label="주 메뉴">
+				<ul>
+					<li><a href="/kr/ko/portpolios/#projects">프로젝트</a></li>
+					<li><a href="/kr/ko/portpolios/#career">경력</a></li>
+					<li><a href="/kr/ko/portpolios/#introduction">소개</a></li>
+					<li><a href="/kr/ko/portpolios/#skills">기술</a></li>
+					<li><a href="/kr/ko/portpolios/#open-source">오픈소스</a></li>
+					<li><a href="#contact">연락처</a></li>
+				</ul>
+			</nav>
+		</div>
+	</header>
+
+	<main id="main">
+		<section class="container not-found" aria-labelledby="not-found-title">
+			<h1 class="not-found__title" id="not-found-title">페이지를 찾을 수 없습니다</h1>
+			<p class="not-found__text">주소가 바뀌었거나 없는 페이지입니다. 전체 포트폴리오에서 찾아 주세요.</p>
+			<a class="button button--primary" href="/kr/ko/portpolios/">전체 포트폴리오 보기</a>
+		</section>
+	</main>
+
+	<footer class="site-footer" id="contact" aria-labelledby="contact-title">
+		<div class="container site-footer__inner">
+			<h2 class="site-footer__title" id="contact-title">연락처</h2>
+			<p class="site-footer__text">Unity 개발 채용이나 협업 제안은 메일로 보내 주세요.</p>
+			<a class="site-footer__email" href="mailto:lch@lch.kr">lch@lch.kr</a>
+			<div class="site-footer__links">
+				<a class="button button--on-dark" href="https://github.com/ckdgus4002"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 6 3 10l4 4M13 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>GitHub</a>
+				<a class="button button--on-dark" href="https://www.youtube.com/playlist?list=PLNDBsu1GDAP-5XhOIUwErlrpQLLYluu48"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5-13-7.5Z" fill="currentColor"/></svg>YouTube 재생목록</a>
+			</div>
+			<div class="site-footer__bottom">
+				<span>Copyright (c) 2026 LCH (lch@lch.kr). All rights reserved.</span>
+				<a href="#top">맨 위로</a>
+			</div>
+		</div>
+	</footer>
+</body>
+</html>
