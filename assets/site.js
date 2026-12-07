@@ -65,28 +65,31 @@ const siteHeader = document.querySelector("[data-site-header]");
 const menuButton = document.querySelector("[data-menu-button]");
 
 function setMenuOpen(isOpen) {
+	if (!siteHeader || !menuButton) return;
 	siteHeader.classList.toggle("is-menu-open", isOpen);
 	menuButton.setAttribute("aria-expanded", String(isOpen));
 }
 
-menuButton.addEventListener("click", () => setMenuOpen(!siteHeader.classList.contains("is-menu-open")));
+if (siteHeader && menuButton) {
+	menuButton.addEventListener("click", () => setMenuOpen(!siteHeader.classList.contains("is-menu-open")));
 
-document.addEventListener("click", (event) => {
-	if (!siteHeader.classList.contains("is-menu-open")) return;
-	// 메뉴 안의 링크를 누르거나 메뉴 바깥을 누르면 닫는다
-	if (event.target.closest(".site-navigation a") || !siteHeader.contains(event.target)) setMenuOpen(false);
-});
+	document.addEventListener("click", (event) => {
+		if (!siteHeader.classList.contains("is-menu-open")) return;
+		// 메뉴 안의 링크를 누르거나 메뉴 바깥을 누르면 닫는다
+		if (event.target.closest(".site-navigation a") || !siteHeader.contains(event.target)) setMenuOpen(false);
+	});
 
-document.addEventListener("keydown", (event) => {
-	if (event.key !== "Escape" || !siteHeader.classList.contains("is-menu-open")) return;
-	setMenuOpen(false);
-	menuButton.focus();
-});
+	document.addEventListener("keydown", (event) => {
+		if (event.key !== "Escape" || !siteHeader.classList.contains("is-menu-open")) return;
+		setMenuOpen(false);
+		menuButton.focus();
+	});
 
-// 넓은 화면으로 바뀌면 메뉴 버튼이 사라지므로 펼친 상태도 되돌린다
-matchMedia("(min-width: 721px)").addEventListener("change", (event) => {
-	if (event.matches) setMenuOpen(false);
-});
+	// 넓은 화면으로 바뀌면 메뉴 버튼이 사라지므로 펼친 상태도 되돌린다
+	matchMedia("(min-width: 721px)").addEventListener("change", (event) => {
+		if (event.matches) setMenuOpen(false);
+	});
+}
 
 // 검색어 비교
 // 영어는 낱말 첫머리부터 맞아야 찾고(AR 로 Library 가 찾아지지 않도록), 한국어는 띄어쓰기가 달라도 찾는다(스마트구몬 → 스마트 구몬)
@@ -132,216 +135,6 @@ function matchesTerms(terms, key, compactKey) {
 	return terms.every((term) => term.pattern.test(term.isHangul ? compactKey : key));
 }
 
-function appendHighlighted(element, text, terms) {
-	const key = normalize(text);
-	const ranges = terms
-		.map((term) => term.pattern.exec(key))
-		.filter(Boolean)
-		.map((match) => [match.index + (match[1] || "").length, match.index + match[0].length])
-		.sort((a, b) => a[0] - b[0]);
-	let position = 0;
-	ranges.forEach(([start, end]) => {
-		if (end <= position) return;
-		const from = Math.max(start, position);
-		const mark = document.createElement("mark");
-		mark.textContent = text.slice(from, end);
-		element.append(text.slice(position, from), mark);
-		position = end;
-	});
-	element.append(text.slice(position));
-}
-
-// 사이트 검색
-const searchDialog = document.querySelector("[data-search-dialog]");
-const searchInput = document.querySelector("[data-search-input]");
-const searchResults = document.querySelector("[data-search-results]");
-const searchStatus = document.querySelector("[data-search-status]");
-const searchSuggestions = document.querySelector("[data-search-suggestions]");
-const searchTypes = ["프로젝트", "오픈소스", "기술"];
-// 기술은 가짓수가 많아서 다른 결과가 밀려나지 않도록 몇 개만 보여 준다
-const searchLimitByType = { "기술": 8 };
-let searchEntries = null;
-let searchOptions = [];
-let activeOptionIndex = -1;
-
-async function loadSearchEntries() {
-	if (!searchEntries) {
-		const response = await fetch("/assets/search-index.json");
-		if (!response.ok) throw new Error(response.status);
-		searchEntries = (await response.json()).map((entry) => {
-			const key = normalize([entry.title, ...entry.meta, ...entry.tags, entry.description, entry.text].join(" "));
-			const titleKey = normalize(entry.title);
-			return { ...entry, key, compactKey: key.replace(/\s+/g, ""), titleKey, compactTitleKey: titleKey.replace(/\s+/g, "") };
-		});
-	}
-	return searchEntries;
-}
-
-function setActiveOption(index, shouldScroll = true) {
-	searchOptions[activeOptionIndex]?.setAttribute("aria-selected", "false");
-	activeOptionIndex = index;
-	const option = searchOptions[index];
-	if (!option) {
-		searchInput.removeAttribute("aria-activedescendant");
-		return;
-	}
-	option.setAttribute("aria-selected", "true");
-	searchInput.setAttribute("aria-activedescendant", option.id);
-	if (shouldScroll) option.scrollIntoView({ block: "nearest" });
-}
-
-function createSearchOption(entry, terms) {
-	const option = document.createElement("a");
-	const title = document.createElement("span");
-	option.className = "search-result";
-	option.id = "search-option-" + searchOptions.length;
-	option.href = entry.url;
-	option.tabIndex = -1;
-	option.setAttribute("role", "option");
-	option.setAttribute("aria-selected", "false");
-	title.className = "search-result__title";
-	appendHighlighted(title, entry.title, terms);
-	option.append(title);
-	if (entry.meta.length) {
-		const meta = document.createElement("span");
-		meta.className = "search-result__meta";
-		entry.meta.forEach((value) => {
-			const item = document.createElement("span");
-			item.textContent = value;
-			meta.append(item);
-		});
-		option.append(meta);
-	}
-	if (entry.description) {
-		const description = document.createElement("span");
-		description.className = "search-result__description";
-		description.textContent = entry.description;
-		option.append(description);
-	}
-	searchOptions.push(option);
-	return option;
-}
-
-async function renderSearch() {
-	const query = searchInput.value;
-	const terms = createTerms(query);
-	setActiveOption(-1);
-	searchOptions = [];
-	searchResults.replaceChildren();
-	searchInput.setAttribute("aria-expanded", "false");
-	searchStatus.classList.remove("visually-hidden");
-	searchSuggestions.hidden = terms.length > 0;
-	if (!terms.length) {
-		searchStatus.textContent = "프로젝트 이름, 회사, 기술로 찾을 수 있습니다.";
-		return;
-	}
-
-	let entries;
-	try {
-		entries = await loadSearchEntries();
-	} catch {
-		searchStatus.textContent = "검색 목록을 불러오지 못했습니다. 잠시 뒤 다시 찾아 주세요.";
-		return;
-	}
-	// 목록을 불러오는 사이에 검색어가 바뀌었으면 새 검색어 쪽이 그린다
-	if (query !== searchInput.value) return;
-
-	const matches = entries.filter((entry) => matchesTerms(terms, entry.key, entry.compactKey));
-	const isTitleMatch = (entry) => matchesTerms(terms, entry.titleKey, entry.compactTitleKey);
-	searchTypes.forEach((type, typeIndex) => {
-		// 이름에서 찾은 결과를 앞에 둔다
-		const typeMatches = matches.filter((entry) => entry.type === type).sort((a, b) => isTitleMatch(b) - isTitleMatch(a));
-		if (!typeMatches.length) return;
-		const group = document.createElement("div");
-		const title = document.createElement("p");
-		group.className = "search-group";
-		group.setAttribute("role", "group");
-		group.setAttribute("aria-labelledby", "search-group-" + typeIndex);
-		title.className = "search-group__title";
-		title.id = "search-group-" + typeIndex;
-		title.setAttribute("role", "presentation");
-		title.textContent = type;
-		group.append(title, ...typeMatches.slice(0, searchLimitByType[type] || typeMatches.length).map((entry) => createSearchOption(entry, terms)));
-		searchResults.append(group);
-	});
-
-	const count = searchOptions.length;
-	searchInput.setAttribute("aria-expanded", String(count > 0));
-	searchStatus.classList.toggle("visually-hidden", count > 0);
-	searchStatus.textContent = count ? "결과 " + count + "개" : "‘" + query.trim() + "’에 맞는 결과가 없습니다. 다른 낱말로 찾아 보세요.";
-}
-
-function openSearch() {
-	if (searchDialog.open) return;
-	setMenuOpen(false);
-	searchDialog.showModal();
-	searchInput.select();
-	renderSearch();
-}
-
-document.querySelectorAll("[data-search-open]").forEach((button) => button.addEventListener("click", openSearch));
-searchDialog.querySelector("[data-search-close]").addEventListener("click", () => searchDialog.close());
-closeOnBackdropClick(searchDialog);
-searchInput.addEventListener("input", renderSearch);
-
-searchInput.addEventListener("keydown", (event) => {
-	// 한글을 조합하는 중에 누른 Enter·방향키는 글자를 마무리하는 키이므로 넘긴다
-	if (event.isComposing || event.keyCode === 229) return;
-	if (event.key === "Escape") {
-		// 검색 칸은 Esc 를 누르면 글자만 지우고 창은 닫지 않으므로 바로 닫는다
-		event.preventDefault();
-		searchDialog.close();
-	} else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
-		if (!searchOptions.length) return;
-		event.preventDefault();
-		const step = event.key === "ArrowDown" ? 1 : -1;
-		const start = activeOptionIndex === -1 ? (step === 1 ? -1 : 0) : activeOptionIndex;
-		setActiveOption((start + step + searchOptions.length) % searchOptions.length);
-	} else if (event.key === "Enter") {
-		const option = searchOptions[activeOptionIndex] || searchOptions[0];
-		if (!option) return;
-		event.preventDefault();
-		option.click();
-	}
-});
-
-searchResults.addEventListener("pointermove", (event) => {
-	const option = event.target.closest("[role=option]");
-	if (option) setActiveOption(searchOptions.indexOf(option), false);
-});
-
-searchResults.addEventListener("click", (event) => {
-	const option = event.target.closest("[role=option]");
-	if (!option) return;
-	const url = new URL(option.href);
-	// 기술 목록이 있는 페이지에서 기술을 고르면 새로 불러오지 않고 바로 거른다
-	if (!skillToolbar || url.pathname !== location.pathname || !url.searchParams.has("skill")) return;
-	event.preventDefault();
-	searchDialog.close();
-	showSkill(url.searchParams.get("skill"));
-});
-
-searchSuggestions.addEventListener("click", (event) => {
-	const button = event.target.closest("[data-search-suggestion]");
-	if (!button) return;
-	searchInput.value = button.textContent;
-	searchInput.focus();
-	renderSearch();
-});
-
-// 뒤로 가기로 돌아왔을 때 검색 창이 열린 채로 남지 않게 한다
-window.addEventListener("pagehide", () => searchDialog.close());
-
-document.addEventListener("keydown", (event) => {
-	if (event.defaultPrevented || event.isComposing || document.querySelector("dialog[open]")) return;
-	const isTyping = event.target.closest("input, textarea, select, [contenteditable]");
-	const isShortcut = event.key.toLowerCase() === "k" && (event.metaKey || event.ctrlKey);
-	const isSlash = event.key === "/" && !isTyping && !event.metaKey && !event.ctrlKey && !event.altKey;
-	if (!isShortcut && !isSlash) return;
-	event.preventDefault();
-	openSearch();
-});
-
 // 카카오톡으로 연락하기
 // 안드로이드에서는 QR 주소가 카카오톡을 바로 열어 주지만 아이폰에서는 카카오톡 소개 페이지로 넘어가므로,
 // 카카오톡이 QR 주소를 받았을 때 여는 주소(kakaotalkqrcode://)로 바로 연다. 컴퓨터에서는 휴대폰으로 찍을 QR 코드를 보여 준다
@@ -352,19 +145,22 @@ const isAppleMobile = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintos
 
 document.addEventListener("click", (event) => {
 	const link = event.target.closest("[data-kakao-talk]");
-	if (!link || isAndroid) return;
+	if (!link || isAndroid || (!isAppleMobile && !kakaoTalkDialog)) return;
 	event.preventDefault();
 	if (isAppleMobile) location.href = "kakaotalkqrcode://" + new URL(link.href).pathname.split("/").pop();
 	else kakaoTalkDialog.showModal();
 });
 
-kakaoTalkDialog.querySelector("[data-kakao-talk-close]").addEventListener("click", () => kakaoTalkDialog.close());
-closeOnBackdropClick(kakaoTalkDialog);
+if (kakaoTalkDialog) {
+	kakaoTalkDialog.querySelector("[data-kakao-talk-close]")?.addEventListener("click", () => kakaoTalkDialog.close());
+	closeOnBackdropClick(kakaoTalkDialog);
+}
 
 // 기술 검색과 분류
 const skillToolbar = document.querySelector("[data-skill-toolbar]");
 const skillSearch = document.querySelector("[data-skill-search]");
 const skillSummary = document.querySelector("[data-skill-summary]");
+const skillReset = document.querySelector("[data-skill-reset]");
 const skillTable = document.querySelector("[data-skill-table]");
 const skillEmpty = document.querySelector("[data-skill-empty]");
 const skillRows = [...document.querySelectorAll("[data-skill-group]")];
@@ -393,6 +189,7 @@ function filterSkills() {
 	skillTable.hidden = shown === 0;
 	skillEmpty.hidden = shown > 0;
 	skillSummary.textContent = shown === total ? "기술 " + total + "개" : "기술 " + total + "개 중 " + shown + "개";
+	if (skillReset) skillReset.disabled = !skillSearch.value && selectedSkillGroup === "all";
 }
 
 function selectSkillGroup(group) {
@@ -401,17 +198,141 @@ function selectSkillGroup(group) {
 	filterSkills();
 }
 
-function showSkill(name) {
-	skillSearch.value = name;
-	selectSkillGroup("all");
-	document.getElementById("skills").scrollIntoView();
-}
-
-if (skillToolbar) {
-	skillToolbar.hidden = false;
-	// 사이트 검색에서 기술을 골라 들어오면 주소의 ?skill= 값으로 거른다
+if (skillToolbar && skillSearch && skillSummary && skillTable && skillEmpty) {
+	// 기존에 공유한 기술 링크의 ?skill= 값도 계속 지원한다
 	skillSearch.value = new URLSearchParams(location.search).get("skill") || "";
 	skillSearch.addEventListener("input", filterSkills);
 	skillFilterButtons.forEach((button) => button.addEventListener("click", () => selectSkillGroup(button.dataset.skillFilter)));
+	skillReset?.addEventListener("click", () => {
+		skillSearch.value = "";
+		selectSkillGroup("all");
+		skillSearch.focus();
+	});
 	filterSkills();
+	skillToolbar.hidden = false;
+}
+
+// 포트폴리오 안에서만 검색하고, 프로젝트와 오픈소스를 탭으로 나눈다
+const portfolioToolbar = document.querySelector("[data-portfolio-toolbar]");
+
+if (portfolioToolbar) {
+	const search = portfolioToolbar.querySelector("[data-portfolio-search]");
+	const filter = portfolioToolbar.querySelector("[data-portfolio-filter]");
+	const reset = portfolioToolbar.querySelector("[data-portfolio-reset]");
+	const summary = portfolioToolbar.querySelector("[data-portfolio-summary]");
+	const empty = document.querySelector("[data-portfolio-empty]");
+	const tabs = [...portfolioToolbar.querySelectorAll("[data-portfolio-tab]")];
+	const groups = [...document.querySelectorAll("[data-portfolio-panel]")].map((panel) => {
+		const items = [...panel.querySelectorAll(".project-grid > li")].map((element) => {
+			const card = element.querySelector(".project-card");
+			const key = normalize(card.textContent);
+			const tags = [...card.querySelectorAll(".tag-list li")].map((tag) => tag.textContent.trim());
+			return { element, key, compactKey: key.replace(/\s+/g, ""), tags };
+		});
+		return { panel, items, id: panel.id, count: panel.querySelector(".portfolio-group__count") };
+	});
+	const allTags = [...new Set(groups.flatMap((group) => group.items.flatMap((item) => item.tags)))];
+	let selectedTab = location.hash === "#open-source" ? "open-source" : "projects";
+
+	allTags.sort((a, b) => a.localeCompare(b, "ko")).forEach((tag) => {
+		const option = document.createElement("option");
+		option.value = tag;
+		option.textContent = tag;
+		filter.append(option);
+	});
+
+	groups.forEach(({ panel, id }) => {
+		panel.setAttribute("role", "tabpanel");
+		panel.setAttribute("aria-labelledby", id + "-tab");
+		panel.tabIndex = 0;
+	});
+
+	function renderPortfolio() {
+		const terms = createTerms(search.value);
+		groups.forEach((group) => {
+			let shown = 0;
+			group.items.forEach((item) => {
+				const isShown = (filter.value === "all" || item.tags.includes(filter.value))
+					&& matchesTerms(terms, item.key, item.compactKey);
+				item.element.hidden = !isShown;
+				if (isShown) shown += 1;
+			});
+			const tab = tabs.find((button) => button.dataset.portfolioTab === group.id);
+			const isActive = group.id === selectedTab;
+			tab.setAttribute("aria-selected", String(isActive));
+			tab.tabIndex = isActive ? 0 : -1;
+			tab.querySelector("[data-portfolio-tab-count]").textContent = shown;
+			group.panel.hidden = !isActive;
+			if (group.count) {
+				const unit = document.createElement("span");
+				unit.className = "visually-hidden";
+				unit.textContent = "개";
+				group.count.replaceChildren(String(shown), unit);
+			}
+			if (isActive) {
+				const label = group.id === "projects" ? "프로젝트" : "오픈소스";
+				summary.textContent = shown === group.items.length
+					? label + " " + shown + "개"
+					: label + " " + group.items.length + "개 중 " + shown + "개";
+				empty.hidden = shown > 0;
+				empty.textContent = "조건에 맞는 " + label + "가 없습니다. 검색어나 기술 필터를 바꾸거나 초기화해 보세요.";
+			}
+		});
+		reset.disabled = !search.value && filter.value === "all";
+	}
+
+	function selectPortfolioTab(id, updateAddress = false) {
+		if (!groups.some((group) => group.id === id)) return;
+		selectedTab = id;
+		renderPortfolio();
+		if (updateAddress) {
+			const url = new URL(location.href);
+			url.hash = id;
+			history.replaceState(history.state, "", url);
+		}
+	}
+
+	tabs.forEach((tab, index) => {
+		tab.addEventListener("click", () => selectPortfolioTab(tab.dataset.portfolioTab, true));
+		tab.addEventListener("keydown", (event) => {
+			if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
+			let nextIndex;
+			if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
+			else if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
+			else if (event.key === "Home") nextIndex = 0;
+			else if (event.key === "End") nextIndex = tabs.length - 1;
+			else return;
+			event.preventDefault();
+			selectPortfolioTab(tabs[nextIndex].dataset.portfolioTab, true);
+			tabs[nextIndex].focus();
+		});
+	});
+	search.addEventListener("input", renderPortfolio);
+	filter.addEventListener("change", renderPortfolio);
+	reset.addEventListener("click", () => {
+		search.value = "";
+		filter.value = "all";
+		renderPortfolio();
+		search.focus();
+	});
+
+	// 같은 해시를 다시 눌러도, 숨겨진 탭을 먼저 펼친 뒤 브라우저가 해당 구역으로 이동하게 한다
+	document.addEventListener("click", (event) => {
+		if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+		const link = event.target.closest("a[href]");
+		if (!link || link.hasAttribute("download") || (link.target && link.target !== "_self")) return;
+		const url = new URL(link.href);
+		if (url.origin !== location.origin || url.pathname !== location.pathname || url.search !== location.search) return;
+		selectPortfolioTab(url.hash.slice(1));
+	});
+	window.addEventListener("hashchange", () => {
+		const group = groups.find((item) => "#" + item.id === location.hash);
+		if (!group) return;
+		const wasHidden = group.panel.hidden;
+		selectPortfolioTab(group.id);
+		if (wasHidden) group.panel.scrollIntoView({ block: "start" });
+	});
+
+	renderPortfolio();
+	portfolioToolbar.hidden = false;
 }
