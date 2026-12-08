@@ -20,11 +20,11 @@
 	<meta name="twitter:card" content="summary_large_image">
 	<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-	<link rel="stylesheet" href="/assets/site.css?v=18ad05d28d79">
+	<link rel="stylesheet" href="/assets/site.css?v=a673070d9029">
 	<!-- 메뉴 버튼은 스크립트가 있어야 동작하므로 스크립트가 꺼져 있으면 숨긴다 -->
 	<noscript><style>[data-menu-button] { display: none !important; }</style></noscript>
 	<script src="/assets/content-data.js?v=121a695ce4a3" defer></script>
-	<script src="/assets/pdf-export.js?v=9c60aa1ce6ac" defer></script>
+	<script src="/assets/pdf-export.js?v=be3d6c32e513" defer></script>
 	<script src="/assets/site.js?v=ea5b0f67377d" defer></script>
 	<script src="/assets/analytics.js?v=c1ddd80120e5" defer></script>
 </head>
@@ -34,23 +34,10 @@
 	<header class="site-header" data-site-header>
 		<div class="container site-header__inner">
 			<a class="home-button" href="/"><img src="/assets/logo.png" width="206" height="80" alt="LCH 홈"></a>
-			<nav class="site-navigation" id="site-navigation" aria-label="주 메뉴">
-				<ul class="navigation-list">
-					<li class="navigation-item"><a href="/kr/ko/portpolios/profile/">프로필</a></li>
-					<li class="navigation-item"><a href="/kr/ko/portpolios/introduction/">자기소개</a></li>
-					<li class="navigation-item">
-						<a href="/kr/ko/portpolios/projects/">포트폴리오<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-						<ul class="navigation-submenu">
-							<li><a href="/kr/ko/portpolios/projects/">프로젝트</a></li>
-							<li><a href="/kr/ko/portpolios/openSource/">오픈소스</a></li>
-						</ul>
-					</li>
-					<li class="navigation-item"><a href="/kr/ko/portpolios/career/">경력</a></li>
-					<li class="navigation-item"><a href="/kr/ko/portpolios/skills/">기술</a></li>
-					<li class="navigation-item"><a href="/kr/ko/portpolios/contact/">연락처</a></li>
-				</ul>
+			<nav class="primary-links" aria-label="주 메뉴">
+				<a href="/kr/ko/">CI</a>
+				<a href="/kr/ko/portpolios/">포트폴리오</a>
 			</nav>
-			<button class="menu-button" type="button" aria-expanded="false" aria-controls="site-navigation" data-menu-button><svg viewBox="0 0 20 20" aria-hidden="true"><path class="menu-button__open" d="M3.5 6h13M3.5 10h13M3.5 14h13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path class="menu-button__close" d="m5 5 10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span class="visually-hidden">메뉴</span></button>
 		</div>
 	</header>
 
@@ -130,7 +117,7 @@
 				<a class="button button--on-dark" href="mailto:lch@lch.kr"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4" width="15" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m3.5 5.5 6.5 5.5 6.5-5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>메일 보내기</a>
 				<a class="button button--on-dark" href="tel:+821028575208"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.6 3.5 8.4 7 7 8.6a9.4 9.4 0 0 0 4.4 4.4l1.6-1.4 3.5 1.8-.6 2.6a1.6 1.6 0 0 1-1.7 1.2A13.4 13.4 0 0 1 2.8 5.8 1.6 1.6 0 0 1 4 4.1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>전화하기</a>
 				<a class="button button--on-dark" href="https://qr.kakao.com/talk/qXQ7F2qw1sJ6av7ZrEJU9rif8sw-" target="_blank" rel="noopener noreferrer" data-kakao-talk><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.5c4.1 0 7.5 2.6 7.5 5.9s-3.4 5.9-7.5 5.9c-.7 0-1.3-.1-1.9-.2L4.5 17l.8-3.1c-1.7-1.1-2.8-2.7-2.8-4.5 0-3.3 3.4-5.9 7.5-5.9Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>카카오톡</a>
-				<a class="button button--on-dark" href="https://github.com/ckdgus4002"><svg aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg>깃허브</a>
+
 			</div>
 			<div class="site-footer__bottom">
 				<span>Copyright (c) 2026 LCH (lch@lch.kr). All rights reserved.</span>

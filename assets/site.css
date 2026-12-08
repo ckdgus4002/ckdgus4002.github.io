@@ -1703,3 +1703,30 @@ html:has(dialog[open]) {
 .document-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding-top: 24px; }
 .document-actions p { margin: 0; color: var(--color-steel); font-size: 0.875rem; }
 @media print { .document-actions { display: none; } }
+
+.primary-links, .profile-links {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+.primary-links { margin-left: auto; }
+.primary-links a {
+	padding: 9px 12px;
+	border-radius: 999px;
+	color: var(--color-graphite);
+	font-weight: 600;
+	text-decoration: none;
+}
+.profile-links { margin-top: 20px; }
+.profile-links a {
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	border-radius: 50%;
+	color: var(--color-ink);
+	background: white;
+	border: 1px solid var(--color-line);
+}
+.primary-links a:hover, .profile-links a:hover { background: var(--color-cloud); }
+.profile-links svg { width: 23px; height: 23px; }

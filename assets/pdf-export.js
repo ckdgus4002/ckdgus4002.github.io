@@ -10,7 +10,7 @@
   }
   async function createPDF() {
     const [source, font] = await Promise.all([
-      fetch('/kr/ko/portpolios/', {cache: 'no-store'}), fetch('/assets/fonts/NanumGothic-Regular.ttf')
+      fetch('/kr/ko/portpolios/', {cache: 'no-store'}), fetch('/assets/fonts/Pretendard-Regular.ttf')
     ]);
     if (!source.ok || !font.ok) throw new Error('PDF 자료를 불러오지 못했습니다.');
     const doc = new DOMParser().parseFromString(await source.text(), 'text/html');
@@ -19,7 +19,9 @@
     const bytes = new Uint8Array(await font.arrayBuffer()); let binary = '';
     for (let i = 0; i < bytes.length; i += 8192) binary += String.fromCharCode(...bytes.subarray(i, i + 8192));
     const pdf = new window.jspdf.jsPDF({unit: 'mm', format: 'a4', putOnlyUsedFonts: true});
-    pdf.addFileToVFS('NanumGothic.ttf', btoa(binary)); pdf.addFont('NanumGothic.ttf', 'NanumGothic', 'normal'); pdf.setFont('NanumGothic');
+    pdf.addFileToVFS('Pretendard-Regular.ttf', btoa(binary));
+    pdf.addFont('Pretendard-Regular.ttf', 'Pretendard', 'normal');
+    pdf.setFont('Pretendard', 'normal');
     pdf.setProperties({title: '이창현 포트폴리오', author: '이창현'});
     let y = 23;
     function write(text, size = 10, gap = 3) {
