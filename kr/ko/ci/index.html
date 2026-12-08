@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LCH CI · 로고 사용 규격</title>
+  <meta name="description" content="LCH 로고의 서체, 크기, 정렬과 색상을 확인하고 투명 PNG를 내려받으세요.">
+  <link rel="canonical" href="https://lch.kr/kr/ko/ci/">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="/assets/site.css?v=a673070d9029">
+  <style>
+    .ci-wrap { width: min(100% - 40px, 1024px); margin-inline: auto; }
+    .ci-nav { display: flex; align-items: center; justify-content: space-between; padding-block: 16px; border-bottom: 1px solid var(--color-line); }
+    .ci-nav img { display: block; width: 68px; height: auto; }
+    .ci-nav a:last-child { font-size: .9375rem; }
+    .ci-main { padding-block: clamp(40px, 7vw, 88px); }
+    .ci-layout { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: start; }
+    .ci-preview { width: 100%; height: auto; display: block; border: 1px solid var(--color-line); border-radius: 16px; background: repeating-conic-gradient(#d7dbe0 0 25%, #e8eaed 0 50%) 0 0 / 24px 24px; }
+    .ci-main h1 { font-size: 1.25rem; margin: 0 0 12px; }
+    .ci-spec { margin: 0; }
+    .ci-spec div { display: grid; grid-template-columns: 5.5em 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid var(--color-line); }
+    .ci-spec dt { color: var(--color-slate); }
+    .ci-spec dd { margin: 0; font-weight: 600; }
+    .ci-spec + .button { margin-top: 20px; }
+    @media(max-width: 720px) { .ci-layout { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="ci-nav ci-wrap">
+    <a href="/"><img src="/assets/logo.png" width="206" height="80" alt="LCH 홈"></a>
+    <nav class="primary-links" aria-label="주 메뉴">
+				<a href="/kr/ko/ci/">CI</a>
+				<a href="/kr/ko/portpolios/">포트폴리오</a>
+			</nav>
+  </header>
+  <main id="main" class="ci-main ci-wrap">
+    <div class="ci-layout">
+      <img class="ci-preview" src="/kr/ko/LCH-CI.png?v=55" width="2794" height="2794" alt="투명 배경 중앙에 흰색 테두리가 있는 검정 LCH 로고">
+      <section aria-labelledby="spec-title">
+        <h1 id="spec-title">CI 규격</h1>
+        <dl class="ci-spec">
+          <div><dt>이미지 크기</dt><dd>2,794 × 2,794 px</dd></div>
+          <div><dt>서체</dt><dd lang="en">Arial Bold</dd></div>
+          <div><dt>글자 크기</dt><dd>1,296 px</dd></div>
+          <div><dt>위치</dt><dd>가로·세로 정중앙</dd></div>
+          <div><dt>글자색</dt><dd>검정 · #000000</dd></div>
+          <div><dt>배경</dt><dd>투명</dd></div>
+          <div><dt>아웃라인</dt><dd>흰색 · #FFFFFF · 바깥쪽 55 px</dd></div>
+        </dl>
+        <a class="button button--primary" href="/kr/ko/LCH-CI.png?v=55" download="LCH-CI.png">로고 PNG 다운로드</a>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
