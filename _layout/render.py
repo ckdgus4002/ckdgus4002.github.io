@@ -27,7 +27,7 @@ def render_component(match):
 
 
 versions = {name: sha256((root / "assets" / name).read_bytes()).hexdigest()[:12]
-            for name in ("site.css", "site.js")}
+            for name in ("site.css", "site.js", "content-data.js")}
 for page in [*root.glob("*.html"), *(root / "kr").rglob("*.html")]:
     original = page.read_text()
     rendered = components.sub(render_component, original)

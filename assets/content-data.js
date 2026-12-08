@@ -21,7 +21,7 @@ window.portfolioData = (() => {
   }
   const schemas = { skills: ['분류', '기술'], career: ['기간', '회사', '직책', '프로젝트', '프로젝트 URL'], certificates: ['취득일', '자격증', '발급기관'] };
   async function read(name) {
-    const response = await fetch('/kr/ko/portpolios/data/' + name + '.csv', {cache: 'no-store'});
+    const response = await fetch(`/kr/ko/portpolios/${name}/${name}.csv`, {cache: 'no-store'});
     if (!response.ok) throw new Error(name + ' CSV를 읽지 못했습니다.');
     const [headers, ...rows] = parseCSV(await response.text());
     if (!headers || schemas[name].some(h => !headers.includes(h))) throw new Error(name + ' CSV 열 이름을 확인해 주세요.');
