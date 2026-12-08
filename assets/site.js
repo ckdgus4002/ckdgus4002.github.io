@@ -357,7 +357,6 @@ if (portfolioToolbar) {
 		const terms = createTerms(search.value);
 		let total = 0;
 		let visible = 0;
-		let matched = 0;
 		groups.forEach((group) => {
 			let shown = 0;
 			group.items.forEach((item) => {
@@ -366,7 +365,6 @@ if (portfolioToolbar) {
 				item.element.hidden = !isShown;
 				if (isShown) shown += 1;
 			});
-			portfolioToolbar.querySelector('[data-portfolio-tab-count="' + group.id + '"]').textContent = shown;
 			if (group.count) {
 				const unit = document.createElement("span");
 				unit.className = "visually-hidden";
@@ -375,13 +373,11 @@ if (portfolioToolbar) {
 			}
 			const isActive = category === "all" || category === group.id;
 			group.panel.hidden = !isActive || shown === 0;
-			matched += shown;
 			if (isActive) {
 				total += group.items.length;
 				visible += shown;
 			}
 		});
-		portfolioToolbar.querySelector('[data-portfolio-tab-count="all"]').textContent = matched;
 		categories.forEach((button) => {
 			button.setAttribute("aria-pressed", String(button.dataset.portfolioCategory === category));
 		});
