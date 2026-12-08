@@ -39,10 +39,10 @@
     write('lch.kr  |  lch@lch.kr  |  +82-10-2857-5208', 10, 9);
     const intro = doc.querySelector('#introduction');
     if (intro) { write('자기소개', 17, 6); for (const el of intro.querySelectorAll('p, li')) { if (el.tagName === 'P' && el.closest('li')) continue; write(el.textContent); } }
-    for (const [selector, heading] of [['#projects','프로젝트'], ['#open-source','오픈소스'], ['#career','경력'], ['#skills','기술'], ['#certificates','자격증']]) {
+    for (const [selector, heading] of [['#projects','프로젝트'], ['#openSource','오픈소스'], ['#career','경력'], ['#skills','기술'], ['#certificates','자격증']]) {
       pdf.addPage(); y = 23; write(heading, 20, 8);
       const section = doc.querySelector(selector); if (!section) continue;
-      if (selector === '#projects' || selector === '#open-source') {
+      if (selector === '#projects' || selector === '#openSource') {
         for (const card of section.querySelectorAll('.project-card')) {
           if (y > 230) {pdf.addPage(); y = 23;}
           write(text(card,'.project-card__name'),14,3);

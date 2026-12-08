@@ -641,11 +641,11 @@ main > [data-analytics-section] + [data-analytics-section] {
 	box-shadow: 0 0 0 1px rgba(13, 14, 18, 0.04);
 }
 
-#open-source .project-card__thumbnail {
+#openSource .project-card__thumbnail {
 	aspect-ratio: 3 / 2;
 }
 
-#open-source .project-card__thumbnail img {
+#openSource .project-card__thumbnail img {
 	object-fit: contain;
 	transform: none;
 }

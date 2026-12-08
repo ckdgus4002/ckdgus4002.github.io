@@ -416,23 +416,29 @@ if (portfolioToolbar) {
 	portfolioToolbar.hidden = false;
 }
 
-// 첨부 이미지의 주소는 교체할 때마다 바뀌므로 README의 첫 이미지를 따른다.
+// GitHub가 렌더링한 README에서 첫 이미지를 찾아 저장소의 기본 브랜치를 기준으로 표시한다.
 async function refreshRepositoryCover(image) {
+	const card = image.closest("a.project-card");
+	const repository = new URL(card.href).pathname;
 	try {
-		const response = await fetch(image.dataset.coverReadme);
+		const response = await fetch("https://api.github.com/repos" + repository + "/readme", {
+			headers: { Accept: "application/vnd.github.html+json" },
+			cache: "no-cache"
+		});
 		if (!response.ok) return;
-		const readme = await response.text();
-		const match = readme.match(/<img\b[^>]*?\bsrc=["']([^"']+)["']|!\[[^\]]*\]\(([^\s)]+)/i);
-		if (!match) return;
-		const url = new URL(match[1] || match[2], response.url);
-		if (url.protocol !== "https:" || url.href === image.src) return;
-		const cover = new Image();
-		cover.src = url.href;
-		await cover.decode();
-		image.src = url.href;
+		const template = document.createElement("template");
+		template.innerHTML = await response.text();
+		const readme = template.content.querySelector("#readme");
+		const source = readme?.querySelector("img[src]")?.getAttribute("src");
+		if (!source) return;
+		const root = "https://raw.githubusercontent.com" + repository + "/HEAD/";
+		const base = new URL(readme.dataset.path || "README.md", root);
+		const url = source.startsWith("/") && !source.startsWith("//")
+			? new URL(source.slice(1), root) : new URL(source, base);
+		if (url.protocol === "https:") image.src = url.href;
 	} catch {
-		// README를 읽을 수 없을 때는 HTML의 기본 이미지를 유지한다.
+		// GitHub 연결에 실패해도 카드의 제목과 링크는 사용할 수 있다.
 	}
 }
 
-document.querySelectorAll("img[data-cover-readme]").forEach(refreshRepositoryCover);
+document.querySelectorAll("img[data-repository-cover]").forEach(refreshRepositoryCover);
