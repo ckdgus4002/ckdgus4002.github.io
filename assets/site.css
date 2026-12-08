@@ -517,36 +517,6 @@ main > [data-analytics-section] + [data-analytics-section] {
 	gap: 12px;
 }
 
-.portfolio-filter {
-	display: flex;
-	align-items: center;
-	gap: 10px;
-	min-width: 0;
-	max-width: 100%;
-	color: var(--color-slate);
-	font-size: 0.875rem;
-}
-
-.portfolio-filter > span {
-	flex: none;
-}
-
-.portfolio-filter select {
-	min-width: 0;
-	width: 220px;
-	max-width: 100%;
-	height: 48px;
-	padding: 0 44px 0 16px;
-	appearance: none;
-	-webkit-appearance: none;
-	border: 1px solid var(--color-line);
-	border-radius: var(--radius-small);
-	background: var(--color-white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23212529' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 16px center;
-	color: var(--color-ink);
-	font: inherit;
-	cursor: pointer;
-}
-
 .filter-reset {
 	min-height: 44px;
 	padding: 8px 12px;
@@ -1531,17 +1501,7 @@ html:has(dialog[open]) {
 		padding: 10px 12px;
 	}
 
-	.portfolio-filter {
-		flex: 1;
-	}
-
-	.portfolio-filter select {
-		flex: 1;
-		width: 100%;
-	}
-
-	.section-search input,
-	.portfolio-filter select {
+	.section-search input {
 		font-size: 1rem;
 	}
 
@@ -1679,6 +1639,7 @@ html:has(dialog[open]) {
 
 	.site-header,
 	.skip-link,
+	.career-toolbar,
 	.skill-toolbar,
 	.portfolio-toolbar,
 	.portfolio-group__count,
@@ -1752,3 +1713,5 @@ html:has(dialog[open]) {
 	.primary-links a { padding-inline: 7px; font-size: 0.875rem; }
 	.primary-links .contact-link { padding-inline: 11px; }
 }
+
+.career-toolbar { margin-bottom: 24px; }

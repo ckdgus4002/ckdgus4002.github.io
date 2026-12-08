@@ -262,6 +262,37 @@ if (kakaoTalkDialog) {
 
 // CSV 로딩 뒤 최신 목록을 색인한다.
 (window.contentReady || Promise.resolve()).then(() => {
+const careerToolbar = document.querySelector("[data-career-toolbar]");
+if (careerToolbar) {
+	const search = careerToolbar.querySelector("input");
+	const status = careerToolbar.querySelector("[role=status]");
+	const reset = careerToolbar.querySelector("button");
+	const rows = [...document.querySelectorAll(".career-list .career")].map(element => ({
+		element,
+		...createSearchIndex([...element.children].map(field => field.innerText || field.textContent).join(" ")),
+	}));
+
+	function searchCareer() {
+		const terms = createTerms(search.value);
+		let shown = 0;
+		for (const row of rows) {
+			row.element.hidden = !matchesTerms(terms, row.key, row.compactKey);
+			if (!row.element.hidden) shown++;
+		}
+		reset.disabled = !search.value;
+		status.textContent = !terms.length ? "" : shown ? "검색 결과 " + shown + "건" : "검색 결과가 없습니다.";
+	}
+
+	search.addEventListener("input", searchCareer);
+	reset.addEventListener("click", () => {
+		search.value = "";
+		searchCareer();
+		search.focus();
+	});
+	searchCareer();
+	careerToolbar.hidden = rows.length === 0;
+}
+
 // 기술 검색과 분류
 const skillToolbar = document.querySelector("[data-skill-toolbar]");
 const skillSearch = document.querySelector("[data-skill-search]");
@@ -328,87 +359,18 @@ if (skillToolbar && skillSearch && skillSummary && skillTable && skillEmpty) {
 const portfolioToolbar = document.querySelector("[data-portfolio-toolbar]");
 
 if (portfolioToolbar) {
-	const search = portfolioToolbar.querySelector("[data-portfolio-search]");
-	const filter = portfolioToolbar.querySelector("[data-portfolio-filter]");
-	const reset = portfolioToolbar.querySelector("[data-portfolio-reset]");
-	const summary = portfolioToolbar.querySelector("[data-portfolio-summary]");
-	const empty = document.querySelector("[data-portfolio-empty]");
-	const categories = [...portfolioToolbar.querySelectorAll("[data-portfolio-category]")];
-	let category = "all";
-	const groups = [...document.querySelectorAll("[data-portfolio-panel]")].map((panel) => {
-		const items = [...panel.querySelectorAll(".project-grid > li")].map((element) => {
-			const card = element.querySelector(".project-card");
-			const tags = [...card.querySelectorAll(".tag-list li")].map((tag) => tag.textContent.trim());
-			return { element, ...createSearchIndex(card.textContent), tags };
-		});
-		return { panel, items, id: panel.id, count: panel.querySelector(".portfolio-group__count") };
-	});
-	const allTags = [...new Set(groups.flatMap((group) => group.items.flatMap((item) => item.tags)))];
-
-	allTags.sort((a, b) => a.localeCompare(b, "ko")).forEach((tag) => {
-		const option = document.createElement("option");
-		option.value = tag;
-		option.textContent = tag;
-		filter.append(option);
-	});
-
-
-	function renderPortfolio() {
-		const terms = createTerms(search.value);
-		let total = 0;
-		let visible = 0;
-		groups.forEach((group) => {
-			let shown = 0;
-			group.items.forEach((item) => {
-				const isShown = (filter.value === "all" || item.tags.includes(filter.value))
-					&& matchesTerms(terms, item.key, item.compactKey);
-				item.element.hidden = !isShown;
-				if (isShown) shown += 1;
-			});
-			if (group.count) {
-				const unit = document.createElement("span");
-				unit.className = "visually-hidden";
-				unit.textContent = "개";
-				group.count.replaceChildren(String(shown), unit);
-			}
-			const isActive = category === "all" || category === group.id;
-			group.panel.hidden = !isActive || shown === 0;
-			if (isActive) {
-				total += group.items.length;
-				visible += shown;
-			}
-		});
-		categories.forEach((button) => {
+	const categories = portfolioToolbar.querySelectorAll("[data-portfolio-category]");
+	const panels = document.querySelectorAll("[data-portfolio-panel]");
+	function selectCategory(category) {
+		for (const panel of panels) panel.hidden = category !== "all" && panel.id !== category;
+		for (const button of categories) {
 			button.setAttribute("aria-pressed", String(button.dataset.portfolioCategory === category));
-		});
-		const label = category === "all" ? "전체" : category === "projects" ? "프로젝트" : "오픈소스";
-		summary.textContent = visible === total
-			? label + " " + visible + "개"
-			: label + " " + total + "개 중 " + visible + "개";
-		empty.hidden = visible > 0;
-		empty.textContent = "조건에 맞는 항목이 없습니다. 분류, 검색어, 기술 필터를 바꾸거나 초기화해 보세요.";
-		reset.disabled = !search.value && filter.value === "all" && category === "all";
+		}
 	}
-
-	categories.forEach((button) => {
-		button.addEventListener("click", () => {
-			category = button.dataset.portfolioCategory;
-			renderPortfolio();
-		});
-	});
-
-	search.addEventListener("input", renderPortfolio);
-	filter.addEventListener("change", renderPortfolio);
-	reset.addEventListener("click", () => {
-		search.value = "";
-		filter.value = "all";
-		category = "all";
-		renderPortfolio();
-		search.focus();
-	});
-
-
-	renderPortfolio();
+	for (const button of categories) {
+		button.addEventListener("click", () => selectCategory(button.dataset.portfolioCategory));
+	}
+	selectCategory("all");
 	portfolioToolbar.hidden = false;
 }
 
