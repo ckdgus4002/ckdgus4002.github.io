@@ -6,8 +6,9 @@ from textwrap import indent
 
 layout = Path(__file__).resolve().parent
 root = layout.parent
-header = (layout / "header.html").read_text().rstrip()
-contact = (layout / "contact.html").read_text().rstrip()
+shared = root / "kr" / "ko"
+header = (shared / "header.html").read_text().rstrip()
+footer = (shared / "footer.html").read_text().rstrip()
 
 # Keep the rendered links in each static page, including when JavaScript is off.
 components = re.compile(
@@ -18,7 +19,7 @@ components = re.compile(
 
 def render_component(match):
     tag, kind = match.group("tag", "kind")
-    content = header if kind == "header" else contact.replace("{{heading}}", "h1" if tag == "main" else "h2")
+    content = header if kind == "header" else footer.replace("{{heading}}", "h1" if tag == "main" else "h2")
     opening = f'<{tag} class="site-{kind}"{match["attributes"]}>'
     body = indent(content, "\t")
     if match["indent"].startswith(" "):
@@ -29,6 +30,8 @@ def render_component(match):
 versions = {name: sha256((root / "assets" / name).read_bytes()).hexdigest()[:12]
             for name in ("site.css", "site.js", "content-data.js")}
 for page in [*root.glob("*.html"), *(root / "kr").rglob("*.html")]:
+    if page in (shared / "header.html", shared / "footer.html"):
+        continue
     original = page.read_text()
     rendered = components.sub(render_component, original)
     for name, version in versions.items():

@@ -686,16 +686,26 @@ main > [data-analytics-section] + [data-analytics-section] {
 
 .project-card .tag-list {
 	margin-top: 14px;
+	gap: 4px 8px;
 }
 
 .project-card .tag-list li {
-	padding: 4px 10px;
-	border: 1px solid #b8cee2;
-	border-radius: 6px;
-	background: #e8f1f9;
-	color: #244968;
-	font-size: 0.8125rem;
+	padding: 0;
+	background: transparent;
+	color: var(--color-graphite);
+	font-size: 0.875rem;
 	font-weight: 600;
+}
+
+.project-card .tag-list li:not(:last-child)::after {
+	content: "";
+	display: inline-block;
+	width: 3px;
+	height: 3px;
+	margin-inline-start: 8px;
+	border-radius: 50%;
+	background: var(--color-steel);
+	vertical-align: middle;
 }
 
 /* 경력 */
