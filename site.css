@@ -1387,6 +1387,48 @@ html:has(dialog[open]) {
 	color: var(--color-white);
 }
 
+/* 공용 바닥글 줄(저작권, 맨 위로)이 들어가는 자리. 연락처 내용 바로 아래에 올 때는 연락처 쪽 아래 여백을 없애 원래 간격을 유지한다 */
+[data-site-footer] {
+	padding-bottom: 40px;
+}
+
+.site-footer__inner:has(+ [data-site-footer]) {
+	padding-bottom: 0;
+}
+
+/* 흰 배경 테마. 흰 페이지(연락처, 로고)에서 연락처 내용과 바닥글 줄을 흰색으로 보여 준다 */
+.site-footer--light {
+	background: var(--color-white);
+	color: var(--color-ink);
+}
+
+.site-footer--light :focus-visible {
+	outline-color: var(--color-ink);
+}
+
+.site-footer--light .site-footer__text,
+.site-footer--light .site-footer__bottom {
+	color: var(--color-slate);
+}
+
+.site-footer--light .button--on-dark {
+	color: var(--color-ink);
+	border-color: var(--color-line);
+}
+
+.site-footer--light .button--on-dark:hover {
+	background: var(--color-mist);
+	border-color: var(--color-steel);
+}
+
+.site-footer--light .site-footer__bottom {
+	border-color: var(--color-line);
+}
+
+.site-footer--light .site-footer__bottom a:hover {
+	color: var(--color-ink);
+}
+
 @media (max-width: 1024px) {
 	.project-grid {
 		grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -17,7 +17,7 @@ async function loadContactSection() {
 		if (sectionLink) heading.replaceChildren(sectionLink);
 		title.replaceWith(heading);
 	}
-	target.replaceChildren(content);
+	target.querySelector(".site-footer__inner").replaceWith(content);
 	if (location.hash === "#contact") {
 		await window.contentReady;
 		if (location.hash === "#contact") target.scrollIntoView({ behavior: "instant" });

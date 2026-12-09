@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="/site.css">
   <script src="/kr/ko/header.js" defer></script>
+  <script src="/kr/ko/footer.js" defer></script>
   <style>
     .logo-wrap { width: min(100% - 40px, 1024px); margin-inline: auto; }
     .logo-main { padding-block: clamp(40px, 7vw, 88px); }
@@ -25,7 +26,7 @@
     @media(max-width: 720px) { .logo-layout { grid-template-columns: 1fr; } }
   </style>
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
   <header class="site-header" data-site-header>
     <!-- 메뉴는 /kr/ko/header.js 가 /kr/ko/header.html 을 불러와 채운다. 여기에는 불러오기 전과 실패했을 때 보일 홈 버튼만 둔다 -->
@@ -52,6 +53,8 @@
       </section>
     </div>
   </main>
+
+  <footer class="site-footer site-footer--light" data-site-footer></footer>
   <script>
     (() => {
       // 헤더에도 쓰는 /logo.png(글자만 꼭 맞게 자른 검정 로고) 한 장으로 1,024 px 정사각형 로고를 그린다
