@@ -727,6 +727,21 @@ a.project-pill:hover {
 	overflow: hidden;
 }
 
+.project-card__tags .project-pill {
+	cursor: pointer;
+	transition: background-color 200ms var(--ease-soft), box-shadow 200ms var(--ease-soft), color 200ms var(--ease-soft);
+}
+
+.project-card__tags .project-pill:hover {
+	box-shadow: inset 0 0 0 1px #cbd0d6;
+}
+
+.project-card__tags .project-pill.is-selected {
+	background: var(--color-ink);
+	box-shadow: none;
+	color: var(--color-white);
+}
+
 .career-list {
 	margin: 0;
 	padding: 0;
@@ -942,23 +957,35 @@ a.project-pill:hover {
 	margin: 0;
 }
 
-.skill-row .tag-list {
-	gap: 6px 0;
-}
-
-.skill-row .tag-list li:not(:nth-last-child(1 of :not([hidden])))::after {
-	content: "·";
-	content: "·" / "";
-	margin: 0 12px;
-	color: var(--color-steel);
-}
-
 .skill-row .tag-list li {
 	padding: 0;
 	background: none;
+}
+
+.skill-button {
+	padding: 5px 13px;
+	border: 0;
+	border-radius: 999px;
+	background: var(--color-white);
+	box-shadow: inset 0 0 0 1px var(--color-line);
 	color: var(--color-graphite);
-	font-size: 0.9375rem;
-	line-height: 1.7;
+	font: inherit;
+	font-size: 0.875rem;
+	line-height: 1.5;
+	letter-spacing: inherit;
+	cursor: pointer;
+	transition: background-color 200ms var(--ease-soft), box-shadow 200ms var(--ease-soft), color 200ms var(--ease-soft);
+}
+
+.skill-button:hover {
+	box-shadow: inset 0 0 0 1px #cbd0d6;
+	color: var(--color-ink);
+}
+
+.skill-button[aria-pressed="true"] {
+	background: var(--color-ink);
+	box-shadow: none;
+	color: var(--color-white);
 }
 
 .credential-list {

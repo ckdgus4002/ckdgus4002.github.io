@@ -18,9 +18,11 @@ window.portfolioData = (() => {
     row.push(cell); if (row.some(v => v.trim())) rows.push(row);
     return rows;
   }
-  const schemas = { skills: ['분류', '기술'], career: ['기간', '회사', '직책', '프로젝트', '프로젝트 URL'], certificates: ['취득일', '자격증', '발급기관'] };
+  const schemas = { skills: ['분류', '기술'], career: ['기간', '회사', '직책', '프로젝트', '프로젝트 URL'], certificates: ['취득일', '자격증', '발급기관'], projectSkills: ['기술'] };
+  // 프로젝트 상세 페이지의 기술은 그 페이지 폴더의 skills.csv 에 있다
+  const csvUrls = { projectSkills: 'skills.csv' };
   async function read(name) {
-    const response = await fetch(`/kr/ko/portpolios/${name}/${name}.csv`, {cache: 'no-store'});
+    const response = await fetch(csvUrls[name] || `/kr/ko/portpolios/${name}/${name}.csv`, {cache: 'no-store'});
     if (!response.ok) throw new Error(name + ' CSV를 읽지 못했습니다.');
     const [headers, ...rows] = parseCSV(await response.text());
     if (!headers || schemas[name].some(h => !headers.includes(h))) throw new Error(name + ' CSV 열 이름을 확인해 주세요.');
@@ -48,7 +50,11 @@ window.portfolioData = (() => {
       for (const [group, skills] of groups) {
         const wrapper = element(doc, 'div', 'skill-row'); wrapper.dataset.skillGroup = group;
         const dd = element(doc, 'dd'), list = element(doc, 'ul', 'tag-list');
-        for (const skill of skills) { const li = element(doc, 'li', '', skill); li.dataset.skill = ''; list.append(li); }
+        for (const skill of skills) {
+          const li = element(doc, 'li'), button = element(doc, 'button', 'skill-button', skill);
+          button.type = 'button'; button.setAttribute('aria-pressed', 'false');
+          li.dataset.skill = ''; li.append(button); list.append(li);
+        }
         dd.append(list); wrapper.append(element(doc, 'dt', '', group), dd); fragment.append(wrapper);
       }
       const filters = doc.querySelector('.filter-list[aria-label="기술 분류"]');
@@ -59,6 +65,8 @@ window.portfolioData = (() => {
           button.type = 'button'; button.dataset.skillFilter = group; button.setAttribute('aria-pressed', String(group === 'all')); filters.append(button);
         }
       }
+    } else if (name === 'projectSkills') {
+      rows.forEach(row => { if (row['기술']) fragment.append(element(doc, 'li', '', row['기술'])); });
     } else if (name === 'career') {
       rows.forEach(row => {
         const li = element(doc, 'li', 'career'), info = element(doc, 'div'), projects = element(doc, 'ul', 'pill-list career__projects');

@@ -30,7 +30,7 @@ function hangulPattern(term) {
 	return head + "(?:" + last + "|" + withoutFinal + syllablesStartingWith(next) + ")";
 }
 
-function createTerms(query) {
+function createAndTerms(query) {
 	// 기술명을 표식으로 먼저 바꿔 두어야 AR 이 Artificial Intelligence 같은 별칭에 잘못 걸리지 않는다
 	let normalized = normalize(query);
 	technologyQueryAliases.forEach(({ pattern, token }) => {
@@ -41,8 +41,18 @@ function createTerms(query) {
 		: { pattern: new RegExp("(^|[^a-z0-9])" + escapeRegExp(term)), isHangul: false });
 }
 
+// 쉼표는 또는(OR), + 와 띄어쓰기는 그리고(AND). + 가 쉼표보다 먼저 묶인다: "C#, AR+Firebase" 는 C# 또는 (AR 그리고 Firebase)
+// + 가 두 개 이상 붙은 곳은 C++ 같은 이름이므로 나누지 않는다
+const andSeparator = /(?<!\+)\+(?!\+)/;
+
+function createTerms(query) {
+	return query.split(",")
+		.map((orPart) => orPart.split(andSeparator).flatMap(createAndTerms))
+		.filter((andTerms) => andTerms.length);
+}
+
 function matchesTerms(terms, key, compactKey) {
-	return terms.every((term) => term.pattern.test(term.isHangul ? compactKey : key));
+	return !terms.length || terms.some((andTerms) => andTerms.every((term) => term.pattern.test(term.isHangul ? compactKey : key)));
 }
 
 const koreanParticle = "(?:으로|에서|로|을|를|은|는|이|가|와|과|의|에|용)";
@@ -87,6 +97,9 @@ const technologyAliases = [
 	["Unity as a Library", "UaaL", "유니티 애즈 어 라이브러리", "유니티 라이브러리"],
 	["Android", "안드로이드"],
 	["iOS", "아이오에스"],
+	["WebGL", "Web GL", "웹지엘", "웹GL"],
+	["Mac", "macOS", "Mac OS", "맥", "맥OS", "맥오에스"],
+	["Windows", "윈도우", "윈도우즈", "윈도"],
 	["Native Plugin", "네이티브 플러그인"],
 	["Gyro Sensor", "Gyroscope", "자이로 센서", "자이로스코프"],
 	["Speech Recognition", "음성 인식", "스피치 레코그니션"],
@@ -165,11 +178,19 @@ function readSearchText(element) {
 	return [...element.children].map((field) => field.innerText || field.textContent).join(" ");
 }
 
-async function readLinkedPageText(link, selector) {
-	const response = await fetch(link.href);
+// 프로젝트 카드는 상세 페이지 폴더의 skills.csv, 외부로 가는 오픈소스 카드는 data-skills-csv 의 주소를 읽는다
+function findSkillsCsvUrl(item) {
+	const link = item.querySelector("a");
+	if (link?.dataset.skillsCsv) return link.dataset.skillsCsv;
+	if (link?.origin === location.origin) return new URL("skills.csv", link.href).href;
+	return null;
+}
+
+async function readSkillsCsv(url) {
+	const response = await fetch(url);
 	if (!response.ok) return "";
-	const page = new DOMParser().parseFromString(await response.text(), "text/html");
-	return [...page.querySelectorAll(selector)].map((element) => element.textContent).join(" ");
+	const [, ...rows] = window.portfolioData.parseCSV(await response.text());
+	return rows.map((row) => row[0]).join(" ");
 }
 
 function setupSearch(toolbar) {
@@ -200,18 +221,17 @@ function setupSearch(toolbar) {
 	search.addEventListener("input", applySearch);
 	reset.addEventListener("click", () => {
 		search.value = "";
-		applySearch();
+		search.dispatchEvent(new Event("input"));
 		search.focus();
 	});
 	applySearch();
 	toolbar.hidden = items.length === 0;
 
-	const linkedTextSelector = toolbar.dataset.searchLinkedText;
-	if (linkedTextSelector) {
-		const sameSiteItems = items.filter((item) => item.element.querySelector("a")?.origin === location.origin);
-		Promise.all(sameSiteItems.map(async (item) => {
-			const linkedText = await readLinkedPageText(item.element.querySelector("a"), linkedTextSelector).catch(() => "");
-			Object.assign(item, createSearchIndex(readSearchText(item.element) + " " + linkedText));
+	if ("searchLinkedSkills" in toolbar.dataset) {
+		const itemsWithSkillsCsv = items.filter((item) => findSkillsCsvUrl(item.element));
+		Promise.all(itemsWithSkillsCsv.map(async (item) => {
+			const skills = await readSkillsCsv(findSkillsCsvUrl(item.element)).catch(() => "");
+			Object.assign(item, createSearchIndex(readSearchText(item.element) + " " + skills));
 		})).then(applySearch);
 	}
 }
@@ -277,6 +297,67 @@ if (skillToolbar && skillSearch && skillSummary && skillTable && skillEmpty) {
 	});
 	filterSkills();
 	skillToolbar.hidden = false;
+}
+
+const portfolioSection = document.getElementById("portfolio");
+const portfolioSearch = document.getElementById("portfolio-search");
+const skillButtons = [...document.querySelectorAll(".skill-button")];
+const cardSkillPills = [...document.querySelectorAll(".project-card__tags .project-pill")];
+const skillNamesLongestFirst = [...new Set([...skillButtons, ...cardSkillPills].map((element) => element.textContent))].sort((a, b) => b.length - a.length);
+
+// 긴 이름부터 찾고 찾은 자리를 비워 두어야 "AR Foundation" 안의 "AR" 이 따로 선택된 것으로 보이지 않는다
+function findSkillsInPortfolioSearch() {
+	let remaining = portfolioSearch.value.toLowerCase();
+	const positions = new Map();
+	for (const name of skillNamesLongestFirst) {
+		const match = remaining.match(new RegExp("(^|[\\s,+])" + escapeRegExp(name.toLowerCase()) + "(?=[\\s,+]|$)"));
+		if (!match) continue;
+		const start = match.index + match[1].length;
+		const end = start + name.length;
+		positions.set(name, { start, end });
+		remaining = remaining.slice(0, start) + " ".repeat(name.length) + remaining.slice(end);
+	}
+	return positions;
+}
+
+// 기술을 빼고 남은 쉼표와 + 가 앞뒤에 남거나 연달아 붙지 않게 정리한다. C++ 처럼 붙은 + 는 그대로 둔다
+function tidySearchSeparators(value) {
+	return value.replace(/\s+/g, " ")
+		.replace(/\s*,(?:\s*,)+/g, ",")
+		.replace(/(?<!\+)\+(?:\s+\+(?!\+))+/g, "+")
+		.replace(/(?<!\+)\+\s*(?=,|$)/g, "")
+		.replace(/(^|,)\s*\+(?!\+)/g, "$1")
+		.replace(/^[\s,]+|[\s,]+$/g, "")
+		.trim();
+}
+
+function toggleSkillInPortfolioSearch(name, clickedElement, { scrollToPortfolio = true } = {}) {
+	const clickedElementTop = clickedElement.getBoundingClientRect().top;
+	const value = portfolioSearch.value;
+	const position = findSkillsInPortfolioSearch().get(name);
+	const nextValue = position ? value.slice(0, position.start) + value.slice(position.end) : value + " " + name;
+	portfolioSearch.value = tidySearchSeparators(nextValue);
+	portfolioSearch.dispatchEvent(new Event("input"));
+	if (scrollToPortfolio && !position) portfolioSection?.scrollIntoView();
+	// 검색 결과가 바뀌면 위쪽 카드 수가 달라져 화면이 밀리므로, 누른 버튼이 같은 자리에 보이도록 되돌린다
+	else window.scrollBy({ top: clickedElement.getBoundingClientRect().top - clickedElementTop, behavior: "instant" });
+}
+
+function markSkillsInPortfolioSearch() {
+	const selectedSkills = findSkillsInPortfolioSearch();
+	for (const button of skillButtons) button.setAttribute("aria-pressed", String(selectedSkills.has(button.textContent)));
+	for (const pill of cardSkillPills) pill.classList.toggle("is-selected", selectedSkills.has(pill.textContent));
+}
+
+if (portfolioSearch && skillNamesLongestFirst.length) {
+	skillButtons.forEach((button) => button.addEventListener("click", () => toggleSkillInPortfolioSearch(button.textContent, button)));
+	// 태그는 카드 링크 안에 있으므로 링크 이동을 막아야 상세 페이지로 넘어가지 않는다
+	cardSkillPills.forEach((pill) => pill.addEventListener("click", (event) => {
+		event.preventDefault();
+		toggleSkillInPortfolioSearch(pill.textContent, pill, { scrollToPortfolio: false });
+	}));
+	portfolioSearch.addEventListener("input", markSkillsInPortfolioSearch);
+	markSkillsInPortfolioSearch();
 }
 
 });

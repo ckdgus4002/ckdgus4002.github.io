@@ -64,11 +64,11 @@
 				</div>
 
 				<div class="portfolio-toolbar" hidden data-portfolio-toolbar>
-					<div class="portfolio-toolbar__row" data-search-toolbar data-search-items="[data-portfolio-panel] .project-grid > li" data-search-linked-text=".project-aside .tag-list li" hidden>
+					<div class="portfolio-toolbar__row" data-search-toolbar data-search-items="[data-portfolio-panel] .project-grid > li" data-search-linked-skills hidden>
 						<label class="section-search">
 							<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m13.2 13.2 3.8 3.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
 							<span class="visually-hidden">포트폴리오 검색</span>
-							<input type="search" placeholder="프로젝트, 회사, 기술로 검색" autocomplete="off" spellcheck="false">
+							<input type="search" id="portfolio-search" placeholder="프로젝트, 회사, 기술로 검색" autocomplete="off" spellcheck="false">
 						</label>
 						<button class="filter-reset" type="button">초기화</button>
 						<p class="portfolio-summary" role="status"></p>
@@ -101,9 +101,9 @@
 								<h4 class="project-card__name">부키즈</h4>
 								<p class="project-card__summary">동화와 놀이로 한글을 배우는 영유아 앱입니다.<br>공동창업 및 수익화 앱입니다.</p>
 								<ul class="pill-list project-card__tags">
+									<li class="project-pill">창업</li>
 									<li class="project-pill">Addressables</li>
 									<li class="project-pill">Firebase</li>
-									<li class="project-pill">LCHFramework</li>
 									<li class="project-pill">Firestore</li>
 								</ul>
 							</a>
@@ -240,7 +240,6 @@
 									<li class="project-pill">Unity IAP</li>
 									<li class="project-pill">Vuforia</li>
 									<li class="project-pill">Maxst</li>
-									<li class="project-pill">Python</li>
 								</ul>
 							</a>
 						</li>
@@ -334,7 +333,7 @@
 					</div>
 					<ul class="project-grid">
 						<li>
-							<a class="project-card" href="https://github.com/ckdgus4002/LCHFramework">
+							<a class="project-card" href="https://github.com/ckdgus4002/LCHFramework" data-skills-csv="/kr/ko/portpolios/openSource/LCHFramework/skills.csv">
 								<div class="project-card__thumbnail">
 									<img data-repository-cover width="420" height="280" alt="" loading="eager">
 								</div>
@@ -351,7 +350,7 @@
 							</a>
 						</li>
 						<li>
-							<a class="project-card" href="https://github.com/ckdgus4002/SpineHierarchyPreview">
+							<a class="project-card" href="https://github.com/ckdgus4002/SpineHierarchyPreview" data-skills-csv="/kr/ko/portpolios/openSource/SpineHierarchyPreview/skills.csv">
 								<div class="project-card__thumbnail">
 									<img data-repository-cover width="420" height="280" alt="" loading="eager">
 								</div>
@@ -367,7 +366,7 @@
 							</a>
 						</li>
 						<li>
-							<a class="project-card" href="https://github.com/ckdgus4002/FontsubsetMaker">
+							<a class="project-card" href="https://github.com/ckdgus4002/FontsubsetMaker" data-skills-csv="/kr/ko/portpolios/openSource/FontsubsetMaker/skills.csv">
 								<div class="project-card__thumbnail">
 									<img data-repository-cover width="420" height="280" alt="" loading="eager">
 								</div>
