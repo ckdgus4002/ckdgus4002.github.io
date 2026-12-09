@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LCH 로고 · 사용 규격</title>
+  <meta name="description" content="LCH 로고의 서체, 크기, 정렬과 색상을 확인하고 투명 PNG를 내려받으세요.">
+  <link rel="canonical" href="https://lch.kr/kr/ko/logo/">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="/site.css?v=d8e186f16126">
+  <style>
+    .logo-wrap { width: min(100% - 40px, 1024px); margin-inline: auto; }
+    .logo-main { padding-block: clamp(40px, 7vw, 88px); }
+    .logo-layout { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: start; }
+    .logo-preview { width: 100%; height: auto; display: block; border: 1px solid var(--color-line); border-radius: 16px; background: repeating-conic-gradient(#d7dbe0 0 25%, #e8eaed 0 50%) 0 0 / 24px 24px; }
+    .logo-main h1 { font-size: 1.25rem; margin: 0 0 12px; }
+    .logo-spec { margin: 0; }
+    .logo-spec div { display: grid; grid-template-columns: 5.5em 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid var(--color-line); }
+    .logo-spec dt { color: var(--color-slate); }
+    .logo-spec dd { margin: 0; font-weight: 600; }
+    .logo-option { display: flex; align-items: center; gap: 8px; margin-top: 20px; font-weight: 600; cursor: pointer; }
+    .logo-option + .button { margin-top: 16px; }
+    @media(max-width: 720px) { .logo-layout { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header" data-site-header>
+    <div class="container site-header__inner">
+      <a class="home-button" href="/"><img src="/logo.png" width="206" height="80" alt="LCH 홈"></a>
+      <nav class="primary-links" aria-label="주 메뉴">
+        <a href="/kr/ko/logo/">로고</a>
+        <a href="/kr/ko/portpolios/">포트폴리오</a>
+        <a class="contact-link" href="/kr/ko/contact/">연락하기</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="logo-main logo-wrap">
+    <div class="logo-layout">
+      <canvas class="logo-preview" id="logo-preview" width="1024" height="1024" role="img" aria-label="투명 배경 중앙에 흰색 테두리가 있는 검정 LCH 로고"></canvas>
+      <section aria-labelledby="spec-title">
+        <h1 id="spec-title">로고 규격</h1>
+        <dl class="logo-spec">
+          <div><dt>이미지 크기</dt><dd>1,024 × 1,024 px</dd></div>
+          <div><dt>서체</dt><dd lang="en">Arial Bold</dd></div>
+          <div><dt>글자 크기</dt><dd>약 515 px</dd></div>
+          <div><dt>위치</dt><dd>가로 · 세로 중앙</dd></div>
+          <div><dt>글자색</dt><dd>검정 · #000000</dd></div>
+          <div><dt>배경</dt><dd>투명</dd></div>
+          <div><dt>아웃라인</dt><dd>흰색 · #FFFFFF · 바깥쪽 약 22 px (선택)</dd></div>
+        </dl>
+        <label class="logo-option"><input type="checkbox" id="logo-outline" checked> 흰색 아웃라인 포함</label>
+        <a class="button button--primary" id="logo-download" href="/logo.png" download="logo.png">로고 PNG 다운로드</a>
+      </section>
+    </div>
+  </main>
+  <script>
+    (() => {
+      // 헤더에도 쓰는 /logo.png(글자만 꼭 맞게 자른 검정 로고) 한 장으로 1,024 px 정사각형 로고를 그린다
+      const size = 1024, outline = 22;
+      const canvas = document.getElementById('logo-preview'), context = canvas.getContext('2d');
+      const checkbox = document.getElementById('logo-outline'), download = document.getElementById('logo-download');
+      const logo = new Image();
+
+      function draw() {
+        const x = (size - logo.naturalWidth) / 2, y = (size - logo.naturalHeight) / 2;
+        context.clearRect(0, 0, size, size);
+        if (checkbox.checked) {
+          const white = document.createElement('canvas');
+          white.width = logo.naturalWidth; white.height = logo.naturalHeight;
+          const whiteContext = white.getContext('2d');
+          whiteContext.drawImage(logo, 0, 0);
+          whiteContext.globalCompositeOperation = 'source-in';
+          whiteContext.fillStyle = '#FFFFFF';
+          whiteContext.fillRect(0, 0, white.width, white.height);
+          // 흰색 글자를 반지름 22 px 안의 여러 방향으로 겹쳐 찍어 둥근 바깥 테두리를 만든다
+          for (const radius of [6, 12, 17, outline]) {
+            const steps = Math.ceil(2 * Math.PI * radius / 2);
+            for (let i = 0; i < steps; i++) {
+              const angle = 2 * Math.PI * i / steps;
+              context.drawImage(white, x + radius * Math.cos(angle), y + radius * Math.sin(angle));
+            }
+          }
+        }
+        context.drawImage(logo, x, y);
+        canvas.setAttribute('aria-label', checkbox.checked ? '투명 배경 중앙에 흰색 테두리가 있는 검정 LCH 로고' : '투명 배경 중앙의 검정 LCH 로고');
+      }
+
+      logo.onload = draw;
+      logo.src = '/logo.png';
+      checkbox.addEventListener('change', draw);
+      // 스크립트가 꺼져 있으면 링크대로 /logo.png 원본을 내려받는다
+      download.addEventListener('click', event => {
+        event.preventDefault();
+        canvas.toBlob(blob => {
+          const link = document.createElement('a');
+          link.href = URL.createObjectURL(blob);
+          link.download = 'logo.png';
+          link.click();
+          URL.revokeObjectURL(link.href);
+        }, 'image/png');
+      });
+    })();
+  </script>
+</body>
+</html>

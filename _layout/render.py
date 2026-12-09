@@ -21,14 +21,14 @@ def render_header(match):
     return indent(f"{match['opening']}\n{body}\n</header>", match["indent"])
 
 
-versions = {name: sha256((root / "assets" / name).read_bytes()).hexdigest()[:12]
-            for name in ("site.css", "site.js", "content-data.js")}
+versions = {url: sha256((root / url.lstrip("/")).read_bytes()).hexdigest()[:12]
+            for url in ("/site.css", "/site.js", "/kr/ko/portpolios/content-data.js")}
 for page in [*root.glob("*.html"), *(root / "kr").rglob("*.html")]:
     if page == shared / "header.html":
         continue
     original = page.read_text()
     rendered = header_block.sub(render_header, original)
-    for name, version in versions.items():
-        rendered = re.sub(rf'/assets/{re.escape(name)}(?:\?v=[\w-]+)?', f"/assets/{name}?v={version}", rendered)
+    for url, version in versions.items():
+        rendered = re.sub(rf'(?<=["\']){re.escape(url)}(?:\?v=[\w-]+)?', f"{url}?v={version}", rendered)
     if rendered != original:
         page.write_text(rendered)
