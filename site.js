@@ -131,6 +131,8 @@ const technologyAliases = [
 	["Java", "자바"],
 	["Objective-C", "Objective C", "오브젝티브씨", "오브젝티브C"],
 	["JavaScript", "Java Script", "자바스크립트"],
+	["Kotlin", "코틀린"],
+	["Swift", "스위프트"],
 	["UGUI", "유지유아이", "유니티 UI"],
 	["Addressables", "어드레서블", "어드레서블스", "어드레셔블", "어드레서블즈"],
 	["Asset Bundle", "AssetBundle", "에셋 번들", "애셋 번들"],
