@@ -62,13 +62,13 @@ window.portfolioData = (() => {
       }
     } else if (name === 'career') {
       rows.forEach(row => {
-        const li = element(doc, 'li', 'career'), info = element(doc, 'div'), projects = element(doc, 'ul', 'career__projects');
+        const li = element(doc, 'li', 'career'), info = element(doc, 'div'), projects = element(doc, 'ul', 'pill-list career__projects');
         info.append(element(doc, 'h3', 'career__name', row['회사']), element(doc, 'p', 'career__role', row['직책']));
         const urls = row['프로젝트 URL'].split('|');
         row['프로젝트'].split('|').filter(Boolean).forEach((name, i) => {
           const item = element(doc, 'li'), url = urls[i]?.trim();
           const safe = url && (/^\/(?!\/)/.test(url) || /^https?:\/\//i.test(url));
-          const label = element(doc, safe ? 'a' : 'span', '', name.trim()); if (safe) label.setAttribute('href', url);
+          const label = element(doc, safe ? 'a' : 'span', 'project-pill', name.trim()); if (safe) label.setAttribute('href', url);
           item.append(label); projects.append(item);
         });
         li.append(element(doc, 'p', 'career__period', row['기간']), info, projects); fragment.append(li);

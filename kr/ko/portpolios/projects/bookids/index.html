@@ -20,26 +20,23 @@
 	<meta name="twitter:card" content="summary_large_image">
 	<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-	<link rel="stylesheet" href="/site.css?v=d8e186f16126">
+	<link rel="stylesheet" href="/site.css">
+	<script src="/kr/ko/header.js" defer></script>
 	<!-- 메뉴 버튼은 스크립트가 있어야 동작하므로 스크립트가 꺼져 있으면 숨긴다 -->
 	<noscript><style>[data-menu-button] { display: none !important; }</style></noscript>
-	<script src="/kr/ko/portpolios/content-data.js?v=7eb615a889dd" defer></script>
+	<script src="/kr/ko/portpolios/content-data.js" defer></script>
 
-	<script src="/site.js?v=44104e27a9cf" defer></script>
-	<script src="/analytics.js?v=c1ddd80120e5" defer></script>
+	<script src="/site.js" defer></script>
+	<script src="/analytics.js" defer></script>
 	<script src="/kr/ko/contact/embed.js" defer></script>
 </head>
 <body id="top">
 	<a class="skip-link" href="#main">본문으로 건너뛰기</a>
 
 	<header class="site-header" data-site-header>
+		<!-- 메뉴는 /kr/ko/header.js 가 /kr/ko/header.html 을 불러와 채운다. 여기에는 불러오기 전과 실패했을 때 보일 홈 버튼만 둔다 -->
 		<div class="container site-header__inner">
 			<a class="home-button" href="/"><img src="/logo.png" width="206" height="80" alt="LCH 홈"></a>
-			<nav class="primary-links" aria-label="주 메뉴">
-				<a href="/kr/ko/logo/">로고</a>
-				<a href="/kr/ko/portpolios/">포트폴리오</a>
-				<a class="contact-link" href="/kr/ko/contact/">연락하기</a>
-			</nav>
 		</div>
 	</header>
 
@@ -126,7 +123,7 @@
 			<nav class="project-navigation" aria-label="다른 프로젝트">
 				<a class="project-navigation__next" href="/kr/ko/portpolios/projects/kyowonKumonChatbot/">
 					<span class="project-navigation__label">다음 프로젝트</span>
-					<span class="project-navigation__name">교원구몬 챗봇</span>
+					<span class="project-navigation__name">교원구몬 사내 챗봇</span>
 				</a>
 			</nav>
 			<p class="project-page__all"><a href="/kr/ko/portpolios/projects/">전체 포트폴리오 보기</a></p>

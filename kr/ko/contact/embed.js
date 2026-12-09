@@ -13,9 +13,15 @@ async function loadContactSection() {
 		const heading = document.createElement("h2");
 		for (const { name, value } of title.attributes) heading.setAttribute(name, value);
 		heading.append(...title.childNodes);
+		const sectionLink = target.querySelector("#contact-title a[href^='#']");
+		if (sectionLink) heading.replaceChildren(sectionLink);
 		title.replaceWith(heading);
 	}
 	target.replaceChildren(content);
+	if (location.hash === "#contact") {
+		await window.contentReady;
+		if (location.hash === "#contact") target.scrollIntoView({ behavior: "instant" });
+	}
 }
 
 // 실패하면 기본 연락처 링크를 그대로 제공한다.

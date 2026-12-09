@@ -599,6 +599,14 @@ main > [data-analytics-section] + [data-analytics-section] {
 	text-decoration: none;
 }
 
+@media (width > 720px) {
+	.project-card {
+		display: grid;
+		height: 100%;
+		grid-template-rows: auto auto 1fr auto auto;
+	}
+}
+
 .project-card__thumbnail {
 	aspect-ratio: 16 / 9;
 	overflow: hidden;
@@ -657,6 +665,7 @@ main > [data-analytics-section] + [data-analytics-section] {
 
 .project-card__summary {
 	display: -webkit-box;
+	block-size: 2lh;
 	margin: 6px 0 0;
 	overflow: hidden;
 	color: var(--color-slate);
@@ -684,28 +693,44 @@ main > [data-analytics-section] + [data-analytics-section] {
 	line-height: 1.5;
 }
 
-.project-card .tag-list {
-	margin-top: 14px;
-	gap: 4px 8px;
-}
-
-.project-card .tag-list li {
+/* 경력의 프로젝트 링크와 프로젝트 카드의 기술 배지가 공유하는 스타일 */
+.pill-list {
+	--pill-height: 2.35rem;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0;
 	padding: 0;
-	background: transparent;
-	color: var(--color-graphite);
-	font-size: 0.875rem;
-	font-weight: 600;
+	list-style: none;
 }
 
-.project-card .tag-list li:not(:last-child)::after {
-	content: "";
-	display: inline-block;
-	width: 3px;
-	height: 3px;
-	margin-inline-start: 8px;
-	border-radius: 50%;
-	background: var(--color-steel);
-	vertical-align: middle;
+.project-pill {
+	display: inline-flex;
+	align-items: center;
+	height: var(--pill-height);
+	padding: 0 14px;
+	border-radius: 999px;
+	background: var(--color-mist);
+	color: var(--color-ink);
+	font-size: 0.9375rem;
+	text-decoration: none;
+	white-space: nowrap;
+	transition: background-color 200ms var(--ease-soft);
+}
+
+.section--mist .project-pill {
+	background: var(--color-white);
+	box-shadow: inset 0 0 0 1px var(--color-line);
+}
+
+a.project-pill:hover {
+	background: var(--color-cloud);
+}
+
+.project-card__tags {
+	margin-top: 14px;
+	max-height: var(--pill-height);
+	overflow: hidden;
 }
 
 /* 경력 */
@@ -741,38 +766,6 @@ main > [data-analytics-section] + [data-analytics-section] {
 	margin: 2px 0 0;
 	color: var(--color-slate);
 	font-size: 0.9375rem;
-}
-
-.career__projects {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 8px;
-	margin: 0;
-	padding: 0;
-	list-style: none;
-}
-
-.career__projects a {
-	display: inline-block;
-	padding: 6px 14px;
-	border-radius: 999px;
-	background: var(--color-mist);
-	font-size: 0.9375rem;
-	text-decoration: none;
-	transition: background-color 200ms var(--ease-soft);
-}
-
-.career__projects a:hover {
-	background: var(--color-cloud);
-}
-
-.section--mist .career__projects a {
-	background: var(--color-white);
-	box-shadow: inset 0 0 0 1px var(--color-line);
-}
-
-.section--mist .career__projects a:hover {
-	background: var(--color-cloud);
 }
 
 /* 소개 */
@@ -1581,8 +1574,9 @@ html:has(dialog[open]) {
 		font-size: 0.875rem;
 	}
 
-	.project-card .tag-list {
-		display: none;
+	.project-card > .project-card__tags {
+		grid-column: 1 / -1;
+		margin-top: 8px;
 	}
 
 	.career,

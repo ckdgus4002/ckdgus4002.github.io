@@ -20,13 +20,14 @@
 	<meta name="twitter:card" content="summary_large_image">
 	<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-	<link rel="stylesheet" href="/site.css?v=d8e186f16126">
+	<link rel="stylesheet" href="/site.css">
+	<script src="/kr/ko/header.js" defer></script>
 	<!-- 메뉴 버튼은 스크립트가 있어야 동작하므로 스크립트가 꺼져 있으면 숨긴다 -->
 	<noscript><style>[data-menu-button] { display: none !important; }</style></noscript>
-	<script src="/kr/ko/portpolios/content-data.js?v=7eb615a889dd" defer></script>
+	<script src="/kr/ko/portpolios/content-data.js" defer></script>
 
-	<script src="/site.js?v=44104e27a9cf" defer></script>
-	<script src="/analytics.js?v=c1ddd80120e5" defer></script>
+	<script src="/site.js" defer></script>
+	<script src="/analytics.js" defer></script>
 	<script type="application/ld+json">
 	{
 		"@context": "https://schema.org",
@@ -49,13 +50,9 @@
 	<a class="skip-link" href="#main">본문으로 건너뛰기</a>
 
 	<header class="site-header" data-site-header>
+		<!-- 메뉴는 /kr/ko/header.js 가 /kr/ko/header.html 을 불러와 채운다. 여기에는 불러오기 전과 실패했을 때 보일 홈 버튼만 둔다 -->
 		<div class="container site-header__inner">
 			<a class="home-button" href="/"><img src="/logo.png" width="206" height="80" alt="LCH 홈"></a>
-			<nav class="primary-links" aria-label="주 메뉴">
-				<a href="/kr/ko/logo/">로고</a>
-				<a href="/kr/ko/portpolios/">포트폴리오</a>
-				<a class="contact-link" href="/kr/ko/contact/">연락하기</a>
-			</nav>
 		</div>
 	</header>
 
@@ -92,11 +89,12 @@
 									<span>2025.07 – 2026.12</span>
 								</div>
 								<h4 class="project-card__name">부키즈</h4>
-								<p class="project-card__summary">영유아를 대상으로 하는 창의동화, 한글 교육, 놀이 Unity 앱입니다.</p>
-								<ul class="tag-list">
-									<li>Addressables</li>
-									<li>Firebase</li>
-									<li>LCHFramework</li>
+								<p class="project-card__summary">동화와 놀이로 한글을 배우는 영유아 앱입니다.<br>새 콘텐츠를 앱 업데이트 없이 배포합니다.</p>
+								<ul class="pill-list project-card__tags">
+									<li class="project-pill">Addressables</li>
+									<li class="project-pill">Firebase</li>
+									<li class="project-pill">LCHFramework</li>
+									<li class="project-pill">Firestore</li>
 								</ul>
 							</a>
 						</li>
@@ -109,12 +107,14 @@
 									<span>교원구몬</span>
 									<span>2025.12 – 2026.08</span>
 								</div>
-								<h4 class="project-card__name">교원구몬 챗봇</h4>
-								<p class="project-card__summary">사내 데이터 보안을 위해 Vector RAG로 구축한 AI 챗봇입니다.</p>
-								<ul class="tag-list">
-									<li>vLLM</li>
-									<li>Vector RAG</li>
-									<li>n8n</li>
+								<h4 class="project-card__name">교원구몬 사내 챗봇</h4>
+								<p class="project-card__summary">사내 자료를 검색해 답하는 AI 챗봇입니다.<br>자료 보안을 위해 사내 서버에서 모델을 구동합니다.</p>
+								<ul class="pill-list project-card__tags">
+									<li class="project-pill">vLLM</li>
+									<li class="project-pill">Vector RAG</li>
+									<li class="project-pill">n8n</li>
+									<li class="project-pill">Supabase</li>
+									<li class="project-pill">Docker</li>
 								</ul>
 							</a>
 						</li>
@@ -128,10 +128,11 @@
 									<span>2025.05 – 2026.08</span>
 								</div>
 								<h4 class="project-card__name">스마트구몬N 유니버스</h4>
-								<p class="project-card__summary">구몬 학생을 대상으로 하는 Unity 게임 앱입니다.</p>
-								<ul class="tag-list">
-									<li>Unity as a Library</li>
-									<li>Unity Profiler</li>
+								<p class="project-card__summary">구몬 학생을 위한 Unity 게임입니다.<br>네이티브 앱에 게임을 연동하고 성능을 개선했습니다.</p>
+								<ul class="pill-list project-card__tags">
+									<li class="project-pill">Unity as a Library</li>
+									<li class="project-pill">Unity Profiler</li>
+									<li class="project-pill">AI 활용</li>
 								</ul>
 							</a>
 						</li>
@@ -145,11 +146,12 @@
 									<span>2025.01 – 2025.05</span>
 								</div>
 								<h4 class="project-card__name">아쿠아스케이프VR</h4>
-								<p class="project-card__summary">수조를 가꾸는 VR 샌드박스 게임입니다.</p>
-								<ul class="tag-list">
-									<li>Meta Quest</li>
-									<li>XR Interaction Toolkit</li>
-									<li>핸드 트래킹</li>
+								<p class="project-card__summary">손을 움직여 물고기와 교감하는 VR 게임입니다.<br>Meta Quest에서 나만의 수조를 가꿀 수 있습니다.</p>
+								<ul class="pill-list project-card__tags">
+									<li class="project-pill">Meta Quest</li>
+									<li class="project-pill">XR Interaction Toolkit</li>
+									<li class="project-pill">핸드 트래킹</li>
+									<li class="project-pill">Meta OVR</li>
 								</ul>
 							</a>
 						</li>
@@ -163,11 +165,12 @@
 									<span>2024.09 – 2024.12</span>
 								</div>
 								<h4 class="project-card__name">잼잼400</h4>
-								<p class="project-card__summary">6세 이하 아이들의 치료를 목적으로 하는 Unity 게임입니다.</p>
-								<ul class="tag-list">
-									<li>Addressables</li>
-									<li>Jenkins CI/CD</li>
-									<li>Localization</li>
+								<p class="project-card__summary">6세 이하 아동의 치료를 위한 게임입니다.<br>다국어 지원과 게임 콘텐츠 패치 기능을 개발했습니다.</p>
+								<ul class="pill-list project-card__tags">
+									<li class="project-pill">Addressables</li>
+									<li class="project-pill">Jenkins CI/CD</li>
+									<li class="project-pill">Localization</li>
+									<li class="project-pill">AWS S3</li>
 								</ul>
 							</a>
 						</li>
@@ -181,11 +184,13 @@
 									<span>2021.05 – 2024.03</span>
 								</div>
 								<h4 class="project-card__name">쥬니버 스쿨</h4>
-								<p class="project-card__summary">4~7세를 대상으로 하는 에듀 게임 앱입니다.</p>
-								<ul class="tag-list">
-									<li>Addressables</li>
-									<li>Spine</li>
-									<li>Jenkins CI/CD</li>
+								<p class="project-card__summary">4~7세 아이들이 놀이로 배우는 교육 앱입니다.<br>학습 게임과 게임을 고르는 로비 화면을 개발했습니다.</p>
+								<ul class="pill-list project-card__tags">
+									<li class="project-pill">Addressables</li>
+									<li class="project-pill">Spine</li>
+									<li class="project-pill">Jenkins CI/CD</li>
+									<li class="project-pill">UniRx</li>
+									<li class="project-pill">UniTask</li>
 								</ul>
 							</a>
 						</li>
@@ -199,11 +204,12 @@
 									<span>2020.11 – 2020.12</span>
 								</div>
 								<h4 class="project-card__name">국립중앙박물관 어린이박물관</h4>
-								<p class="project-card__summary">AR 교육 앱입니다.</p>
-								<ul class="tag-list">
-									<li>AR</li>
-									<li>Maxst</li>
-									<li>PostProcessBuild</li>
+								<p class="project-card__summary">국립중앙박물관 어린이박물관의 AR 교육 앱입니다.<br>Maxst로 2D와 3D 콘텐츠를 한 화면에 구현했습니다.</p>
+								<ul class="pill-list project-card__tags">
+									<li class="project-pill">AR</li>
+									<li class="project-pill">Maxst</li>
+									<li class="project-pill">PostProcessBuild</li>
+									<li class="project-pill">Xcode 자동 설정</li>
 								</ul>
 							</a>
 						</li>
@@ -217,11 +223,14 @@
 									<span>2018.08 – 2020.12</span>
 								</div>
 								<h4 class="project-card__name">마인드컬러링XR</h4>
-								<p class="project-card__summary">색칠한 이미지를 바탕으로 심리를 분석하는 AR 앱입니다.</p>
-								<ul class="tag-list">
-									<li>AR</li>
-									<li>Firebase</li>
-									<li>Unity IAP</li>
+								<p class="project-card__summary">색칠한 그림으로 심리 상태를 살펴보는 AR 앱입니다.<br>그림 속 영역별 명암을 분석해 결과를 보여 줍니다.</p>
+								<ul class="pill-list project-card__tags">
+									<li class="project-pill">AR</li>
+									<li class="project-pill">Firebase</li>
+									<li class="project-pill">Unity IAP</li>
+									<li class="project-pill">Vuforia</li>
+									<li class="project-pill">Maxst</li>
+									<li class="project-pill">Python</li>
 								</ul>
 							</a>
 						</li>
@@ -235,11 +244,13 @@
 									<span>2019.06 – 2020.06</span>
 								</div>
 								<h4 class="project-card__name">아이스크림 홈런</h4>
-								<p class="project-card__summary">Android 네이티브 앱과 연계되는 Unity 게임 콘텐츠입니다.</p>
-								<ul class="tag-list">
-									<li>AR</li>
-									<li>ARCore</li>
-									<li>Asset Bundle</li>
+								<p class="project-card__summary">홈런 Android 앱과 연동되는 학습 게임 8종입니다.<br>AR 콘텐츠와 손가락으로 화면을 확대하는 기능을 개발했습니다.</p>
+								<ul class="pill-list project-card__tags">
+									<li class="project-pill">AR</li>
+									<li class="project-pill">ARCore</li>
+									<li class="project-pill">Asset Bundle</li>
+									<li class="project-pill">Vuforia</li>
+									<li class="project-pill">DOTween</li>
 								</ul>
 							</a>
 						</li>
@@ -253,11 +264,14 @@
 									<span>2019.10 – 2019.12</span>
 								</div>
 								<h4 class="project-card__name">하이 잉글리시 XR</h4>
-								<p class="project-card__summary">10살 미만 아이들을 위한 VR·AR 영어 교육 콘텐츠입니다.</p>
-								<ul class="tag-list">
-									<li>VR</li>
-									<li>AR</li>
-									<li>Speech Recognition</li>
+								<p class="project-card__summary">10세 미만 어린이를 위한 VR·AR 영어 콘텐츠입니다.<br>아이의 음성을 인식해 대답하는 대화 기능을 구현했습니다.</p>
+								<ul class="pill-list project-card__tags">
+									<li class="project-pill">VR</li>
+									<li class="project-pill">AR</li>
+									<li class="project-pill">Speech Recognition</li>
+									<li class="project-pill">Vuforia</li>
+									<li class="project-pill">Maxst</li>
+									<li class="project-pill">UNet</li>
 								</ul>
 							</a>
 						</li>
@@ -271,11 +285,13 @@
 									<span>2019.01 – 2019.04</span>
 								</div>
 								<h4 class="project-card__name">크래커 국립과천과학관</h4>
-								<p class="project-card__summary">Android, iOS 네이티브 앱과 연계되는 AR 게임 콘텐츠입니다.</p>
-								<ul class="tag-list">
-									<li>AR</li>
-									<li>네이티브 플러그인</li>
-									<li>자이로 센서</li>
+								<p class="project-card__summary">국립과천과학관 모바일 앱과 연동되는 AR 게임입니다.<br>기기를 기울이면 게임 속 물체가 회전합니다.</p>
+								<ul class="pill-list project-card__tags">
+									<li class="project-pill">AR</li>
+									<li class="project-pill">네이티브 플러그인</li>
+									<li class="project-pill">자이로 센서</li>
+									<li class="project-pill">Java</li>
+									<li class="project-pill">Objective-C</li>
 								</ul>
 							</a>
 						</li>
@@ -289,10 +305,11 @@
 									<span>2018.11 – 2019.01</span>
 								</div>
 								<h4 class="project-card__name">노지와 콩나무</h4>
-								<p class="project-card__summary">Unity로 만든 2D 게임입니다.</p>
-								<ul class="tag-list">
-									<li>UGUI</li>
-									<li>Google Play Games Services</li>
+								<p class="project-card__summary">Unity로 만든 2D 게임입니다.<br>플레이 중 달성한 업적을 Google Play에 기록합니다.</p>
+								<ul class="pill-list project-card__tags">
+									<li class="project-pill">UGUI</li>
+									<li class="project-pill">Google Play Games Services</li>
+									<li class="project-pill">Unity 2D</li>
 								</ul>
 							</a>
 						</li>
@@ -317,9 +334,9 @@
 								</div>
 								<h4 class="project-card__name">LCHFramework</h4>
 								<p class="project-card__summary">어느 Unity 프로젝트에도 쓸 수 있는 기본 프레임워크 패키지입니다. 부키즈도 이 프레임워크를 바탕으로 개발했습니다.</p>
-								<ul class="tag-list">
-									<li>Unity 패키지</li>
-									<li>OpenUPM</li>
+								<ul class="pill-list project-card__tags">
+									<li class="project-pill">Unity 패키지</li>
+									<li class="project-pill">OpenUPM</li>
 								</ul>
 							</a>
 						</li>
@@ -333,9 +350,9 @@
 								</div>
 								<h4 class="project-card__name">SpineHierarchyPreview</h4>
 								<p class="project-card__summary">Spine 에셋을 쓰는 Unity 프로젝트를 위한 패키지입니다. Hierarchy 창에서 Spine 미리보기를 보여 줍니다.</p>
-								<ul class="tag-list">
-									<li>Unity 에디터 확장</li>
-									<li>Spine</li>
+								<ul class="pill-list project-card__tags">
+									<li class="project-pill">Unity 에디터 확장</li>
+									<li class="project-pill">Spine</li>
 								</ul>
 							</a>
 						</li>
@@ -350,9 +367,9 @@
 								</div>
 								<h4 class="project-card__name">FontsubsetMaker</h4>
 								<p class="project-card__summary">Unity 프로젝트에서 쓰는 텍스트만 모아 서브셋 폰트를 만들어 폰트 용량을 크게 줄이는 도구입니다.</p>
-								<ul class="tag-list">
-									<li>Unity 에디터 확장</li>
-									<li>Python</li>
+								<ul class="pill-list project-card__tags">
+									<li class="project-pill">Unity 에디터 확장</li>
+									<li class="project-pill">Python</li>
 								</ul>
 							</a>
 						</li>
