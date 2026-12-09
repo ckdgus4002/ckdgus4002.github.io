@@ -32,13 +32,6 @@ document.addEventListener("click", (event) => {
 	playVideo(preview);
 });
 
-document.addEventListener("click", (event) => {
-	if (!event.target.closest('a[href="#top"]')) return;
-	event.preventDefault();
-	document.querySelector(".home-button")?.focus({ preventScroll: true });
-	window.scrollTo({ top: 0 });
-});
-
 function closeOnBackdropClick(dialog) {
 	let pressStartedOutside = false;
 	const isOutside = (event) => {
