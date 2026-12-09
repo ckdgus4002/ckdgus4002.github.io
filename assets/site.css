@@ -1676,11 +1676,6 @@ html:has(dialog[open]) {
 	}
 }
 
-/* 전체 포트폴리오 다운로드 */
-.document-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding-top: 24px; }
-.document-actions p { margin: 0; color: var(--color-steel); font-size: 0.875rem; }
-@media print { .document-actions { display: none; } }
-
 .primary-links, .profile-links {
 	display: flex;
 	align-items: center;
