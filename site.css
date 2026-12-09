@@ -1700,10 +1700,14 @@ html:has(dialog[open]) {
 .primary-links { margin-left: auto; }
 .primary-links a {
 	padding: 9px 12px;
-	border-radius: 999px;
-	color: var(--color-graphite);
+	color: var(--color-steel);
 	font-weight: 600;
 	text-decoration: none;
+	transition: color 200ms var(--ease-soft);
+}
+.primary-links a:hover,
+.primary-links a[aria-current="page"] {
+	color: var(--color-ink);
 }
 .profile-links { margin-top: 20px; }
 .profile-links a {
@@ -1716,23 +1720,12 @@ html:has(dialog[open]) {
 	background: white;
 	border: 1px solid var(--color-line);
 }
-.primary-links a:hover, .profile-links a:hover { background: var(--color-cloud); }
+.profile-links a:hover { background: var(--color-cloud); }
 .profile-links svg { width: 23px; height: 23px; }
-
-.primary-links .contact-link {
-	background: var(--color-ink);
-	color: var(--color-white);
-	padding-inline: 16px;
-}
-
-.primary-links .contact-link:hover {
-	background: var(--color-graphite);
-}
 
 @media (max-width: 420px) {
 	.primary-links { gap: 2px; }
 	.primary-links a { padding-inline: 7px; font-size: 0.875rem; }
-	.primary-links .contact-link { padding-inline: 11px; }
 }
 
 .career-toolbar { margin-bottom: 24px; }
