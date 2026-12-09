@@ -1,4 +1,3 @@
-// 영상 미리보기를 누를 때만 YouTube 플레이어를 불러온다
 const previewByPlayer = new Map();
 
 function stopOtherVideos(currentPlayer) {
@@ -33,22 +32,20 @@ document.addEventListener("click", (event) => {
 	playVideo(preview);
 });
 
-// 창 바깥(뒤 배경)을 누르면 닫는다. 창 안에서 끌다가 바깥에서 뗀 것은 닫지 않는다
 function closeOnBackdropClick(dialog) {
-	let isPressedOutside = false;
+	let pressStartedOutside = false;
 	const isOutside = (event) => {
 		const rect = dialog.getBoundingClientRect();
 		return event.target === dialog && (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom);
 	};
 	dialog.addEventListener("pointerdown", (event) => {
-		isPressedOutside = isOutside(event);
+		pressStartedOutside = isOutside(event);
 	});
 	dialog.addEventListener("click", (event) => {
-		if (isPressedOutside && isOutside(event)) dialog.close();
+		if (pressStartedOutside && isOutside(event)) dialog.close();
 	});
 }
 
-// 좁은 화면의 메뉴
 const siteHeader = document.querySelector("[data-site-header]");
 const menuButton = document.querySelector("[data-menu-button]");
 
@@ -63,7 +60,6 @@ if (siteHeader && menuButton) {
 
 	document.addEventListener("click", (event) => {
 		if (!siteHeader.classList.contains("is-menu-open")) return;
-		// 메뉴 안의 링크를 누르거나 메뉴 바깥을 누르면 닫는다
 		if (event.target.closest(".site-navigation a") || !siteHeader.contains(event.target)) setMenuOpen(false);
 	});
 
@@ -73,13 +69,12 @@ if (siteHeader && menuButton) {
 		menuButton.focus();
 	});
 
-	// 넓은 화면으로 바뀌면 메뉴 버튼이 사라지므로 펼친 상태도 되돌린다
-	matchMedia("(min-width: 721px)").addEventListener("change", (event) => {
+	const wideScreen = matchMedia("(min-width: 721px)");
+	wideScreen.addEventListener("change", (event) => {
 		if (event.matches) setMenuOpen(false);
 	});
 }
 
-// 검색어 비교
 // 영어는 낱말 첫머리부터 맞아야 찾고(AR 로 Library 가 찾아지지 않도록), 한국어는 띄어쓰기가 달라도 찾는다(스마트구몬 → 스마트 구몬)
 const hangul = /[ㄱ-ㆎ가-힣]/;
 const initials = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
@@ -113,7 +108,7 @@ function hangulPattern(term) {
 }
 
 function createTerms(query) {
-	// 완성된 기술명은 같은 표식으로 바꾼다. AR이 Artificial Intelligence 같은 별칭에 잘못 걸리지 않는다.
+	// 기술명을 표식으로 먼저 바꿔 두어야 AR 이 Artificial Intelligence 같은 별칭에 잘못 걸리지 않는다
 	let normalized = normalize(query);
 	technologyQueryAliases.forEach(({ pattern, token }) => {
 		normalized = normalized.replace(pattern, (_, boundary) => boundary + token);
@@ -123,12 +118,12 @@ function createTerms(query) {
 		: { pattern: new RegExp("(^|[^a-z0-9])" + escapeRegExp(term)), isHangul: false });
 }
 
-// 한국어는 띄어쓰기를 뺀 글(compactKey)에서 찾는다
 function matchesTerms(terms, key, compactKey) {
 	return terms.every((term) => term.pattern.test(term.isHangul ? compactKey : key));
 }
 
-// 같은 기술의 한글 표기와 영문 이름을 함께 색인한다. 별칭을 추가할 때는 같은 줄에 적는다.
+const koreanParticle = "(?:으로|에서|로|을|를|은|는|이|가|와|과|의|에|용)";
+
 const technologyAliases = [
 	["Unity", "유니티"],
 	["C#", "CSharp", "C Sharp", "씨샵", "씨샤프", "시샵", "시샤프"],
@@ -214,34 +209,35 @@ const technologyAliases = [
 		names,
 		token: "__technology_" + index + "__",
 		patterns: names.map((name) => hangul.test(name)
-			// 자바스크립트를 자바로, 깃허브를 깃으로 확장하지 않는다. 한글 조사와 띄어쓰기는 허용한다.
+			// 앞뒤 글자를 막아 자바스크립트가 자바로, 깃허브가 깃으로 잡히지 않게 한다
 			? new RegExp("(^|[^a-z0-9가-힣])" + escapeRegExp(name).replace(/\s+/g, "\\s*")
-				+ "(?=$|[^a-z0-9가-힣]|(?:으로|에서|로|을|를|은|는|이|가|와|과|의|에|용)(?=$|[^a-z0-9가-힣]))")
+				+ "(?=$|[^a-z0-9가-힣]|" + koreanParticle + "(?=$|[^a-z0-9가-힣]))")
 			: new RegExp("(^|[^a-z0-9])" + escapeRegExp(name).replace(/\s+/g, "\\s+") + "(?![a-z0-9])")),
 	};
 });
 
-// 긴 이름부터 찾아 Unity Ads와 Unity, 자바스크립트와 자바를 구분한다.
+const byLongestNameFirst = (a, b) => b.name.length - a.name.length;
+
 const technologyQueryAliases = technologyAliases.flatMap(({ names, token }) => names.map((name) => ({
 	name,
 	token,
 	pattern: new RegExp("(^|[^a-z0-9가-힣])" + escapeRegExp(name).replace(/\s+/g, hangul.test(name) ? "\\s*" : "\\s+") + "(?![a-z0-9가-힣])", "g"),
-}))).sort((a, b) => b.name.length - a.name.length);
+}))).sort(byLongestNameFirst);
+
+const parentTechnologyByProduct = { "arcore": "ar", "meta ovr": "vr" };
 
 function createSearchIndex(value) {
 	const source = normalize(value);
 	const aliases = technologyAliases.filter((group) => group.patterns.some((pattern) => pattern.test(source)));
-	// 제품 이름의 명시적인 상위 기술도 찾을 수 있게 한다 (ARCore → AR).
-	const parentNames = aliases.flatMap((group) => group.names[0] === "arcore" ? ["ar"] : group.names[0] === "meta ovr" ? ["vr"] : []);
+	const parentNames = aliases.map((group) => parentTechnologyByProduct[group.names[0]]).filter(Boolean);
 	const parents = technologyAliases.filter((group) => parentNames.includes(group.names[0]));
-	// 원래 글에서 발견한 기술에만 별칭을 붙여, 별칭끼리 연결되며 무관한 기술까지 늘어나지 않게 한다.
+	// 원래 글에서 찾은 기술에만 별칭을 붙인다. 별칭의 별칭까지 붙이면 무관한 기술로 번진다
 	const key = [source, ...[...aliases, ...parents].flatMap((group) => [...group.names, group.token])].join(" ");
 	return { key, compactKey: key.replace(/\s+/g, "") };
 }
 
-// 카카오톡으로 연락하기
-// 안드로이드에서는 QR 주소가 카카오톡을 바로 열어 주지만 아이폰에서는 카카오톡 소개 페이지로 넘어가므로,
-// 카카오톡이 QR 주소를 받았을 때 여는 주소(kakaotalkqrcode://)로 바로 연다. 컴퓨터에서는 휴대폰으로 찍을 QR 코드를 보여 준다
+// 아이폰에서는 QR 주소가 카카오톡 대신 소개 페이지로 넘어가므로 카카오톡 앱 주소(kakaotalkqrcode://)로 바로 연다.
+// 컴퓨터에서는 카카오톡을 열 수 없으므로 휴대폰으로 찍을 QR 코드를 보여 준다
 const kakaoTalkDialog = document.querySelector("[data-kakao-talk-dialog]");
 const isAndroid = /Android/i.test(navigator.userAgent);
 // 아이패드는 컴퓨터용 Safari 와 같은 이름을 쓰므로 터치 지원 여부로 가린다
@@ -260,8 +256,8 @@ if (kakaoTalkDialog) {
 	closeOnBackdropClick(kakaoTalkDialog);
 }
 
-// CSV 로딩 뒤 최신 목록을 색인한다.
-(window.contentReady || Promise.resolve()).then(() => {
+const csvContentLoaded = window.contentReady || Promise.resolve();
+csvContentLoaded.then(() => {
 const careerToolbar = document.querySelector("[data-career-toolbar]");
 if (careerToolbar) {
 	const search = careerToolbar.querySelector("input");
@@ -293,7 +289,6 @@ if (careerToolbar) {
 	careerToolbar.hidden = rows.length === 0;
 }
 
-// 기술 검색과 분류
 const skillToolbar = document.querySelector("[data-skill-toolbar]");
 const skillSearch = document.querySelector("[data-skill-search]");
 const skillSummary = document.querySelector("[data-skill-summary]");
@@ -340,8 +335,8 @@ function selectSkillGroup(group) {
 }
 
 if (skillToolbar && skillSearch && skillSummary && skillTable && skillEmpty) {
-	// 기존에 공유한 기술 링크의 ?skill= 값도 계속 지원한다
-	skillSearch.value = new URLSearchParams(location.search).get("skill") || "";
+	const skillFromSharedLink = new URLSearchParams(location.search).get("skill");
+	skillSearch.value = skillFromSharedLink || "";
 	skillSearch.addEventListener("input", filterSkills);
 	skillFilterButtons.forEach((button) => button.addEventListener("click", () => selectSkillGroup(button.dataset.skillFilter)));
 	skillReset?.addEventListener("click", () => {
@@ -355,7 +350,6 @@ if (skillToolbar && skillSearch && skillSummary && skillTable && skillEmpty) {
 
 });
 
-// 서브메뉴와 같은 프로젝트 → 오픈소스 순서로 표시하고, 기본 분류는 전체보기로 둔다
 const portfolioToolbar = document.querySelector("[data-portfolio-toolbar]");
 
 if (portfolioToolbar) {
@@ -374,8 +368,7 @@ if (portfolioToolbar) {
 	portfolioToolbar.hidden = false;
 }
 
-// GitHub가 렌더링한 README에서 첫 이미지를 찾아 저장소의 기본 브랜치를 기준으로 표시한다.
-async function refreshRepositoryCover(image) {
+async function useFirstReadmeImageAsCover(image) {
 	const card = image.closest("a.project-card");
 	const repository = new URL(card.href).pathname;
 	try {
@@ -395,8 +388,8 @@ async function refreshRepositoryCover(image) {
 			? new URL(source.slice(1), root) : new URL(source, base);
 		if (url.protocol === "https:") image.src = url.href;
 	} catch {
-		// GitHub 연결에 실패해도 카드의 제목과 링크는 사용할 수 있다.
+		// 실패해도 기본 표지와 카드 링크는 그대로 쓸 수 있다
 	}
 }
 
-document.querySelectorAll("img[data-repository-cover]").forEach(refreshRepositoryCover);
+document.querySelectorAll("img[data-repository-cover]").forEach(useFirstReadmeImageAsCover);

@@ -6,12 +6,11 @@
 	<link rel="icon" href="/favicon.ico" type="image/x-icon">
 	<title>LCH</title>
 	<script>
-		// lch.kr 로 들어왔을 때 보여 줄 페이지. 홈을 바꾸려면 이 값만 고친다
-		const home = "/kr/ko/portpolios/";
-		// 태그 어시스턴트처럼 주소 뒤에 값(?gtm_debug 등)을 붙여 여는 도구가 있으므로 그대로 넘긴다
-		location.replace(home + location.search + location.hash);
+		const homePage = "/kr/ko/portpolios/";
+		// 태그 어시스턴트처럼 주소 뒤에 ?gtm_debug 같은 값을 붙여 여는 도구가 있으므로 함께 넘긴다
+		location.replace(homePage + location.search + location.hash);
 	</script>
-	<!-- 스크립트가 꺼진 브라우저에서만 쓰이므로, home 을 바꾸면 이 주소도 같이 바꾼다 -->
+	<!-- homePage 를 바꾸면 이 주소도 같이 바꾼다 -->
 	<noscript><meta http-equiv="refresh" content="0; url=/kr/ko/portpolios/"></noscript>
 </head>
 <body>

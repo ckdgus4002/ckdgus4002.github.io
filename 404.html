@@ -7,8 +7,6 @@
 	<title>페이지를 찾을 수 없습니다 - LCH</title>
 	<meta name="robots" content="noindex">
 	<script>
-		// lch.kr/portpolios 처럼 나라·언어 없이 들어온 주소에는 기본값 kr/ko 를 붙여서 다시 열고,
-		// 나라·언어까지 있는데도 없는 주소는 지정되지 않은 주소이므로 홈으로 보낸다
 		(function () {
 			const defaultCountry = "kr";
 			const defaultLanguage = "ko";
@@ -16,35 +14,35 @@
 			const languages = ["ko", "en"];
 			const segments = location.pathname.split("/").filter(Boolean);
 			const oldProjects = ["crackerGwacheonScienceMuseum", "nozyAndBeanstalk", "bookids", "hiEnglishXR", "mindColoringXR", "nationalMuseumChildrensMuseum", "juniverSchool", "kyowonKumonChatbot", "smartKumonNUniverse", "iScreamHomeLearn", "aquascapeVR", "jamjam400"];
-			if (segments.length === 4 && segments.slice(0, 3).join("/") === "kr/ko/portpolios" && oldProjects.includes(segments[3])) {
+			const isOldProjectAddress = segments.length === 4 && segments.slice(0, 3).join("/") === "kr/ko/portpolios" && oldProjects.includes(segments[3]);
+			if (isOldProjectAddress) {
 				location.replace("/kr/ko/portpolios/projects/" + segments[3] + "/" + location.search + location.hash);
 				return;
 			}
-			let path = segments;
-			if (!countries.includes(path[0])) path = [defaultCountry, defaultLanguage, ...path];
-			else if (!languages.includes(path[1])) path = [path[0], defaultLanguage, ...path.slice(1)];
-			// 나라·언어만 있는 주소(/kr/ko)도 따로 페이지가 없으므로 홈으로 보낸다
-			if (path === segments || path.length <= 2) {
+			let pathWithCountryAndLanguage = segments;
+			if (!countries.includes(segments[0])) pathWithCountryAndLanguage = [defaultCountry, defaultLanguage, ...segments];
+			else if (!languages.includes(segments[1])) pathWithCountryAndLanguage = [segments[0], defaultLanguage, ...segments.slice(1)];
+			const isUnknownAddress = pathWithCountryAndLanguage === segments;
+			const isOnlyCountryAndLanguage = pathWithCountryAndLanguage.length <= 2;
+			if (isUnknownAddress || isOnlyCountryAndLanguage) {
 				location.replace("/");
 				return;
 			}
-			location.replace("/" + path.join("/") + (location.pathname.endsWith("/") ? "/" : "") + location.search + location.hash);
+			location.replace("/" + pathWithCountryAndLanguage.join("/") + (location.pathname.endsWith("/") ? "/" : "") + location.search + location.hash);
 		})();
 	</script>
 	<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 	<link rel="stylesheet" href="/site.css">
-	<script src="/kr/ko/header.js" defer></script>
-	<script src="/kr/ko/footer.js" defer></script>
-	<!-- 메뉴 버튼은 스크립트가 있어야 동작하므로 스크립트가 꺼져 있으면 숨긴다 -->
+	<script src="/site-info.js" defer></script>
+	<script src="/include.js" defer></script>
 	<noscript><style>[data-menu-button] { display: none !important; }</style></noscript>
 	<script src="/kr/ko/contact/embed.js" defer></script>
 </head>
 <body id="top">
 	<a class="skip-link" href="#main">본문으로 건너뛰기</a>
 
-	<header class="site-header" data-site-header>
-		<!-- 메뉴는 /kr/ko/header.js 가 /kr/ko/header.html 을 불러와 채운다. 여기에는 불러오기 전과 실패했을 때 보일 홈 버튼만 둔다 -->
+	<header class="site-header" data-site-header data-include="/kr/ko/header.html">
 		<div class="container site-header__inner">
 			<a class="home-button" href="/"><img src="/logo.png" width="206" height="80" alt="LCH 홈"></a>
 		</div>
@@ -62,10 +60,9 @@
 		<div class="container site-footer__inner">
 			<h2 class="section__title" id="contact-title"><a href="/kr/ko/contact/">연락처</a></h2>
 		</div>
-		<div data-site-footer></div>
+		<div data-site-footer data-include="/kr/ko/footer.html"></div>
 	</footer>
 
-	<!-- 컴퓨터에서는 카카오톡을 바로 열 수 없으므로 휴대폰 카카오톡으로 찍을 QR 코드를 보여 준다 -->
 	<dialog class="kakao-talk-dialog" aria-labelledby="kakao-talk-title" data-kakao-talk-dialog>
 		<button class="kakao-talk-dialog__close" type="button" data-kakao-talk-close><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span class="visually-hidden">닫기</span></button>
 		<h2 class="kakao-talk-dialog__title" id="kakao-talk-title">카카오톡으로 연락하기</h2>

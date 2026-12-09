@@ -1,4 +1,3 @@
-// CSV 행 순서가 화면 순서다. 셀은 HTML로 해석하지 않는다.
 window.portfolioData = (() => {
   function parseCSV(text) {
     const rows = []; let row = [], cell = '', quoted = false;

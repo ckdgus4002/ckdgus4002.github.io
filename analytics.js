@@ -40,6 +40,7 @@ const analyticsConfig = {
 	let pageHidden = document.visibilityState === "hidden";
 	let frame = 0;
 	let viewTimer = 0;
+	const minimumViewTimeMs = 1000;
 
 	function emit(name, section, parameters = {}) {
 		const payload = {
@@ -64,12 +65,11 @@ const analyticsConfig = {
 		clearTimeout(viewTimer);
 		if (!active || visited.has(active)) return;
 		const section = active;
-		// 빠르게 스쳐 지나간 구역은 조회로 세지 않고, 화면에 1초 머문 구역만 기록한다.
 		viewTimer = setTimeout(() => {
 			if (pageHidden || active !== section) return;
 			visited.add(section);
 			emit("section_view", section);
-		}, 1000);
+		}, minimumViewTimeMs);
 	}
 
 	function updateSection() {
@@ -96,13 +96,12 @@ const analyticsConfig = {
 
 	function suspend(reason) {
 		if (pageHidden) return;
-		// 스크롤 직후 탭을 닫아도 마지막 위치를 반영한다.
+		// 스크롤 직후 탭을 닫으면 예약된 갱신이 실행되지 않으므로 지금 바로 위치를 갱신한다
 		if (frame) cancelAnimationFrame(frame);
 		updateSection();
 		flushTime(reason);
 		pageHidden = true;
 		clearTimeout(viewTimer);
-		// hidden은 탭 전환도 포함한다. 확정 이탈이 아니라 마지막 관찰 위치로 분석한다.
 		if (active) emit("section_last_seen", active, { leave_reason: reason });
 	}
 
@@ -122,7 +121,6 @@ const analyticsConfig = {
 	});
 	window.addEventListener("pagehide", () => suspend("pagehide"));
 	window.addEventListener("pageshow", resume);
-	// 탭 전환, 필터 결과, 이미지 로딩으로 영역 높이가 바뀌는 경우도 반영한다.
 	if ("ResizeObserver" in window) {
 		const observer = new ResizeObserver(scheduleUpdate);
 		sections.forEach((section) => observer.observe(section));

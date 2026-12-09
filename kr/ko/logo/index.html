@@ -9,8 +9,8 @@
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="/site.css">
-  <script src="/kr/ko/header.js" defer></script>
-  <script src="/kr/ko/footer.js" defer></script>
+  <script src="/site-info.js" defer></script>
+  <script src="/include.js" defer></script>
   <style>
     .logo-wrap { width: min(100% - 40px, 1024px); margin-inline: auto; }
     .logo-main { padding-block: clamp(40px, 7vw, 88px); }
@@ -28,8 +28,7 @@
 </head>
 <body id="top">
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
-  <header class="site-header" data-site-header>
-    <!-- 메뉴는 /kr/ko/header.js 가 /kr/ko/header.html 을 불러와 채운다. 여기에는 불러오기 전과 실패했을 때 보일 홈 버튼만 둔다 -->
+  <header class="site-header" data-site-header data-include="/kr/ko/header.html">
     <div class="container site-header__inner">
       <a class="home-button" href="/"><img src="/logo.png" width="206" height="80" alt="LCH 홈"></a>
     </div>
@@ -54,35 +53,40 @@
     </div>
   </main>
 
-  <footer class="site-footer site-footer--light" data-site-footer></footer>
+  <footer class="site-footer site-footer--light" data-site-footer data-include="/kr/ko/footer.html"></footer>
   <script>
     (() => {
-      // 헤더에도 쓰는 /logo.png(글자만 꼭 맞게 자른 검정 로고) 한 장으로 1,024 px 정사각형 로고를 그린다
-      const size = 1024, outline = 22;
+      const canvasSize = 1024, outlineWidth = 22;
       const canvas = document.getElementById('logo-preview'), context = canvas.getContext('2d');
       const checkbox = document.getElementById('logo-outline'), download = document.getElementById('logo-download');
       const logo = new Image();
 
-      function draw() {
-        const x = (size - logo.naturalWidth) / 2, y = (size - logo.naturalHeight) / 2;
-        context.clearRect(0, 0, size, size);
-        if (checkbox.checked) {
-          const white = document.createElement('canvas');
-          white.width = logo.naturalWidth; white.height = logo.naturalHeight;
-          const whiteContext = white.getContext('2d');
-          whiteContext.drawImage(logo, 0, 0);
-          whiteContext.globalCompositeOperation = 'source-in';
-          whiteContext.fillStyle = '#FFFFFF';
-          whiteContext.fillRect(0, 0, white.width, white.height);
-          // 흰색 글자를 반지름 22 px 안의 여러 방향으로 겹쳐 찍어 둥근 바깥 테두리를 만든다
-          for (const radius of [6, 12, 17, outline]) {
-            const steps = Math.ceil(2 * Math.PI * radius / 2);
-            for (let i = 0; i < steps; i++) {
-              const angle = 2 * Math.PI * i / steps;
-              context.drawImage(white, x + radius * Math.cos(angle), y + radius * Math.sin(angle));
-            }
+      function createWhiteLogo() {
+        const white = document.createElement('canvas');
+        white.width = logo.naturalWidth; white.height = logo.naturalHeight;
+        const whiteContext = white.getContext('2d');
+        whiteContext.drawImage(logo, 0, 0);
+        whiteContext.globalCompositeOperation = 'source-in';
+        whiteContext.fillStyle = '#FFFFFF';
+        whiteContext.fillRect(0, 0, white.width, white.height);
+        return white;
+      }
+
+      function drawRoundOutline(x, y) {
+        const whiteLogo = createWhiteLogo();
+        for (const radius of [6, 12, 17, outlineWidth]) {
+          const steps = Math.ceil(2 * Math.PI * radius / 2);
+          for (let i = 0; i < steps; i++) {
+            const angle = 2 * Math.PI * i / steps;
+            context.drawImage(whiteLogo, x + radius * Math.cos(angle), y + radius * Math.sin(angle));
           }
         }
+      }
+
+      function draw() {
+        const x = (canvasSize - logo.naturalWidth) / 2, y = (canvasSize - logo.naturalHeight) / 2;
+        context.clearRect(0, 0, canvasSize, canvasSize);
+        if (checkbox.checked) drawRoundOutline(x, y);
         context.drawImage(logo, x, y);
         canvas.setAttribute('aria-label', checkbox.checked ? '투명 배경 중앙에 흰색 테두리가 있는 검정 LCH 로고' : '투명 배경 중앙의 검정 LCH 로고');
       }
@@ -90,7 +94,6 @@
       logo.onload = draw;
       logo.src = '/logo.png';
       checkbox.addEventListener('change', draw);
-      // 스크립트가 꺼져 있으면 링크대로 /logo.png 원본을 내려받는다
       download.addEventListener('click', event => {
         event.preventDefault();
         canvas.toBlob(blob => {

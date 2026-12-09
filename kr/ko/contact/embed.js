@@ -1,4 +1,3 @@
-// 연락처 페이지의 본문만 가져와 현재 페이지의 하단 스타일로 표시한다.
 async function loadContactSection() {
 	const target = document.querySelector("footer.site-footer");
 	if (!target) return;
@@ -18,11 +17,11 @@ async function loadContactSection() {
 		title.replaceWith(heading);
 	}
 	target.querySelector(".site-footer__inner").replaceWith(content);
+	fillSiteInfo(content);
 	if (location.hash === "#contact") {
 		await window.contentReady;
 		if (location.hash === "#contact") target.scrollIntoView({ behavior: "instant" });
 	}
 }
 
-// 실패하면 기본 연락처 링크를 그대로 제공한다.
 loadContactSection().catch(error => console.warn(error.message));
