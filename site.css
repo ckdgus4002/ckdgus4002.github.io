@@ -689,6 +689,7 @@ main > [data-analytics-section] + [data-analytics-section] {
 
 .pill-list {
 	--pill-height: 2.35rem;
+	--pill-padding-inline: 14px;
 	display: flex;
 	flex-wrap: wrap;
 	gap: 8px;
@@ -701,7 +702,7 @@ main > [data-analytics-section] + [data-analytics-section] {
 	display: inline-flex;
 	align-items: center;
 	height: var(--pill-height);
-	padding: 0 14px;
+	padding: 0 var(--pill-padding-inline);
 	border-radius: 999px;
 	background: var(--color-mist);
 	color: var(--color-ink);
@@ -756,11 +757,8 @@ a.project-pill:hover {
 	font-weight: 600;
 }
 
-.career-header__projects {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: baseline;
-	gap: 4px 12px;
+.career__projects {
+	margin-left: calc(-1 * var(--pill-padding-inline));
 }
 
 .career__period {
@@ -944,11 +942,23 @@ a.project-pill:hover {
 	margin: 0;
 }
 
+.skill-row .tag-list {
+	gap: 6px 0;
+}
+
+.skill-row .tag-list li:not(:nth-last-child(1 of :not([hidden])))::after {
+	content: "·";
+	content: "·" / "";
+	margin: 0 12px;
+	color: var(--color-steel);
+}
+
 .skill-row .tag-list li {
-	padding: 5px 13px;
-	background: var(--color-white);
-	box-shadow: inset 0 0 0 1px var(--color-line);
-	font-size: 0.875rem;
+	padding: 0;
+	background: none;
+	color: var(--color-graphite);
+	font-size: 0.9375rem;
+	line-height: 1.7;
 }
 
 .credential-list {
@@ -1612,19 +1622,14 @@ html:has(dialog[open]) {
 		margin-top: 8px;
 	}
 
-	.career-header,
 	.career,
 	.skill-row {
 		grid-template-columns: minmax(0, 1fr);
 		gap: 6px;
 	}
 
-	.career-header .career-header__label {
+	.career-header {
 		display: none;
-	}
-
-	.career-header__projects {
-		grid-column: auto;
 	}
 
 	.career__projects {

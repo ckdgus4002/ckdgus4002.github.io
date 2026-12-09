@@ -165,6 +165,13 @@ function readSearchText(element) {
 	return [...element.children].map((field) => field.innerText || field.textContent).join(" ");
 }
 
+async function readLinkedPageText(link, selector) {
+	const response = await fetch(link.href);
+	if (!response.ok) return "";
+	const page = new DOMParser().parseFromString(await response.text(), "text/html");
+	return [...page.querySelectorAll(selector)].map((element) => element.textContent).join(" ");
+}
+
 function setupSearch(toolbar) {
 	const search = toolbar.querySelector("input");
 	const status = toolbar.querySelector("[role=status]");
@@ -198,6 +205,15 @@ function setupSearch(toolbar) {
 	});
 	applySearch();
 	toolbar.hidden = items.length === 0;
+
+	const linkedTextSelector = toolbar.dataset.searchLinkedText;
+	if (linkedTextSelector) {
+		const sameSiteItems = items.filter((item) => item.element.querySelector("a")?.origin === location.origin);
+		Promise.all(sameSiteItems.map(async (item) => {
+			const linkedText = await readLinkedPageText(item.element.querySelector("a"), linkedTextSelector).catch(() => "");
+			Object.assign(item, createSearchIndex(readSearchText(item.element) + " " + linkedText));
+		})).then(applySearch);
+	}
 }
 
 const csvContentLoaded = window.contentReady || Promise.resolve();
