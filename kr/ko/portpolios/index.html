@@ -6,7 +6,7 @@
 	<link rel="icon" href="/favicon.ico" type="image/x-icon">
 	<title>이창현 포트폴리오 - Unity 클라이언트 프로그래머</title>
 	<script>
-		const sections = {"profile": "profile", "introduction": "introduction", "projects": "projects", "career": "career", "skills": "skills", "certificates": "certificates", "contact": "contact", "openSource": "openSource", "portfolio": "projects"};
+		const sections = {"introduction": "introduction", "projects": "projects", "career": "career", "skills": "skills", "certificates": "certificates", "contact": "contact", "openSource": "openSource", "portfolio": "projects"};
 		const section = sections[location.hash.slice(1)];
 		if (typeof section === "string") location.replace("/kr/ko/portpolios/" + section + "/" + location.search);
 	</script>
@@ -68,7 +68,7 @@
 		<section class="hero section--mist" id="profile" aria-labelledby="profile-title" data-analytics-section="profile" data-analytics-label="프로필">
 			<div class="container hero__inner">
 				<div>
-					<h1 class="section__title" id="profile-title"><a class="section-link" href="/kr/ko/portpolios/profile/" aria-label="프로필 바로가기">프로필</a></h1>
+					<h1 class="section__title" id="profile-title"><a class="section-link" href="#profile" aria-label="프로필 바로가기">프로필</a></h1>
 					<p class="hero__name" id="hero-name">이창현</p>
 					<p class="hero__english-name" lang="en">Lee Changhyun</p>
 					<p class="hero__role">Unity 클라이언트 프로그래머</p>
