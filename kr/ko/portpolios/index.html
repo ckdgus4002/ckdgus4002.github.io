@@ -108,11 +108,6 @@
 				</div>
 
 				<div class="portfolio-toolbar" hidden data-portfolio-toolbar>
-					<div class="portfolio-tabs" role="group" aria-label="포트폴리오 분류">
-						<button class="portfolio-tab" type="button" aria-pressed="true" data-portfolio-category="all">전체보기</button>
-						<button class="portfolio-tab" type="button" aria-pressed="false" data-portfolio-category="projects">프로젝트</button>
-						<button class="portfolio-tab" type="button" aria-pressed="false" data-portfolio-category="openSource">오픈소스</button>
-					</div>
 					<div class="portfolio-toolbar__row" data-search-toolbar data-search-items="[data-portfolio-panel] .project-grid > li" hidden>
 						<label class="section-search">
 							<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m13.2 13.2 3.8 3.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
@@ -121,6 +116,11 @@
 						</label>
 						<button class="filter-reset" type="button">초기화</button>
 						<p class="portfolio-summary" role="status"></p>
+					</div>
+					<div class="portfolio-tabs" role="group" aria-label="포트폴리오 분류">
+						<button class="portfolio-tab" type="button" aria-pressed="true" data-portfolio-category="all">전체보기</button>
+						<button class="portfolio-tab" type="button" aria-pressed="false" data-portfolio-category="projects">프로젝트</button>
+						<button class="portfolio-tab" type="button" aria-pressed="false" data-portfolio-category="openSource">오픈소스</button>
 					</div>
 				</div>
 
@@ -446,6 +446,14 @@
 					<button class="filter-reset" type="button">초기화</button>
 					<p class="portfolio-summary" role="status"></p>
 				</div>
+				<div class="career-header">
+					<span class="career-header__label" aria-hidden="true">기간</span>
+					<span class="career-header__label" aria-hidden="true">회사</span>
+					<div class="career-header__projects">
+						<span class="career-header__label" aria-hidden="true">프로젝트</span>
+						<p class="portfolio-group__lead">프로젝트를 누르면 자세한 내용을 확인할 수 있습니다.</p>
+					</div>
+				</div>
 				<ol class="career-list" data-csv="career"></ol>
 			</div>
 		</section>
@@ -454,10 +462,9 @@
 			<div class="container">
 				<div class="section__header">
 					<h2 class="section__title" id="skills-title"><a class="section-link" href="#skills" aria-label="기술 바로가기">기술</a></h2>
-					<p class="section__lead">프로젝트에서 실제로 써 온 기술입니다.</p>
 				</div>
 				<div class="skill-toolbar" hidden data-skill-toolbar>
-					<div class="skill-toolbar__row">
+					<div class="portfolio-toolbar__row">
 						<label class="section-search skill-search">
 							<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m13.2 13.2 3.8 3.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
 							<span class="visually-hidden">기술 검색</span>

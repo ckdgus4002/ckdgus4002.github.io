@@ -441,13 +441,6 @@ main > [data-analytics-section] + [data-analytics-section] {
 	}
 }
 
-.section__lead {
-	max-width: 36em;
-	margin: 14px 0 0;
-	color: var(--color-slate);
-	font-size: 1.0625rem;
-}
-
 .subsection__title {
 	margin: 0 0 18px;
 	font-size: 1.125rem;
@@ -455,9 +448,10 @@ main > [data-analytics-section] + [data-analytics-section] {
 	letter-spacing: -0.02em;
 }
 
-.portfolio-toolbar {
+.portfolio-toolbar,
+.skill-toolbar {
 	display: grid;
-	gap: 24px;
+	gap: 16px;
 	margin-bottom: 32px;
 }
 
@@ -536,6 +530,10 @@ main > [data-analytics-section] + [data-analytics-section] {
 	color: var(--color-steel);
 	font-size: 0.875rem;
 	font-variant-numeric: tabular-nums;
+}
+
+.portfolio-summary:empty {
+	display: none;
 }
 
 [data-portfolio-panel][data-search-empty] {
@@ -734,12 +732,34 @@ a.project-pill:hover {
 	border-bottom: 1px solid var(--color-line);
 }
 
+.career-header,
 .career {
 	display: grid;
 	grid-template-columns: 200px minmax(0, 1fr) minmax(0, 1.3fr);
 	gap: 8px 32px;
+}
+
+.career {
 	padding: 28px 0;
 	border-top: 1px solid var(--color-line);
+}
+
+.career-header {
+	align-items: baseline;
+	padding-bottom: 14px;
+}
+
+.career-header__label {
+	color: var(--color-steel);
+	font-size: 0.875rem;
+	font-weight: 600;
+}
+
+.career-header__projects {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 4px 12px;
 }
 
 .career__period {
@@ -799,19 +819,6 @@ a.project-pill:hover {
 	margin: 10px 0 0;
 	color: var(--color-slate);
 	line-height: 1.75;
-}
-
-.skill-toolbar {
-	display: grid;
-	gap: 16px;
-	margin-bottom: 28px;
-}
-
-.skill-toolbar__row {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 12px 20px;
 }
 
 .section-search {
@@ -1425,10 +1432,12 @@ html:has(dialog[open]) {
 		position: static;
 	}
 
+	.career-header,
 	.career {
 		grid-template-columns: 180px minmax(0, 1fr);
 	}
 
+	.career-header__projects,
 	.career__projects {
 		grid-column: 2;
 	}
@@ -1601,10 +1610,19 @@ html:has(dialog[open]) {
 		margin-top: 8px;
 	}
 
+	.career-header,
 	.career,
 	.skill-row {
 		grid-template-columns: minmax(0, 1fr);
 		gap: 6px;
+	}
+
+	.career-header .career-header__label {
+		display: none;
+	}
+
+	.career-header__projects {
+		grid-column: auto;
 	}
 
 	.career__projects {
@@ -1728,4 +1746,4 @@ html:has(dialog[open]) {
 	.primary-links a { padding-inline: 7px; font-size: 0.875rem; }
 }
 
-.career-toolbar { margin-bottom: 24px; }
+.career-toolbar { margin-bottom: 32px; }
