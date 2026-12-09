@@ -78,7 +78,7 @@ const technologyAliases = [
 	["Mobile Notifications", "모바일 알림", "모바일 노티피케이션"],
 	["Unity IAP", "유니티 인앱결제", "인앱 결제"],
 	["Unity Ads", "유니티 애즈", "유니티 광고"],
-	["Custom Editor", "커스텀 에디터", "에디터 확장"],
+	["Unity 에디터 확장", "Custom Editor", "커스텀 에디터", "에디터 확장"],
 	["Universal Render Pipeline", "URP", "유니버설 렌더 파이프라인", "유알피"],
 	["Shader Graph", "셰이더 그래프", "쉐이더 그래프"],
 	["VFX Graph", "비주얼 이펙트 그래프", "브이에프엑스 그래프"],
@@ -335,7 +335,8 @@ function toggleSkillInPortfolioSearch(name, clickedElement, { scrollToPortfolio 
 	const clickedElementTop = clickedElement.getBoundingClientRect().top;
 	const value = portfolioSearch.value;
 	const position = findSkillsInPortfolioSearch().get(name);
-	const nextValue = position ? value.slice(0, position.start) + value.slice(position.end) : value + " " + name;
+	// 여러 기술을 고르면 쉼표로 이어 그중 하나라도 쓴 프로젝트를 보여 준다
+	const nextValue = position ? value.slice(0, position.start) + value.slice(position.end) : value.trim() ? value + ", " + name : name;
 	portfolioSearch.value = tidySearchSeparators(nextValue);
 	portfolioSearch.dispatchEvent(new Event("input"));
 	if (scrollToPortfolio && !position) portfolioSection?.scrollIntoView();
