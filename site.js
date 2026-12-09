@@ -113,27 +113,35 @@ if (portfolioToolbar) {
 	portfolioToolbar.hidden = false;
 }
 
+const firstReadmeImagePattern = /<img\b[^>]*>|!\[[^\]]*\]\(\s*(?:<([^>]+)>|([^\s)]+))/i;
+
+function findFirstImageSource(markdown) {
+	const match = markdown.match(firstReadmeImagePattern);
+	if (!match) return null;
+	const markdownImageSource = match[1] ?? match[2];
+	if (markdownImageSource) return markdownImageSource;
+	const template = document.createElement("template");
+	template.innerHTML = match[0];
+	return template.content.querySelector("img")?.getAttribute("src") ?? null;
+}
+
+// 깃허브 API 가 README 이미지를 5분짜리 임시 주소로 바꿔 주므로, README 원본 파일에 적힌 주소를 그대로 쓴다
 async function useFirstReadmeImageAsCover(image) {
-	const card = image.closest("a.project-card");
-	const repository = new URL(card.href).pathname;
+	const repository = new URL(image.closest("a.project-card").href).pathname;
+	const repositoryRoot = "https://raw.githubusercontent.com" + repository + "/HEAD/";
+	const readmeUrl = new URL("README.md", repositoryRoot);
 	try {
-		const response = await fetch("https://api.github.com/repos" + repository + "/readme", {
-			headers: { Accept: "application/vnd.github.html+json" },
-			cache: "no-cache"
-		});
+		const response = await fetch(readmeUrl);
 		if (!response.ok) return;
-		const template = document.createElement("template");
-		template.innerHTML = await response.text();
-		const readme = template.content.querySelector("#readme");
-		const source = readme?.querySelector("img[src]")?.getAttribute("src");
+		const source = findFirstImageSource(await response.text());
 		if (!source) return;
-		const root = "https://raw.githubusercontent.com" + repository + "/HEAD/";
-		const base = new URL(readme.dataset.path || "README.md", root);
-		const url = source.startsWith("/") && !source.startsWith("//")
-			? new URL(source.slice(1), root) : new URL(source, base);
-		if (url.protocol === "https:") image.src = url.href;
+		const isRepositoryRootPath = source.startsWith("/") && !source.startsWith("//");
+		const url = isRepositoryRootPath ? new URL(source.slice(1), repositoryRoot) : new URL(source, readmeUrl);
+		if (url.protocol !== "https:") return;
+		image.addEventListener("error", () => image.removeAttribute("src"), { once: true });
+		image.src = url.href;
 	} catch {
-		// 실패해도 기본 표지와 카드 링크는 그대로 쓸 수 있다
+		// 실패해도 카드의 제목과 링크는 그대로 쓸 수 있다
 	}
 }
 
