@@ -538,6 +538,10 @@ main > [data-analytics-section] + [data-analytics-section] {
 	font-variant-numeric: tabular-nums;
 }
 
+[data-portfolio-panel][data-search-empty] {
+	display: none;
+}
+
 .portfolio-group:not([hidden]) ~ .portfolio-group:not([hidden]) {
 	margin-top: clamp(80px, 10vw, 128px);
 }
@@ -1650,6 +1654,7 @@ html:has(dialog[open]) {
 
 @media print {
 	[data-portfolio-panel][hidden],
+	[data-portfolio-panel][data-search-empty],
 	[data-portfolio-panel] .project-grid > li[hidden] {
 		display: block !important;
 	}

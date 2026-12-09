@@ -25,6 +25,7 @@
 	<script src="/include.js" defer></script>
 	<noscript><style>[data-menu-button] { display: none !important; }</style></noscript>
 	<script src="/kr/ko/portpolios/content-data.js" defer></script>
+	<script src="/kr/ko/portpolios/search.js" defer></script>
 
 	<script src="/site.js" defer></script>
 	<script src="/analytics.js" defer></script>
@@ -68,7 +69,15 @@
 						<button class="portfolio-tab" type="button" aria-pressed="false" data-portfolio-category="projects">프로젝트</button>
 						<button class="portfolio-tab" type="button" aria-pressed="false" data-portfolio-category="openSource">오픈소스</button>
 					</div>
-
+					<div class="portfolio-toolbar__row" data-search-toolbar data-search-items="[data-portfolio-panel] .project-grid > li" hidden>
+						<label class="section-search">
+							<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m13.2 13.2 3.8 3.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+							<span class="visually-hidden">포트폴리오 검색</span>
+							<input type="search" placeholder="프로젝트, 회사, 기술로 검색" autocomplete="off" spellcheck="false">
+						</label>
+						<button class="filter-reset" type="button">초기화</button>
+						<p class="portfolio-summary" role="status"></p>
+					</div>
 				</div>
 
 				<section class="portfolio-group" id="projects" aria-labelledby="projects-title" data-portfolio-panel>
