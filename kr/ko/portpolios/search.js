@@ -38,16 +38,13 @@ function createAndTerms(query) {
 	});
 	return normalized.split(/\s+/).filter(Boolean).map((term) => hangul.test(term)
 		? { pattern: new RegExp(hangulPattern(term)), isHangul: true }
-		: { pattern: new RegExp("(^|[^a-z0-9])" + escapeRegExp(term)), isHangul: false });
+		: { pattern: new RegExp((term.startsWith("+") ? "" : "(^|[^a-z0-9])") + escapeRegExp(term)), isHangul: false });
 }
 
-// 쉼표는 또는(OR), + 와 띄어쓰기는 그리고(AND). + 가 쉼표보다 먼저 묶인다: "C#, AR+Firebase" 는 C# 또는 (AR 그리고 Firebase)
-// + 가 두 개 이상 붙은 곳은 C++ 같은 이름이므로 나누지 않는다
-const andSeparator = /(?<!\+)\+(?!\+)/;
-
+// 쉼표로 나눈 그룹 중 하나가 맞으면 되고, 그룹 안에서 띄어 쓴 검색어는 모두 맞아야 한다.
 function createTerms(query) {
 	return query.split(",")
-		.map((orPart) => orPart.split(andSeparator).flatMap(createAndTerms))
+		.map(createAndTerms)
 		.filter((andTerms) => andTerms.length);
 }
 
@@ -159,7 +156,7 @@ const byLongestNameFirst = (a, b) => b.name.length - a.name.length;
 const technologyQueryAliases = technologyAliases.flatMap(({ names, token }) => names.map((name) => ({
 	name,
 	token,
-	pattern: new RegExp("(^|[^a-z0-9가-힣])" + escapeRegExp(name).replace(/\s+/g, hangul.test(name) ? "\\s*" : "\\s+") + "(?![a-z0-9가-힣])", "g"),
+	pattern: new RegExp("(^|[^a-z0-9가-힣+])" + escapeRegExp(name).replace(/\s+/g, hangul.test(name) ? "\\s*" : "\\s+") + "(?![a-z0-9가-힣+])", "g"),
 }))).sort(byLongestNameFirst);
 
 const parentTechnologyByProduct = { "arcore": "ar", "meta ovr": "vr" };
@@ -310,7 +307,7 @@ function findSkillsInPortfolioSearch() {
 	let remaining = portfolioSearch.value.toLowerCase();
 	const positions = new Map();
 	for (const name of skillNamesLongestFirst) {
-		const match = remaining.match(new RegExp("(^|[\\s,+])" + escapeRegExp(name.toLowerCase()) + "(?=[\\s,+]|$)"));
+		const match = remaining.match(new RegExp("(^|[\\s,])" + escapeRegExp(name.toLowerCase()) + "(?=[\\s,]|$)"));
 		if (!match) continue;
 		const start = match.index + match[1].length;
 		const end = start + name.length;
@@ -320,13 +317,9 @@ function findSkillsInPortfolioSearch() {
 	return positions;
 }
 
-// 기술을 빼고 남은 쉼표와 + 가 앞뒤에 남거나 연달아 붙지 않게 정리한다. C++ 처럼 붙은 + 는 그대로 둔다
 function tidySearchSeparators(value) {
 	return value.replace(/\s+/g, " ")
 		.replace(/\s*,(?:\s*,)+/g, ",")
-		.replace(/(?<!\+)\+(?:\s+\+(?!\+))+/g, "+")
-		.replace(/(?<!\+)\+\s*(?=,|$)/g, "")
-		.replace(/(^|,)\s*\+(?!\+)/g, "$1")
 		.replace(/^[\s,]+|[\s,]+$/g, "")
 		.trim();
 }
