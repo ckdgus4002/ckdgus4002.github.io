@@ -7,7 +7,13 @@
 	<title>LCH</title>
 	<script>
 		const homePage = "/kr/ko/portpolios/";
-		// 태그 어시스턴트처럼 주소 뒤에 ?gtm_debug 같은 값을 붙여 여는 도구가 있으므로 함께 넘긴다
+		// 이 페이지를 거치면 다음 페이지의 리퍼러가 lch.kr 자신으로 바뀌므로, 원래 리퍼러를 남겨 analytics.js가 GA에 알리게 한다.
+		// 404 페이지처럼 앞에서 이미 넘겨받았으면 처음 리퍼러를 이어 간다
+		try {
+			const saved = JSON.parse(sessionStorage.getItem("entryReferrer"));
+			sessionStorage.setItem("entryReferrer", JSON.stringify({ from: location.href, referrer: saved?.from === document.referrer ? saved.referrer : document.referrer }));
+		} catch {}
+		// UTM 값이나 태그 어시스턴트의 ?gtm_debug처럼 주소 뒤에 붙은 값을 함께 넘긴다
 		location.replace(homePage + location.search + location.hash);
 	</script>
 	<!-- homePage 를 바꾸면 이 주소도 같이 바꾼다 -->

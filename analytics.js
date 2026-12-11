@@ -21,10 +21,23 @@ const analyticsConfig = {
 	const directGA4 = send && /^G-[A-Z0-9]+$/.test(analyticsConfig.measurementId);
 	const useTagManager = send && !directGA4 && /^GTM-[A-Z0-9]+$/.test(analyticsConfig.containerId);
 
+	// 루트·404 같은 이동용 페이지를 거쳐 오면 이 페이지의 리퍼러는 lch.kr 자신이 된다. 이동용 페이지가 남겨 둔
+	// 원래 리퍼러를 GA에 알려, 검색이나 다른 사이트 링크로 온 방문이 직접 유입으로 잘못 잡히지 않게 한다
+	function referrerSettings() {
+		let saved = null;
+		try {
+			saved = JSON.parse(sessionStorage.getItem("entryReferrer"));
+			sessionStorage.removeItem("entryReferrer");
+		} catch {}
+		if (!saved || saved.from !== document.referrer) return {};
+		// 원래 리퍼러가 없으면(주소 직접 입력, 앱에서 연 링크 등) 이동용 페이지를 유입 출처로 치지 않는다
+		return saved.referrer ? { page_referrer: saved.referrer } : { ignore_referrer: true };
+	}
+
 	if (directGA4) {
 		window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
 		window.gtag("js", new Date());
-		window.gtag("config", analyticsConfig.measurementId);
+		window.gtag("config", analyticsConfig.measurementId, referrerSettings());
 	} else if (useTagManager) {
 		window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
 	}

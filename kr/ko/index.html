@@ -5,7 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LCH 로고</title>
   <link rel="canonical" href="https://lch.kr/kr/ko/logo/">
-  <script>location.replace("/kr/ko/logo/" + location.search + location.hash);</script>
+  <script>
+    // 원래 리퍼러를 남겨 analytics.js가 GA에 알리게 한다 (자세한 이유는 /index.html)
+    try {
+      const saved = JSON.parse(sessionStorage.getItem("entryReferrer"));
+      sessionStorage.setItem("entryReferrer", JSON.stringify({ from: location.href, referrer: saved?.from === document.referrer ? saved.referrer : document.referrer }));
+    } catch {}
+    location.replace("/kr/ko/logo/" + location.search + location.hash);
+  </script>
   <meta http-equiv="refresh" content="0; url=/kr/ko/logo/">
 </head>
 <body><a href="/kr/ko/logo/">LCH 로고</a></body>

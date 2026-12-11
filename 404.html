@@ -8,6 +8,11 @@
 	<meta name="robots" content="noindex">
 	<script>
 		(function () {
+			// 원래 리퍼러를 남겨 analytics.js가 GA에 알리게 한다 (자세한 이유는 /index.html)
+			try {
+				const saved = JSON.parse(sessionStorage.getItem("entryReferrer"));
+				sessionStorage.setItem("entryReferrer", JSON.stringify({ from: location.href, referrer: saved?.from === document.referrer ? saved.referrer : document.referrer }));
+			} catch {}
 			const defaultCountry = "kr";
 			const defaultLanguage = "ko";
 			const countries = ["kr"];
@@ -25,7 +30,8 @@
 			const isUnknownAddress = pathWithCountryAndLanguage === segments;
 			const isOnlyCountryAndLanguage = pathWithCountryAndLanguage.length <= 2;
 			if (isUnknownAddress || isOnlyCountryAndLanguage) {
-				location.replace("/");
+				// 홈으로 보낼 때도 UTM 같은 주소 뒤 값을 잃지 않게 함께 넘긴다
+				location.replace("/" + location.search + location.hash);
 				return;
 			}
 			location.replace("/" + pathWithCountryAndLanguage.join("/") + (location.pathname.endsWith("/") ? "/" : "") + location.search + location.hash);
