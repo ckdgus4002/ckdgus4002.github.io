@@ -1,20 +1,25 @@
 // 직접 GA4를 연결할 때는 measurementId, GTM을 쓸 때는 containerId 하나만 입력한다.
 // 두 값이 비어 있으면 외부 전송 없이 dataLayer에만 이벤트를 기록한다.
-// GA4: section_id, section_name, section_order, leave_reason을 이벤트 범위 맞춤 측정기준으로,
+// section_reach는 페이지를 열 때마다 섹션별로 처음 도달한 순간 한 번 보낸다. 아래 섹션에 도달했으면 위 섹션은
+// 지나온 것으로 치므로, 섹션별 도달 사용자 수는 아래로 갈수록 줄고 이웃한 두 섹션의 차이가 그 구간의 이탈이다.
+// section_engagement는 화면을 가장 많이 차지한 섹션에 머문 시간을 section_time_ms로 보낸다.
+// GA4: section_order, section_name을 이벤트 범위 맞춤 측정기준으로,
 // section_time_ms를 밀리초 단위 맞춤 측정항목으로 등록한다.
-// GTM: section_view|section_engagement|section_last_seen 맞춤 이벤트 트리거와 GA4 이벤트 태그를
+// GTM: section_reach|section_engagement 맞춤 이벤트 트리거와 GA4 이벤트 태그를
 // 만들고 같은 이름의 dataLayer 변수를 이벤트 매개변수에 연결해야 GA4로 전달된다.
-// section_last_seen은 탭 전환도 포함하는 마지막 관찰 위치다. 확정 종료 횟수로 세지 않는다.
 // https://developers.google.com/analytics/devguides/collection/ga4/event-parameters
 const analyticsConfig = {
-	measurementId: "",
+	measurementId: "G-VFTSG6BH76",
 	containerId: "",
 };
 
 (() => {
 	window.dataLayer = window.dataLayer || [];
-	const directGA4 = /^G-[A-Z0-9]+$/.test(analyticsConfig.measurementId);
-	const useTagManager = !directGA4 && /^GTM-[A-Z0-9]+$/.test(analyticsConfig.containerId);
+	// 로컬 미리보기 방문이 통계에 섞이지 않도록 lch.kr에서만 보낸다.
+	// 다른 주소에서는 Tag Assistant로 열었을 때(주소에 ?gtm_debug가 붙는다)만 보낸다
+	const send = /(^|\.)lch\.kr$/.test(location.hostname) || new URLSearchParams(location.search).has("gtm_debug");
+	const directGA4 = send && /^G-[A-Z0-9]+$/.test(analyticsConfig.measurementId);
+	const useTagManager = send && !directGA4 && /^GTM-[A-Z0-9]+$/.test(analyticsConfig.containerId);
 
 	if (directGA4) {
 		window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
@@ -34,13 +39,13 @@ const analyticsConfig = {
 
 	const sections = [...document.querySelectorAll("[data-analytics-section]")];
 	if (!sections.length) return;
-	const visited = new Set();
+	const reached = new Set();
+	// 목록을 그리기 전에는 섹션이 비어 화면 하나에 여러 섹션이 들어오므로, 다 그린 뒤부터 도달을 판정한다
+	let contentLoaded = false;
 	let active = null;
 	let startedAt = 0;
 	let pageHidden = document.visibilityState === "hidden";
 	let frame = 0;
-	let viewTimer = 0;
-	const minimumViewTimeMs = 1000;
 
 	function emit(name, section, parameters = {}) {
 		const payload = {
@@ -61,21 +66,25 @@ const analyticsConfig = {
 		if (duration > 0) emit("section_engagement", active, { section_time_ms: duration, leave_reason: reason });
 	}
 
-	function queueView() {
-		clearTimeout(viewTimer);
-		if (!active || visited.has(active)) return;
-		const section = active;
-		viewTimer = setTimeout(() => {
-			if (pageHidden || active !== section) return;
-			visited.add(section);
-			emit("section_view", section);
-		}, minimumViewTimeMs);
+	function updateReach(top) {
+		if (!contentLoaded) return;
+		const visibleHeight = innerHeight - top;
+		sections.forEach((section) => {
+			if (reached.has(section)) return;
+			const rect = section.getBoundingClientRect();
+			// 섹션 높이의 절반(화면보다 긴 섹션은 화면 높이의 절반)이 화면 아래에서 올라오면 도달로 본다.
+			// 빠르게 훑거나 건너뛰어 이미 위로 지나간 섹션도 이 조건을 만족하므로 함께 도달로 잡힌다
+			if (innerHeight - rect.top < Math.min(rect.height, visibleHeight) / 2) return;
+			reached.add(section);
+			emit("section_reach", section);
+		});
 	}
 
 	function updateSection() {
 		frame = 0;
 		if (pageHidden) return;
 		const top = Math.max(0, document.querySelector(".site-header")?.getBoundingClientRect().bottom || 0);
+		updateReach(top);
 		let next = null;
 		let largest = 0;
 		sections.forEach((section) => {
@@ -87,7 +96,6 @@ const analyticsConfig = {
 		flushTime("section_change");
 		active = next;
 		startedAt = next ? performance.now() : 0;
-		queueView();
 	}
 
 	function scheduleUpdate() {
@@ -101,8 +109,6 @@ const analyticsConfig = {
 		updateSection();
 		flushTime(reason);
 		pageHidden = true;
-		clearTimeout(viewTimer);
-		if (active) emit("section_last_seen", active, { leave_reason: reason });
 	}
 
 	function resume() {
@@ -125,5 +131,9 @@ const analyticsConfig = {
 		const observer = new ResizeObserver(scheduleUpdate);
 		sections.forEach((section) => observer.observe(section));
 	}
+	Promise.resolve(window.contentReady).then(() => {
+		contentLoaded = true;
+		scheduleUpdate();
+	});
 	updateSection();
 })();
