@@ -1212,6 +1212,16 @@ a.project-pill:hover {
 	background: var(--color-ink);
 }
 
+.work-photo {
+	display: block;
+	width: 240px;
+	max-width: 100%;
+	height: auto;
+	margin-top: 10px;
+	border: 1px solid var(--color-line);
+	border-radius: 6px;
+}
+
 .project-aside {
 	position: sticky;
 	top: calc(var(--header-height) + 32px);
