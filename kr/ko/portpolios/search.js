@@ -36,7 +36,8 @@ function createAndTerms(query) {
 	technologyQueryAliases.forEach(({ pattern, token }) => {
 		normalized = normalized.replace(pattern, (_, boundary) => boundary + token);
 	});
-	return normalized.split(/\s+/).filter(Boolean).map((term) => hangul.test(term)
+	// 가운뎃점으로 이은 이름(Android·iOS)은 띄어 쓴 것처럼 나눠야 기술별 표식을 각각 찾을 수 있다
+	return normalized.split(/[\s·]+/).filter(Boolean).map((term) => hangul.test(term)
 		? { pattern: new RegExp(hangulPattern(term)), isHangul: true }
 		: { pattern: new RegExp((term.startsWith("+") ? "" : "(^|[^a-z0-9])") + escapeRegExp(term)), isHangul: false });
 }
