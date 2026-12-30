@@ -137,6 +137,7 @@ const technologyAliases = [
 	["Ubuntu", "우분투"],
 	["Vector RAG", "벡터 RAG", "벡터 래그", "벡터 검색증강생성"],
 	["RAG", "Retrieval Augmented Generation", "래그", "검색증강생성"],
+	["Local LLM", "로컬 LLM"],
 	["LCHFramework", "LCH Framework", "LCH 프레임워크", "엘씨에이치 프레임워크", "엘시에이치 프레임워크"],
 	["OpenUPM", "오픈유피엠"],
 ].map((aliases, index) => {
