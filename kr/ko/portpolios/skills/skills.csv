@@ -72,6 +72,7 @@
 "CI/CD","SVN"
 "AI","vLLM"
 "AI","Ollama"
+"AI","Open WebUI"
 "AI","n8n"
 "AI","Supabase"
 "AI","Docker"
